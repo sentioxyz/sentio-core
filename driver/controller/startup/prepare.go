@@ -162,9 +162,12 @@ func (p *preparer) prepareEnv(ctx context.Context) (targetDir string, targetPath
 		logger.Fatale(err, "downloaded ", downloadURL, " to ", targetPath, " failed")
 	}
 
-	version, err := processor.ParseVersion(proc.SdkVersion)
+	// The sdk_version was supplied by the uploading client. It is validated on
+	// upload too, but check it again here: a processor stored before that check
+	// existed must not get its version into the package specs installed below.
+	version, err := processor.ParseSDKVersion(proc.SdkVersion)
 	if err != nil {
-		logger.Fatale(err, "version parse failed")
+		logger.Fatale(err, "refusing to prepare a processor whose sdk version is invalid")
 	}
 	p.writePackageJSON(ctx, targetDir, version)
 	p.installPackages(ctx, targetDir, version.IsDevelopmentVersion())
@@ -180,50 +183,64 @@ func (p *preparer) writePackageJSON(ctx context.Context, targetDir string, versi
 	_, logger := log.FromContext(ctx)
 	proc := p.base.processor
 
-	sdkVersionStr := proc.SdkVersion
-	runtimeVersion, err := processor.GetRuntimeVersion(sdkVersionStr)
+	content, err := buildPackageJSON(
+		proc.SdkVersion,
+		version,
+		p.config.ProcessorRuntime,
+		p.config.LocalSDK != "",
+		proc.Project.Type == commonmodels.ProjectTypeAction,
+	)
 	if err != nil {
-		logger.Fatale(err, "failed to get runtime version")
+		logger.Fatale(err, "build package.json failed")
 	}
-	if p.config.ProcessorRuntime != "" {
-		runtimeVersion = p.config.ProcessorRuntime
+	packagePath := filepath.Join(targetDir, "package.json")
+	logger.Info("creating package json with resolution at " + packagePath)
+	if err = os.WriteFile(packagePath, content, 0644); err != nil {
+		logger.Fatale(err, "write package.json failed")
+	}
+}
+
+// buildPackageJSON returns the package.json content for writePackageJSON.
+// runtimeOverride, when non-empty, replaces the @sentio/runtime version derived
+// from the SDK version; localSDK leaves the SDK dependency out (it is added from
+// the local path instead); isAction adds @sentio/action, which has the same
+// version as the runtime.
+func buildPackageJSON(
+	sdkVersion string,
+	version *processor.Version,
+	runtimeOverride string,
+	localSDK bool,
+	isAction bool,
+) ([]byte, error) {
+	runtimeVersion, err := processor.GetRuntimeVersion(sdkVersion)
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to get runtime version")
+	}
+	if runtimeOverride != "" {
+		runtimeVersion = runtimeOverride
 	}
 
-	protosVersion := sdkVersionStr
+	protosVersion := sdkVersion
 	if version.IsDevelopmentVersion() {
 		protosVersion = "^" + fmt.Sprint(version.Major) + ".0.0"
 	}
 
-	sdkDep := ""
-	if p.config.LocalSDK == "" {
-		sdkPkg, sdkVer := processor.GetSDKPackageDep(sdkVersionStr)
-		sdkDep = fmt.Sprintf(`"%s": "%s",`, sdkPkg, sdkVer)
+	pkg := processor.PackageJSON{
+		Dependencies: map[string]string{"@sentio/runtime": runtimeVersion},
+		Resolutions: map[string]string{
+			"@sentio/protos":  protosVersion,
+			"@sentio/runtime": runtimeVersion,
+		},
+		Type: "module",
 	}
-
-	actionPkg := ""
-	if proc.Project.Type == commonmodels.ProjectTypeAction {
-		// action package has the same version as runtime
-		actionPkg = fmt.Sprintf(`"@sentio/action": "%s",`, runtimeVersion)
+	if !localSDK {
+		sdkPkg, sdkVer := processor.GetSDKPackageDep(sdkVersion)
+		pkg.Dependencies[sdkPkg] = sdkVer
 	}
-
-	packagePath := filepath.Join(targetDir, "package.json")
-	logger.Info("creating package json with resolution at " + packagePath)
-	packageContent := fmt.Sprintf(`{
-	"dependencies": {
-		%s
-		%s
-		"@sentio/runtime": "%s"
-	},
-	"resolutions": {
-		"@sentio/protos": "%s",
-		"@sentio/runtime": "%s"
-	},
-	"type": "module"
-}
-`, sdkDep, actionPkg, runtimeVersion, protosVersion, runtimeVersion)
-	if err = os.WriteFile(packagePath, []byte(packageContent), 0644); err != nil {
-		logger.Fatale(err, "write package.json failed")
+	if isAction {
+		pkg.Dependencies["@sentio/action"] = runtimeVersion
 	}
+	return pkg.Marshal()
 }
 
 // installPackages runs yarn/pnpm in targetDir to materialize node_modules.
@@ -245,21 +262,8 @@ func (p *preparer) installPackages(ctx context.Context, targetDir string, isDeve
 		}
 	}
 
-	var cmd *exec.Cmd
-	if p.config.LocalSDK != "" {
-		packageID := "file:" + p.config.LocalSDK
-		if p.config.UsePNPM {
-			cmd = exec.Command("pnpm", "add", "--shamefully-hoist", "--node-linker=hoisted", packageID)
-		} else {
-			cmd = exec.Command("yarn", "add", packageID)
-		}
-	} else {
-		if p.config.UsePNPM {
-			cmd = exec.Command("pnpm", "install", "--shamefully-hoist", "--node-linker=hoisted")
-		} else {
-			cmd = exec.Command("yarn", "install")
-		}
-	}
+	args := processor.InstallCommand(p.config.UsePNPM, p.config.LocalSDK)
+	cmd := exec.Command(args[0], args[1:]...)
 	cmd.Dir = targetDir
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout

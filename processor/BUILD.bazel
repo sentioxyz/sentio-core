@@ -4,6 +4,7 @@ go_library(
     name = "processor",
     srcs = [
         "chain_config.go",
+        "install.go",
         "types.go",
         "version.go",
     ],
@@ -17,7 +18,13 @@ go_library(
 
 go_test(
     name = "processor_test",
-    srcs = ["version_test.go"],
+    srcs = [
+        "install_test.go",
+        "version_test.go",
+    ],
     embed = [":processor"],
-    deps = ["@com_github_stretchr_testify//assert"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
 )

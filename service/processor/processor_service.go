@@ -896,6 +896,9 @@ func (s *Service) notifyProcessorResumed(ctx context.Context, processor *models.
 }
 
 func (s *Service) RunProcessor(ctx context.Context, req *protos.RunProcessorRequest) (*protos.Processor, error) {
+	if err := CheckSDKVersion(req.SdkVersion); err != nil {
+		return nil, err
+	}
 	var p *models.Processor
 	project, err := s.processorRepo.GetProjectByID(ctx, req.ProjectId)
 	if err != nil {

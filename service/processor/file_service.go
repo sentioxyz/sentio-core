@@ -20,10 +20,27 @@ import (
 	"google.golang.org/grpc/status"
 )
 
+// CheckSDKVersion rejects a client-supplied sdk_version that is not a plain
+// semantic version: the driver turns it into the package specs it installs in a
+// processor's prepare step (see processor.ValidateSDKVersion). An empty one is
+// accepted as before; the driver installs no packages for a processor without one.
+func CheckSDKVersion(sdkVersion string) error {
+	if sdkVersion == "" {
+		return nil
+	}
+	if err := processor.ValidateSDKVersion(sdkVersion); err != nil {
+		return status.Error(codes.InvalidArgument, err.Error())
+	}
+	return nil
+}
+
 func (s *Service) InitUpload(
 	ctx context.Context,
 	req *protos.InitUploadRequest,
 ) (*protos.InitUploadResponse, error) {
+	if err := CheckSDKVersion(req.SdkVersion); err != nil {
+		return nil, err
+	}
 	logger := log.WithContext(ctx)
 	var project *commonmodels.Project
 	var err error
@@ -100,6 +117,9 @@ func (s *Service) FinishUpload(
 	ctx context.Context,
 	req *protos.FinishUploadRequest,
 ) (*protos.FinishUploadResponse, error) {
+	if err := CheckSDKVersion(req.SdkVersion); err != nil {
+		return nil, err
+	}
 	logger := log.WithContext(ctx)
 	owner, slug, ok := strings.Cut(req.ProjectSlug, "/")
 	var project *commonmodels.Project
@@ -285,6 +305,9 @@ func (s *Service) InitBatchUpload(
 	ctx context.Context,
 	req *protos.InitBatchUploadRequest,
 ) (*protos.InitBatchUploadResponse, error) {
+	if err := CheckSDKVersion(req.SdkVersion); err != nil {
+		return nil, err
+	}
 	logger := log.WithContext(ctx)
 	var project *commonmodels.Project
 	var err error
@@ -365,6 +388,9 @@ func (s *Service) FinishBatchUpload(
 	ctx context.Context,
 	req *protos.FinishBatchUploadRequest,
 ) (*protos.FinishBatchUploadResponse, error) {
+	if err := CheckSDKVersion(req.SdkVersion); err != nil {
+		return nil, err
+	}
 	logger := log.WithContext(ctx)
 	var project *commonmodels.Project
 	var err error

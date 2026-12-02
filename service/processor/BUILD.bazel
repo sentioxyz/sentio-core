@@ -38,10 +38,14 @@ go_library(
 
 go_test(
     name = "processor_test",
-    srcs = ["pause_fence_test.go"],
+    srcs = [
+        "file_service_test.go",
+        "pause_fence_test.go",
+    ],
     embed = [":processor"],
     deps = [
         "//service/processor/models",
+        "//service/processor/protos",
         "@com_github_stretchr_testify//assert",
         "@org_golang_google_grpc//codes",
         "@org_golang_google_grpc//status",

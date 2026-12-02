@@ -81,14 +81,19 @@ go_library(
 
 go_test(
     name = "startup_test",
-    srcs = ["startup_test.go"],
+    srcs = [
+        "prepare_test.go",
+        "startup_test.go",
+    ],
     embed = [":startup"],
     deps = [
         "//common/chx",
         "//common/log",
         "//driver/controller/config",
+        "//processor",
         "//service/common/errors",
         "//service/processor/models",
         "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
     ],
 )

@@ -3,6 +3,7 @@ package processor
 import (
 	"fmt"
 	"os"
+	"regexp"
 	"strconv"
 	"strings"
 
@@ -12,6 +13,44 @@ import (
 )
 
 const ServerMinVersion = "1.13.x"
+
+// MaxSDKVersionLength caps a processor's sdk_version. Published SDK versions
+// are well under 32 bytes (e.g. 4.6.3-rc.1, 3.8.1-rc3.1, 3.0.0-development).
+const MaxSDKVersionLength = 64
+
+// sdkVersionPattern is the SemVer 2.0.0 grammar (https://semver.org). It only
+// admits [0-9A-Za-z.+-], so a version that matches cannot change the meaning
+// of the package.json or package spec the driver builds from it.
+var sdkVersionPattern = regexp.MustCompile(`^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)` +
+	`(?:-(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?` +
+	`(?:\+[0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*)?$`)
+
+// ValidateSDKVersion checks that a processor's sdk_version is a plain semantic
+// version. The sdk_version comes from the uploading client and the driver
+// turns it into npm package specs that it installs in the processor's prepare
+// step, so it must be checked wherever it is accepted and again before use.
+// ParseVersion stays lenient: it also parses ServerMinVersion ("1.13.x").
+func ValidateSDKVersion(version string) error {
+	if len(version) > MaxSDKVersionLength {
+		return errors.Errorf("invalid sdk version: longer than %d bytes", MaxSDKVersionLength)
+	}
+	if !sdkVersionPattern.MatchString(version) {
+		return errors.Errorf("invalid sdk version %q: must be a semantic version such as 4.6.2 or 4.6.3-rc.1", version)
+	}
+	if _, err := ParseVersion(version); err != nil {
+		// a number that does not fit in an int
+		return errors.Wrapf(err, "invalid sdk version %q", version)
+	}
+	return nil
+}
+
+// ParseSDKVersion validates version with ValidateSDKVersion and parses it.
+func ParseSDKVersion(version string) (*Version, error) {
+	if err := ValidateSDKVersion(version); err != nil {
+		return nil, err
+	}
+	return ParseVersion(version)
+}
 
 type Version struct {
 	Major int
@@ -89,11 +128,12 @@ func VersionCheck(hostVersion string, clientVersion string) error {
 	}
 
 	clientVersions, err := ParseVersion(clientVersion)
+	if err != nil {
+		// clientVersion comes from the request: report it, never take the server down
+		return errors.Wrapf(err, "invalid sdk version\n%s", upgradeServerVersion)
+	}
 	if clientVersions.IsDevelopmentVersion() {
 		return nil
-	}
-	if err != nil {
-		log.Fatale(err)
 	}
 
 	// Rule 1 check

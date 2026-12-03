@@ -161,7 +161,10 @@ func (s *Handler) callMethod(ctx context.Context, ctxData *CtxData, encoder Enco
 	var retLen int
 	var encodeErr error
 	var encodeUsed time.Duration
-	if encoder != nil {
+	// A failed call with a nil result must keep ret nil so the error response carries no result member: encoding
+	// it would give the non-nil raw message `null`, which JsonrpcMessage.MarshalJSON keeps, and JSON-RPC 2.0 forbids
+	// a response carrying both result and error (strict clients reject it).
+	if encoder != nil && (err == nil || !utils.IsNil(result)) {
 		encodeStartAt := time.Now()
 		ret, retLen, encodeErr = encoder.Marshal(result)
 		encodeUsed = time.Since(encodeStartAt)

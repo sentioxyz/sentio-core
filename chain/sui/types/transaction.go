@@ -96,7 +96,7 @@ func (w *WithdrawalTypeArg) IsBcsEnum() {}
 // WithdrawFrom: enum { Sender, Sponsor, SenderAllowance, FrozenAddress }. The first two are unit
 // variants; the other two carry a payload, so the json form of this field is a bare string for the
 // first two and an object for the rest. SenderAllowance was enabled by Sui protocol 137 (the
-// enable_allowances feature flag), FrozenAddress by 145 (enable_coin_regulation).
+// enable_allowances feature flag), FrozenAddress by 146 (enable_coin_regulation).
 type WithdrawFrom struct {
 	Sender          *struct{}
 	Sponsor         *struct{}

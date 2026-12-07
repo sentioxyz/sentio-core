@@ -319,7 +319,7 @@ func Test_EndOfEpoch_ForwardingAddressRegistryCreate_RoundTrip(t *testing.T) {
 }
 
 // A CallArg::FundsWithdrawal drawing on WithdrawFrom::FrozenAddress (BCS variant 3, enabled by Sui
-// protocol 145's enable_coin_regulation). The bytes are derived by hand from the sui-types staged
+// protocol 146's enable_coin_regulation). The bytes are derived by hand from the sui-types staged
 // snapshot, not captured from a transaction: no network had activated the variant when this was
 // written.
 const frozenAddressWithdrawalHex = "02" + // CallArg variant 2: FundsWithdrawal
@@ -398,7 +398,7 @@ func TestCallArgFundsWithdrawalFrozenAddressJSON(t *testing.T) {
 }
 
 // FreezeListCreate is Sui's EndOfEpochTransactionKind variant 14 (upstream staged snapshot), a unit
-// variant created once when protocol 145 turns on create_freeze_list.
+// variant created once when protocol 146 turns on create_freeze_list.
 func Test_EndOfEpoch_FreezeListCreate_RoundTrip(t *testing.T) {
 	raw := []byte{0x0e}
 

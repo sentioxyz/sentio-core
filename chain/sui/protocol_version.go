@@ -47,12 +47,16 @@ const (
 	// 143 adds none: it only moves execution to version 5 and sets the package arena size.
 	// 144 adds none: timestamp-based expiration (off mainnet and testnet) only starts enforcing the
 	// min_timestamp/max_timestamp fields ValidDuring and Validity already carry, and the rest is
-	// the staggered-submission signal, a consensus parameter. 145 turns on coin regulation: the
-	// FundsWithdrawal FROZEN_ADDRESS source (WithdrawFrom::FrozenAddress with seized_from and
-	// seize_auth), the FreezeListCreate end-of-epoch kind and, in effects, the TRANSACTION_EXPIRED
-	// execution error kind. It also rejects secp256r1 keys in the SEC1 compact encoding, which is
-	// validation only.
-	maxSupportedSuiProtocolVersion = 145
+	// the staggered-submission signal, a consensus parameter. 145 adds none: it rejects ML-DSA-65
+	// members in the legacy multisig format and turns ML-DSA-65 account signatures on for
+	// mainnet, a scheme modeled since 139. 146 turns on coin regulation: the FundsWithdrawal
+	// FROZEN_ADDRESS source (WithdrawFrom::FrozenAddress with seized_from and seize_auth) and the
+	// FreezeListCreate end-of-epoch kind, both modeled here ahead of their activation. The rest of
+	// 146 adds no shape: it rejects secp256r1 keys in the SEC1 compact encoding, requires
+	// compressed BLS12-381 protocol keys in validator metadata, charges a flat amount for mutable
+	// inputs of configured system objects and bounds how long a consensus handler checkpoint queue
+	// may stay undrained.
+	maxSupportedSuiProtocolVersion = 146
 	// maxSupportedIotaProtocolVersion is the same for IOTA, whose protocol versions are numbered
 	// independently of Sui's. 36 adds no shape either: it only tightens validation (input object
 	// versions are checked from the transaction bytes, `<SELF>` is rejected as an identifier) and

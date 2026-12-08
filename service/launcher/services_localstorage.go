@@ -155,6 +155,28 @@ func (lsi *LocalStorageServiceInstance) Type() string {
 	return "localstorage"
 }
 
+// maxUploadBytes bounds a single uploaded object.
+const maxUploadBytes = 1 << 30
+
+// objectPath maps {bucket}/{object} from a request path to a file under basePath. It refuses
+// anything that would resolve outside basePath (".." segments, absolute paths), since both
+// come straight from the URL.
+func objectPath(basePath, bucket, object string) (string, error) {
+	if bucket == "" || object == "" || bucket == "." || bucket == ".." || strings.ContainsAny(bucket, `/\`) {
+		return "", fmt.Errorf("invalid bucket %q", bucket)
+	}
+	base, err := filepath.Abs(basePath)
+	if err != nil {
+		return "", err
+	}
+	full := filepath.Join(base, bucket, object)
+	rel, err := filepath.Rel(filepath.Join(base, bucket), full)
+	if err != nil || rel == "." || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return "", fmt.Errorf("invalid object %q", object)
+	}
+	return full, nil
+}
+
 // handleUpload handles file upload requests
 func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *http.Request) {
 	// Parse URL path: /upload/{bucket}/{object}
@@ -172,6 +194,7 @@ func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *h
 	// Support both PUT (S3-style) and POST (Multipart)
 	var fileReader io.Reader
 
+	r.Body = http.MaxBytesReader(w, r.Body, maxUploadBytes)
 	if r.Method == http.MethodPut {
 		// S3-compatible upload: Body is the file content
 		fileReader = r.Body
@@ -193,17 +216,11 @@ func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *h
 		fileReader = file
 	}
 
-	// Get base path from storage system
-	basePath := lsi.sharedConfig.Storage.LocalStoragePath
-
-	// Create directory path
-	bucketPath := filepath.Join(basePath, bucket)
-	if err := os.MkdirAll(bucketPath, 0755); err != nil {
-		http.Error(w, fmt.Sprintf("Failed to create bucket directory: %v", err), http.StatusInternalServerError)
+	destPath, err := objectPath(lsi.sharedConfig.Storage.LocalStoragePath, bucket, object)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-
-	destPath := filepath.Join(basePath, bucket, object)
 	destDir := filepath.Dir(destPath)
 	if err := os.MkdirAll(destDir, 0755); err != nil {
 		http.Error(w, fmt.Sprintf("Failed to create destination directory: %v", err), http.StatusInternalServerError)
@@ -243,10 +260,11 @@ func (lsi *LocalStorageServiceInstance) handleDownload(w http.ResponseWriter, r 
 
 	log.Infof("Download request: bucket=%s, object=%s", bucket, object)
 
-	// Get base path from storage system
-	basePath := lsi.sharedConfig.Storage.LocalStoragePath
-
-	filePath := filepath.Join(basePath, bucket, object)
+	filePath, err := objectPath(lsi.sharedConfig.Storage.LocalStoragePath, bucket, object)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 
 	// Open file
 	file, err := os.Open(filePath)

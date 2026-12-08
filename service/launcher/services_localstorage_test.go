@@ -81,3 +81,13 @@ func TestUploadTooLarge(t *testing.T) {
 	got, _ := io.ReadAll(f)
 	require.Equal(t, "v1", string(got))
 }
+
+// A rename that fails (here: the target is a non-empty directory) leaves no temporary file.
+func TestWriteObjectCleansUpFailedRename(t *testing.T) {
+	base := t.TempDir()
+	require.NoError(t, writeObject(base, filepath.Join("bucket", "dir", "child"), bytes.NewReader([]byte("c"))))
+	require.Error(t, writeObject(base, filepath.Join("bucket", "dir"), bytes.NewReader([]byte("x"))))
+	entries, err := os.ReadDir(filepath.Join(base, "bucket"))
+	require.NoError(t, err)
+	require.Len(t, entries, 1, "only dir remains")
+}

@@ -204,7 +204,11 @@ func writeObject(basePath, rel string, r io.Reader) error {
 		_ = root.Remove(tmp)
 		return err
 	}
-	return root.Rename(tmp, rel)
+	if err := root.Rename(tmp, rel); err != nil {
+		_ = root.Remove(tmp)
+		return err
+	}
+	return nil
 }
 
 // openObject opens rel under basePath without following links out of it.

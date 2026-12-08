@@ -250,9 +250,9 @@ const file_service_formula_protos_formula_service_proto_rawDesc = "" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x120\n" +
 	"\x05value\x18\x02 \x01(\v2\x1a.formula_service.ParameterR\x05value:\x028\x01\"E\n" +
 	"\x0fFormulaResponse\x122\n" +
-	"\x06result\x18\x01 \x01(\v2\x1a.formula_service.ParameterR\x06result2\x84\x01\n" +
-	"\x0eFormulaService\x12r\n" +
-	"\bEvaluate\x12\x1f.formula_service.FormulaRequest\x1a .formula_service.FormulaResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/v1/formula/evaluateB.Z,sentioxyz/sentio-core/service/formula/protosb\x06proto3"
+	"\x06result\x18\x01 \x01(\v2\x1a.formula_service.ParameterR\x06result2\x8a\x01\n" +
+	"\x0eFormulaService\x12x\n" +
+	"\bEvaluate\x12\x1f.formula_service.FormulaRequest\x1a .formula_service.FormulaResponse\")\x92\xb5\x18\x02\x18\x01\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/v1/formula/evaluateB.Z,sentioxyz/sentio-core/service/formula/protosb\x06proto3"
 
 var (
 	file_service_formula_protos_formula_service_proto_rawDescOnce sync.Once

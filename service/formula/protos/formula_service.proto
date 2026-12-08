@@ -9,6 +9,10 @@ import "google/api/annotations.proto";
 
 service FormulaService {
   rpc Evaluate(FormulaRequest) returns (FormulaResponse) {
+    option (common.auth) = {
+      // Pure computation over the request's own data.
+      allow_anonymous: true
+    };
     option (google.api.http) = {
       post: "/api/v1/formula/evaluate"
       body: "*"

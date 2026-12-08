@@ -443,13 +443,14 @@ const file_service_webhook_protos_webhook_service_proto_rawDesc = "" +
 	"attributes\x1a=\n" +
 	"\x0fAttributesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xc2\x04\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xd6\x04\n" +
 	"\x0eWebhookService\x12X\n" +
 	"\x12CreateSubscription\x12*.webhook_service.CreateSubscriptionRequest\x1a\x16.google.protobuf.Empty\x12X\n" +
 	"\x12DeleteSubscription\x12*.webhook_service.DeleteSubscriptionRequest\x1a\x16.google.protobuf.Empty\x12J\n" +
 	"\vSaveChannel\x12#.webhook_service.SaveChannelRequest\x1a\x16.google.protobuf.Empty\x12N\n" +
-	"\rDeleteChannel\x12%.webhook_service.DeleteChannelRequest\x1a\x16.google.protobuf.Empty\x12\xdf\x01\n" +
-	"\rGetDeadletter\x12%.webhook_service.GetDeadletterRequest\x1a&.webhook_service.GetDeadletterResponse\"\x7f\x82\xd3\xe4\x93\x02yZ)\x12'/api/v1/webhook/deadletter/{project_id}\x12L/api/v1/webhook/deadletter/{owner_and_slug.owner_name}/{owner_and_slug.slug}B.Z,sentioxyz/sentio-core/service/webhook/protosb\x06proto3"
+	"\rDeleteChannel\x12%.webhook_service.DeleteChannelRequest\x1a\x16.google.protobuf.Empty\x12\xf3\x01\n" +
+	"\rGetDeadletter\x12%.webhook_service.GetDeadletterRequest\x1a&.webhook_service.GetDeadletterResponse\"\x92\x01\x92\xb5\x18\x0f\n" +
+	"\rproject:write\x82\xd3\xe4\x93\x02yZ)\x12'/api/v1/webhook/deadletter/{project_id}\x12L/api/v1/webhook/deadletter/{owner_and_slug.owner_name}/{owner_and_slug.slug}B.Z,sentioxyz/sentio-core/service/webhook/protosb\x06proto3"
 
 var (
 	file_service_webhook_protos_webhook_service_proto_rawDescOnce sync.Once

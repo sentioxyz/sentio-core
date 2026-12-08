@@ -25,6 +25,10 @@ service WebhookService {
 
   // pull messages from deadletter topic
   rpc GetDeadletter (GetDeadletterRequest) returns (GetDeadletterResponse) {
+    option (common.auth) = {
+      // Pulling acknowledges (removes) the messages, so it needs write access.
+      permission: "project:write"
+    };
     option (google.api.http) = {
       get: "/api/v1/webhook/deadletter/{owner_and_slug.owner_name}/{owner_and_slug.slug}"
       additional_bindings {

@@ -158,6 +158,9 @@ service ProjectService {
 
   // Get project list
   rpc GetProjectList(GetProjectListRequest) returns (GetProjectListResponse) {
+    option (common.auth) = {
+      // The caller's own, shared and organization projects.
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
     option (google.api.http) = {
@@ -166,6 +169,10 @@ service ProjectService {
   };
 
   rpc GetPopulateProjectList(GetProjectListRequest) returns (GetProjectListResponse) {
+    option (common.auth) = {
+      // A fixed list of showcase projects.
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
@@ -176,6 +183,11 @@ service ProjectService {
   }
 
   rpc SaveProject(common.Project) returns (common.Project) {
+    option (common.auth) = {
+      // Signed in. Creating a project and updating one need different permissions, which the
+      // server checks; the request's slug names the project to create, not one to load.
+      metadata: {key: "project_lookup" value: "none"}
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -235,6 +247,11 @@ service ProjectService {
   }
 
   rpc RemoveProjectMember(ProjectMemberRequest) returns (ProjectMemberResponse) {
+    option (common.auth) = {
+      // Project admins remove anyone; a member may also remove themselves (the server checks
+      // which applies).
+      permission: "project:read"
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -243,6 +260,10 @@ service ProjectService {
   }
 
   rpc CheckProjectId(ProjectOwnerAndSlug) returns (CheckResponse) {
+    option (common.auth) = {
+      // The request names a project that may not exist yet.
+      metadata: {key: "project_lookup" value: "none"}
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -338,6 +359,8 @@ service ProjectService {
   };
 
   rpc GetStarredProjects(google.protobuf.Empty) returns (ProjectsResponse) {
+    option (common.auth) = {
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -356,6 +379,10 @@ service ProjectService {
   };
 
   rpc UnstarProject(GetProjectByIdRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      // Removes the caller's own star, whatever their current access to the project.
+      metadata: {key: "project_lookup" value: "none"}
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -364,6 +391,8 @@ service ProjectService {
   };
 
   rpc GetViewedProjects(google.protobuf.Empty) returns (ProjectsInfoResponse) {
+    option (common.auth) = {
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {

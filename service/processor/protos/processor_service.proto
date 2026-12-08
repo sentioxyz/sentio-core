@@ -723,6 +723,10 @@ service ProcessorRuntimeService {
     option (google.api.method_visibility).restriction = "INTERNAL";
   };
   rpc StopProcessor(StopProcessorRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      // The project is the stored processor's.
+      permission: "project:write"
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -737,6 +741,11 @@ service ProcessorRuntimeService {
   };
 
   rpc GetLogs(GetLogsRequest) returns (GetLogsResponse) {
+    option (common.auth) = {
+      // The project is the stored processor's.
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {

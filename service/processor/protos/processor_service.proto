@@ -744,6 +744,7 @@ service ProcessorRuntimeService {
     option (common.auth) = {
       // The project is the stored processor's.
       permission: "project:read"
+      allow_anonymous: true
     };
     option (google.api.method_visibility).restriction = "INTERNAL";
 

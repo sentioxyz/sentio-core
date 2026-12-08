@@ -4667,7 +4667,7 @@ const file_service_processor_protos_processor_service_proto_rawDesc = "" +
 	"\x11FinishBatchUpload\x12+.processor_service.FinishBatchUploadRequest\x1a,.processor_service.FinishBatchUploadResponse\"T\x92\xb5\x18\x0f\n" +
 	"\rproject:write\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/processors/finish_batch_upload\x1a\x0e\x92A\v\n" +
-	"\tProcessor2\xcf\x05\n" +
+	"\tProcessor2\xd1\x05\n" +
 	"\x17ProcessorRuntimeService\x12f\n" +
 	"\fRunProcessor\x12&.processor_service.RunProcessorRequest\x1a\x1c.processor_service.Processor\"\x10\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x12\x97\x01\n" +
@@ -4675,9 +4675,9 @@ const file_service_processor_protos_processor_service_proto_rawDesc = "" +
 	"\rproject:write\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/api/v1/processors/stop\x12\x83\x01\n" +
 	"\x12GetProcessorStatus\x12,.processor_service.GetProcessorStatusRequest\x1a-.processor_service.GetProcessorStatusResponse\"\x10\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x12\xa5\x01\n" +
-	"\aGetLogs\x12!.processor_service.GetLogsRequest\x1a\".processor_service.GetLogsResponse\"S\x92\xb5\x18\x0e\n" +
-	"\fproject:read\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x12\xa7\x01\n" +
+	"\aGetLogs\x12!.processor_service.GetLogsRequest\x1a\".processor_service.GetLogsResponse\"U\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/processors/{processor_id}/logs\x12\x83\x01\n" +
 	"\x12ReconcileProcessor\x12,.processor_service.ReconcileProcessorRequest\x1a-.processor_service.ReconcileProcessorResponse\"\x10\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNALB0Z.sentioxyz/sentio-core/service/processor/protosb\x06proto3"

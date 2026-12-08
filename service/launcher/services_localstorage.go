@@ -2,6 +2,7 @@ package launcher
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -9,6 +10,7 @@ import (
 	"path/filepath"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
 	"google.golang.org/grpc"
@@ -155,6 +157,70 @@ func (lsi *LocalStorageServiceInstance) Type() string {
 	return "localstorage"
 }
 
+// maxUploadBytes bounds a single uploaded object.
+const maxUploadBytes = 1 << 30
+
+// objectRel turns {bucket}/{object} from a request path into a path relative to the storage
+// directory, refusing anything that would leave its bucket (".." segments, absolute paths).
+// Opening the result through an os.Root also stops symlinks inside the storage directory
+// from leading out of it.
+func objectRel(bucket, object string) (string, error) {
+	if bucket == "" || object == "" || bucket == "." || bucket == ".." || strings.ContainsAny(bucket, `/\\`) {
+		return "", fmt.Errorf("invalid bucket %q", bucket)
+	}
+	rel := filepath.Join(bucket, object)
+	inBucket, err := filepath.Rel(bucket, rel)
+	if err != nil || inBucket == "." || inBucket == ".." || strings.HasPrefix(inBucket, ".."+string(filepath.Separator)) {
+		return "", fmt.Errorf("invalid object %q", object)
+	}
+	return rel, nil
+}
+
+// writeObject stores r at rel under basePath. It writes a temporary file and renames it into
+// place, so a failed or oversized upload leaves any previous object untouched.
+func writeObject(basePath, rel string, r io.Reader) error {
+	if err := os.MkdirAll(basePath, 0755); err != nil {
+		return err
+	}
+	root, err := os.OpenRoot(basePath)
+	if err != nil {
+		return err
+	}
+	defer root.Close()
+	if err := root.MkdirAll(filepath.Dir(rel), 0755); err != nil {
+		return err
+	}
+	tmp := fmt.Sprintf("%s.upload-%d", rel, time.Now().UnixNano())
+	f, err := root.Create(tmp)
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(f, r); err != nil {
+		f.Close()
+		_ = root.Remove(tmp)
+		return err
+	}
+	if err := f.Close(); err != nil {
+		_ = root.Remove(tmp)
+		return err
+	}
+	if err := root.Rename(tmp, rel); err != nil {
+		_ = root.Remove(tmp)
+		return err
+	}
+	return nil
+}
+
+// openObject opens rel under basePath without following links out of it.
+func openObject(basePath, rel string) (*os.File, error) {
+	root, err := os.OpenRoot(basePath)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
+	return root.Open(rel)
+}
+
 // handleUpload handles file upload requests
 func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *http.Request) {
 	// Parse URL path: /upload/{bucket}/{object}
@@ -172,6 +238,7 @@ func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *h
 	// Support both PUT (S3-style) and POST (Multipart)
 	var fileReader io.Reader
 
+	r.Body = http.MaxBytesReader(w, r.Body, maxUploadBytes)
 	if r.Method == http.MethodPut {
 		// S3-compatible upload: Body is the file content
 		fileReader = r.Body
@@ -193,34 +260,17 @@ func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *h
 		fileReader = file
 	}
 
-	// Get base path from storage system
-	basePath := lsi.sharedConfig.Storage.LocalStoragePath
-
-	// Create directory path
-	bucketPath := filepath.Join(basePath, bucket)
-	if err := os.MkdirAll(bucketPath, 0755); err != nil {
-		http.Error(w, fmt.Sprintf("Failed to create bucket directory: %v", err), http.StatusInternalServerError)
-		return
-	}
-
-	destPath := filepath.Join(basePath, bucket, object)
-	destDir := filepath.Dir(destPath)
-	if err := os.MkdirAll(destDir, 0755); err != nil {
-		http.Error(w, fmt.Sprintf("Failed to create destination directory: %v", err), http.StatusInternalServerError)
-		return
-	}
-
-	// Create destination file
-	destFile, err := os.Create(destPath)
+	rel, err := objectRel(bucket, object)
 	if err != nil {
-		http.Error(w, fmt.Sprintf("Failed to create destination file: %v", err), http.StatusInternalServerError)
+		http.Error(w, err.Error(), http.StatusBadRequest)
 		return
 	}
-	defer destFile.Close()
-
-	// Copy file contents
-	if _, err := io.Copy(destFile, fileReader); err != nil {
-		http.Error(w, fmt.Sprintf("Failed to write file: %v", err), http.StatusInternalServerError)
+	if err := writeObject(lsi.sharedConfig.Storage.LocalStoragePath, rel, fileReader); err != nil {
+		code := http.StatusInternalServerError
+		if tooLarge := new(http.MaxBytesError); errors.As(err, &tooLarge) {
+			code = http.StatusRequestEntityTooLarge
+		}
+		http.Error(w, fmt.Sprintf("Failed to write file: %v", err), code)
 		return
 	}
 
@@ -243,13 +293,14 @@ func (lsi *LocalStorageServiceInstance) handleDownload(w http.ResponseWriter, r 
 
 	log.Infof("Download request: bucket=%s, object=%s", bucket, object)
 
-	// Get base path from storage system
-	basePath := lsi.sharedConfig.Storage.LocalStoragePath
-
-	filePath := filepath.Join(basePath, bucket, object)
+	rel, err := objectRel(bucket, object)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
 
 	// Open file
-	file, err := os.Open(filePath)
+	file, err := openObject(lsi.sharedConfig.Storage.LocalStoragePath, rel)
 	if err != nil {
 		if os.IsNotExist(err) {
 			http.Error(w, "File not found", http.StatusNotFound)

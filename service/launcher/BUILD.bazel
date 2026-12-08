@@ -41,7 +41,10 @@ go_library(
 
 go_test(
     name = "launcher_test",
-    srcs = ["manager_test.go"],
+    srcs = [
+        "manager_test.go",
+        "services_localstorage_test.go",
+    ],
     embed = [":launcher_lib"],
     deps = [
         "@com_github_stretchr_testify//require",

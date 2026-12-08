@@ -42,9 +42,25 @@ extend google.protobuf.MethodOptions {
   optional UsageTracker track_usage = 50000;
 }
 
+// Auth declares how an RPC is authorized. It is enforced by the auth interceptor before
+// the handler runs, and every RPC with an HTTP binding (google.api.http) must declare it.
+// Handlers do not repeat these checks; a handler adds its own check only for a rule this
+// option cannot express, with a comment saying why.
+//
+// Without allow_anonymous the caller must be signed in. `auth {}` (no permission) means
+// "signed in, no resource permission"; `auth { allow_anonymous: true }` means the RPC is
+// deliberately open to anyone.
 message Auth {
+  // Permissions as "resource:action", e.g. "project:read" or "dashboard:write". All of
+  // them must hold (AND). The resource is located from the request (see metadata) and
+  // must be the resource the handler acts on.
   repeated string permission = 1;
+  // How to locate the resource in the request, e.g. project_id_field, slug_field,
+  // owner_field. It never changes what a permission means.
   map<string, string> metadata = 2;
+  // An unauthenticated caller may take part in the check as the anonymous identity. The
+  // permissions must still hold: anonymous callers only get read access, and only to
+  // public resources or ones shared with them. It never waives a permission.
   bool allow_anonymous = 3;
 }
 

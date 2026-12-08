@@ -56,7 +56,9 @@ message Auth {
   // must be the resource the handler acts on.
   repeated string permission = 1;
   // How to locate the resource in the request, e.g. project_id_field, slug_field,
-  // owner_field. It never changes what a permission means.
+  // owner_field, or project_lookup: "none" when the request's project fields do not name
+  // an existing project (e.g. one about to be created). It never changes what a
+  // permission means.
   map<string, string> metadata = 2;
   // An unauthenticated caller may take part in the check as the anonymous identity. The
   // permissions must still hold: anonymous callers only get read access, and only to

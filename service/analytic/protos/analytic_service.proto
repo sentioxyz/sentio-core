@@ -18,6 +18,10 @@ service AnalyticService {
   };
 
   rpc QuerySegmentation(SegmentationRequest) returns (QuerySegmentationResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (common.track_usage) = {
       api_sku: "api_eventlogs"
       webui_sku: "webui_eventlogs"
@@ -39,6 +43,10 @@ service AnalyticService {
   //
   // list all events in a project
   rpc GetEvents(GetEventsRequest) returns (GetEventsResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
@@ -48,6 +56,10 @@ service AnalyticService {
   };
 
   rpc GetEventPropertyValues(GetEventPropertyValuesRequest) returns (GetEventPropertyValuesResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -56,6 +68,10 @@ service AnalyticService {
   }
 
   rpc QueryCohorts(CohortsRequest) returns (QueryCohortsResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (common.track_usage) = {
       api_sku: "api_eventlogs"
       webui_sku: "webui_eventlogs"
@@ -73,6 +89,9 @@ service AnalyticService {
   };
 
   rpc SaveCohorts(CohortsRequest) returns (SaveCohortsResponse) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -86,6 +105,10 @@ service AnalyticService {
   };
 
   rpc ListCohorts(ListCohortsRequest) returns (ListCohortsResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -97,6 +120,9 @@ service AnalyticService {
   };
 
   rpc DeleteCohorts(CohortsRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -117,6 +143,11 @@ service AnalyticService {
   //
   // Find more: https://docs.sentio.xyz/reference/data#sql-api
   rpc ExecuteSQL(SQLRequest) returns (SyncExecuteSQLResponse) {
+    option (common.auth) = {
+      // The server may further restrict anonymous callers, e.g. to shared queries.
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
       // https://github.com/grpc-ecosystem/grpc-gateway/issues/3829#issuecomment-1994218163
       external_docs {
@@ -167,6 +198,11 @@ service AnalyticService {
   //
   // Execute SQL in a project asynchronously.
   rpc ExecuteSQLAsync(SQLRequest) returns (AsyncExecuteSQLResponse) {
+    option (common.auth) = {
+      // The server may further restrict anonymous callers, e.g. to shared queries.
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -208,6 +244,11 @@ service AnalyticService {
   };
 
   rpc TestSQL(SQLRequest) returns (SyncExecuteSQLResponse) {
+    option (common.auth) = {
+      // The server may further restrict anonymous callers, e.g. to shared queries.
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -225,6 +266,9 @@ service AnalyticService {
   //
   // Save or update a SQL query in a project.
   rpc SaveSQL(SaveSQLRequest) returns (SaveSQLResponse) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -244,6 +288,10 @@ service AnalyticService {
   };
 
   rpc ListSQLQueries(ListSQLQueriesRequest) returns (ListSQLQueriesResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -257,6 +305,11 @@ service AnalyticService {
 
   // deprecated
   rpc RerunSQLQuery(RerunSQLQueryRequest) returns (RerunSQLQueryResponse) {
+    option (common.auth) = {
+      // The server may further restrict anonymous callers, e.g. to shared queries.
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -270,6 +323,9 @@ service AnalyticService {
   };
 
   rpc DeleteSQLQuery(DeleteSQLQueryRequest) returns (DeleteSQLQueryResponse) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -283,6 +339,10 @@ service AnalyticService {
   };
 
   rpc GetSQLQuery(GetSQLQueryRequest) returns (GetSQLQueryResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "PREVIEW";
 
     option (google.api.http) = {
@@ -294,6 +354,10 @@ service AnalyticService {
   //
   // Query the result of a SQL query by execution_id.
   rpc QuerySQLResult(QuerySQLResultRequest) returns (QuerySQLResultResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -306,6 +370,11 @@ service AnalyticService {
   //
   // Cancel a SQL query by execution_id.
   rpc CancelSQLQuery(CancelSQLQueryRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      // Signed-in readers only; the server also requires write access or that the caller
+      // started the execution.
+      permission: "project:read"
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -318,6 +387,10 @@ service AnalyticService {
   //
   // Query the execution detail of a SQL query by execution_id.
   rpc QuerySQLExecutionDetail(QuerySQLExecutionDetailRequest) returns (QuerySQLExecutionDetailResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -330,6 +403,10 @@ service AnalyticService {
   //
   // Query tables in a project. use flag to control which type of tables to include.
   rpc QueryTables(QueryTablesRequest) returns (QueryTablesResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -345,6 +422,10 @@ service AnalyticService {
   //
   // Query table schema by name.
   rpc QueryTable(QueryTableRequest) returns (QueryTableResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
     option (google.api.http) = {
@@ -357,6 +438,10 @@ service AnalyticService {
 
   // List Tables
   rpc ListTables(ListTablesRequest) returns (ListTablesResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
     option (google.api.http) = {
@@ -371,6 +456,9 @@ service AnalyticService {
   //
   // Save or update a refreshable materialized view in a project.
   rpc SaveRefreshableMaterializedView(SaveRefreshableMaterializedViewRequest) returns (SaveRefreshableMaterializedViewResponse) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -384,6 +472,10 @@ service AnalyticService {
   //
   // Get the status of a refreshable materialized view in a project.
   rpc GetRefreshableMaterializedStatus(GetRefreshableMaterializedViewStatusRequest) returns (GetRefreshableMaterializedViewStatusResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -396,6 +488,9 @@ service AnalyticService {
   //
   // Delete a refreshable materialized view in a project.
   rpc DeleteRefreshableMaterializedView(DeleteRefreshableMaterializedViewRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      permission: "project:write"
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -408,6 +503,10 @@ service AnalyticService {
   //
   // List all refreshable materialized views in a project.
   rpc ListRefreshableMaterializedViews(ListRefreshableMaterializedViewRequest) returns (ListRefreshableMaterializedViewResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -420,6 +519,10 @@ service AnalyticService {
   //
   // Save or update sharing settings for a SQL query.
   rpc SaveSharingSQL(SaveSharingSQLRequest) returns (SaveSharingSQLResponse) {
+    option (common.auth) = {
+      // Write access to the project of the saved query named by query_id.
+      permission: "sql_query:write"
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -433,6 +536,10 @@ service AnalyticService {
   //
   // Get sharing settings for a SQL query.
   rpc GetSharingSQL(GetSharingSQLRequest) returns (GetSharingSQLResponse) {
+    option (common.auth) = {
+      // A public share is readable by anyone who has its id.
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -589,6 +696,10 @@ service SearchService {
   };
 
   rpc ListFacets(ListFacetsRequest) returns (ListFacetsResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -600,6 +711,10 @@ service SearchService {
   };
 
   rpc GetFacet(GetFacetRequest) returns (GetFacetResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
 
     option (google.api.http) = {
@@ -614,6 +729,10 @@ service SearchService {
 
   // Query event logs
   rpc QueryLog(LogQueryRequest) returns (LogQueryResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };
 
@@ -627,6 +746,10 @@ service SearchService {
   };
 
   rpc QueryLogMetrics(LogQueryRequest) returns (QueryLogMetricsResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.method_visibility).restriction = "INTERNAL";
     option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
     };

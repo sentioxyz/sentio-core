@@ -1165,17 +1165,18 @@ const file_service_project_protos_project_service_proto_rawDesc = "" +
 	"\x16TransferProjectRequest\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x12\"\n" +
-	"\rto_owner_name\x18\x02 \x01(\tR\vtoOwnerName2\xd8\x1f\n" +
+	"\rto_owner_name\x18\x02 \x01(\tR\vtoOwnerName2\xd1 \n" +
 	"\x0eProjectService\x12\x9b\x01\n" +
 	"\n" +
 	"GetProject\x12$.project_service.ProjectOwnerAndSlug\x1a#.project_service.GetProjectResponse\"B\x92A\x00\x92\xb5\x18\x10\n" +
 	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02%\x12#/api/v1/project/{owner_name}/{slug}\x12\x8a\x01\n" +
 	"\x0eGetProjectById\x12&.project_service.GetProjectByIdRequest\x1a\x13.common.ProjectInfo\";\x92A\x00\x92\xb5\x18\x10\n" +
-	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/project/{project_id}\x12~\n" +
-	"\x0eGetProjectList\x12&.project_service.GetProjectListRequest\x1a'.project_service.GetProjectListResponse\"\x1b\x92A\x00\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/projects\x12\x9f\x01\n" +
-	"\x16GetPopulateProjectList\x12&.project_service.GetProjectListRequest\x1a'.project_service.GetProjectListResponse\"4\x92A\x00\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/populate-projects\x12\\\n" +
-	"\vSaveProject\x12\x0f.common.Project\x1a\x0f.common.Project\"+\xfa\xd2\xe4\x93\x02\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/v1/project/{project_id}\x12\x82\x01\n" +
+	"\x0eGetProjectList\x12&.project_service.GetProjectListRequest\x1a'.project_service.GetProjectListResponse\"\x1f\x92A\x00\x92\xb5\x18\x00\x82\xd3\xe4\x93\x02\x12\x12\x10/api/v1/projects\x12\xa5\x01\n" +
+	"\x16GetPopulateProjectList\x12&.project_service.GetProjectListRequest\x1a'.project_service.GetProjectListResponse\":\x92A\x00\x92\xb5\x18\x02\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/populate-projects\x12x\n" +
+	"\vSaveProject\x12\x0f.common.Project\x1a\x0f.common.Project\"G\x92\xb5\x18\x18\x12\x16\n" +
+	"\x0eproject_lookup\x12\x04none\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/v1/projects\x12\x92\x01\n" +
 	"\rDeleteProject\x12&.project_service.GetProjectByIdRequest\x1a\x0f.common.Project\"H\x92\xb5\x18\x0f\n" +
 	"\rproject:admin\xfa\xd2\xe4\x93\x02\n" +
@@ -1189,10 +1190,12 @@ const file_service_project_protos_project_service_proto_rawDesc = "" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/projects/{project_id}/transfer\x12\xb6\x01\n" +
 	"\x10AddProjectMember\x12%.project_service.ProjectMemberRequest\x1a&.project_service.ProjectMemberResponse\"S\x92\xb5\x18\x0f\n" +
 	"\rproject:admin\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02*:\x01*\"%/api/v1/projects/{project_id}/members\x12\xb7\x01\n" +
-	"\x13RemoveProjectMember\x12%.project_service.ProjectMemberRequest\x1a&.project_service.ProjectMemberResponse\"Q\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02;*9/api/v1/projects/{project_id}/members/{username_or_email}\x12\xa1\x01\n" +
-	"\x0eCheckProjectId\x12$.project_service.ProjectOwnerAndSlug\x1a\x1e.project_service.CheckResponse\"I\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02*:\x01*\"%/api/v1/projects/{project_id}/members\x12\xc9\x01\n" +
+	"\x13RemoveProjectMember\x12%.project_service.ProjectMemberRequest\x1a&.project_service.ProjectMemberResponse\"c\x92\xb5\x18\x0e\n" +
+	"\fproject:read\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02;*9/api/v1/projects/{project_id}/members/{username_or_email}\x12\xbd\x01\n" +
+	"\x0eCheckProjectId\x12$.project_service.ProjectOwnerAndSlug\x1a\x1e.project_service.CheckResponse\"e\x92\xb5\x18\x18\x12\x16\n" +
+	"\x0eproject_lookup\x12\x04none\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x023\x121/api/v1/projects/{owner_name}/{slug}/availability\x12\x9c\x01\n" +
 	"\x0eAddProjectView\x12\x13.common.ProjectView\x1a$.project_service.ProjectViewResponse\"O\x92\xb5\x18\x0f\n" +
 	"\rproject:write\xfa\xd2\xe4\x93\x02\n" +
@@ -1210,15 +1213,16 @@ const file_service_project_protos_project_service_proto_rawDesc = "" +
 	"\x0fUnImportProject\x12'.project_service.UnImportProjectRequest\x1a&.project_service.ImportProjectResponse\"s\x92A\x00\x92\xb5\x18\x0f\n" +
 	"\rproject:write\x82\xd3\xe4\x93\x02W*U/api/v1/project/{owner_name}/{slug}/unimportprojects/{unimport_owner}/{unimport_slug}\x12\xb3\x01\n" +
 	"\x12GetImportedProject\x12$.project_service.ProjectOwnerAndSlug\x1a&.project_service.ImportProjectResponse\"O\x92A\x00\x92\xb5\x18\x0e\n" +
-	"\fproject:read\x82\xd3\xe4\x93\x024\x122/api/v1/project/{owner_name}/{slug}/importprojects\x12\x81\x01\n" +
-	"\x12GetStarredProjects\x12\x16.google.protobuf.Empty\x1a!.project_service.ProjectsResponse\"0\xfa\xd2\xe4\x93\x02\n" +
+	"\fproject:read\x82\xd3\xe4\x93\x024\x122/api/v1/project/{owner_name}/{slug}/importprojects\x12\x85\x01\n" +
+	"\x12GetStarredProjects\x12\x16.google.protobuf.Empty\x1a!.project_service.ProjectsResponse\"4\x92\xb5\x18\x00\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/starred_projects\x12\x9e\x01\n" +
 	"\vStarProject\x12&.project_service.GetProjectByIdRequest\x1a\x16.google.protobuf.Empty\"O\x92\xb5\x18\x0e\n" +
 	"\fproject:read\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02'\"%/api/v1/starred_projects/{project_id}\x12\x8e\x01\n" +
-	"\rUnstarProject\x12&.project_service.GetProjectByIdRequest\x1a\x16.google.protobuf.Empty\"=\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02'*%/api/v1/starred_projects/{project_id}\x12\x83\x01\n" +
-	"\x11GetViewedProjects\x12\x16.google.protobuf.Empty\x1a%.project_service.ProjectsInfoResponse\"/\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02'\"%/api/v1/starred_projects/{project_id}\x12\xaa\x01\n" +
+	"\rUnstarProject\x12&.project_service.GetProjectByIdRequest\x1a\x16.google.protobuf.Empty\"Y\x92\xb5\x18\x18\x12\x16\n" +
+	"\x0eproject_lookup\x12\x04none\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02'*%/api/v1/starred_projects/{project_id}\x12\x87\x01\n" +
+	"\x11GetViewedProjects\x12\x16.google.protobuf.Empty\x1a%.project_service.ProjectsInfoResponse\"3\x92\xb5\x18\x00\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02\x19\x12\x17/api/v1/viewed_projects\x12\xaa\x01\n" +
 	"\x13GetProjectVariables\x12&.project_service.GetProjectByIdRequest\x1a\x18.common.ProjectVariables\"Q\x92\xb5\x18\x0e\n" +
 	"\fproject:read\xfa\xd2\xe4\x93\x02\n" +

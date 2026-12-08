@@ -3,6 +3,7 @@ package cursor
 import (
 	"fmt"
 	"math"
+	"strings"
 	"time"
 
 	"sentioxyz/sentio-core/common/gonanoid"
@@ -35,6 +36,12 @@ type cursor struct {
 	RewriteOffset int    `json:"rewrite_offset"`
 	Step          int    `json:"step"`
 	GotLine       int    `json:"got_line"`
+}
+
+// IsKey reports whether key has the shape of a key genCursorKey produces. A cursor comes
+// from the client, so check it before using it to look anything up.
+func IsKey(key string) bool {
+	return len(key) == len(cursorKeyPrefix)+cursorKeyLength && strings.HasPrefix(key, cursorKeyPrefix)
 }
 
 func genCursorKey() string {

@@ -6,6 +6,7 @@ proto_library(
     srcs = ["manager.proto"],
     visibility = ["//visibility:public"],
     deps = [
+        "//service/common/protos:protos_proto",
         "@googleapis//google/api:annotations_proto",
         "@protobuf//:empty_proto",
         "@protobuf//:timestamp_proto",
@@ -18,4 +19,7 @@ gateway_grpc_compile_and_go_library(
     importpath = "sentioxyz/sentio-core/service/usage/protos",
     protos = [":protos_proto"],
     visibility = ["//visibility:public"],
+    deps = [
+        "//service/common/protos",
+    ],
 )

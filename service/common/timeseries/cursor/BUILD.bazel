@@ -1,4 +1,4 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
 
 go_library(
     name = "cursor",
@@ -18,4 +18,11 @@ go_library(
         "@com_github_redis_go_redis_v9//:go-redis",
         "@com_github_samber_lo//:lo",
     ],
+)
+
+go_test(
+    name = "cursor_test",
+    srcs = ["cursor_test.go"],
+    embed = [":cursor"],
+    deps = ["@com_github_stretchr_testify//assert"],
 )

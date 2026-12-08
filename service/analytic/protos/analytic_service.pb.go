@@ -6698,20 +6698,27 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\aRUNNING\x10\x01\x12\f\n" +
 	"\bFINISHED\x10\x02\x12\n" +
 	"\n" +
-	"\x06KILLED\x10\x032\x9e1\n" +
-	"\x0fAnalyticService\x12\x8a\x02\n" +
-	"\x11QuerySegmentation\x12%.analytic_service.SegmentationRequest\x1a+.analytic_service.QuerySegmentationResponse\"\xa0\x01\x82\xb5\x18 \n" +
-	"\rapi_eventlogs\x12\x0fwebui_eventlogs\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02g:\x01*Z#:\x01*\"\x1e/api/v1/analytics/segmentation\"=/api/v1/analytics/{project_owner}/{project_slug}/segmentation\x12y\n" +
-	"\x19QuerySegmentationInternal\x12-.analytic_service.InternalSegmentationRequest\x1a+.analytic_service.QuerySegmentationResponse\"\x00\x12\x88\x01\n" +
-	"\tGetEvents\x12\".analytic_service.GetEventsRequest\x1a#.analytic_service.GetEventsResponse\"2\x92A\x00\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/analytics/events\x12\xbb\x01\n" +
-	"\x16GetEventPropertyValues\x12/.analytic_service.GetEventPropertyValuesRequest\x1a0.analytic_service.GetEventPropertyValuesResponse\">\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02)\x12'/api/v1/analytics/event/property/values\x12\xf1\x01\n" +
-	"\fQueryCohorts\x12 .analytic_service.CohortsRequest\x1a&.analytic_service.QueryCohortsResponse\"\x96\x01\x82\xb5\x18 \n" +
-	"\rapi_eventlogs\x12\x0fwebui_eventlogs\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02]:\x01*Z=:\x01*\"8/api/v1/analytics/{project_owner}/{project_slug}/cohorts\"\x19/api/v1/analytics/cohorts\x12\xd4\x01\n" +
-	"\vSaveCohorts\x12 .analytic_service.CohortsRequest\x1a%.analytic_service.SaveCohortsResponse\"|\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02g:\x01*ZB:\x01*\"=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/save\"\x1e/api/v1/analytics/cohorts/save\x12\xd2\x01\n" +
-	"\vListCohorts\x12$.analytic_service.ListCohortsRequest\x1a%.analytic_service.ListCohortsResponse\"v\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02aZ?\x12=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/list\x12\x1e/api/v1/analytics/cohorts/list\x12\xcc\x01\n" +
-	"\rDeleteCohorts\x12 .analytic_service.CohortsRequest\x1a\x16.google.protobuf.Empty\"\x80\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02k:\x01*ZD:\x01*\"?/api/v1/analytics/{project_owner}/{project_slug}/cohorts/delete\" /api/v1/analytics/cohorts/delete\x12\xd9\x03\n" +
+	"\x06KILLED\x10\x032\xa95\n" +
+	"\x0fAnalyticService\x12\x9e\x02\n" +
+	"\x11QuerySegmentation\x12%.analytic_service.SegmentationRequest\x1a+.analytic_service.QuerySegmentationResponse\"\xb4\x01\x82\xb5\x18 \n" +
+	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02g:\x01*Z#:\x01*\"\x1e/api/v1/analytics/segmentation\"=/api/v1/analytics/{project_owner}/{project_slug}/segmentation\x12y\n" +
+	"\x19QuerySegmentationInternal\x12-.analytic_service.InternalSegmentationRequest\x1a+.analytic_service.QuerySegmentationResponse\"\x00\x12\x9c\x01\n" +
+	"\tGetEvents\x12\".analytic_service.GetEventsRequest\x1a#.analytic_service.GetEventsResponse\"F\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/analytics/events\x12\xcf\x01\n" +
+	"\x16GetEventPropertyValues\x12/.analytic_service.GetEventPropertyValuesRequest\x1a0.analytic_service.GetEventPropertyValuesResponse\"R\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02)\x12'/api/v1/analytics/event/property/values\x12\x85\x02\n" +
+	"\fQueryCohorts\x12 .analytic_service.CohortsRequest\x1a&.analytic_service.QueryCohortsResponse\"\xaa\x01\x82\xb5\x18 \n" +
+	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02]:\x01*Z=:\x01*\"8/api/v1/analytics/{project_owner}/{project_slug}/cohorts\"\x19/api/v1/analytics/cohorts\x12\xe8\x01\n" +
+	"\vSaveCohorts\x12 .analytic_service.CohortsRequest\x1a%.analytic_service.SaveCohortsResponse\"\x8f\x01\x92\xb5\x18\x0f\n" +
+	"\rproject:write\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02g:\x01*ZB:\x01*\"=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/save\"\x1e/api/v1/analytics/cohorts/save\x12\xe7\x01\n" +
+	"\vListCohorts\x12$.analytic_service.ListCohortsRequest\x1a%.analytic_service.ListCohortsResponse\"\x8a\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02aZ?\x12=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/list\x12\x1e/api/v1/analytics/cohorts/list\x12\xdf\x01\n" +
+	"\rDeleteCohorts\x12 .analytic_service.CohortsRequest\x1a\x16.google.protobuf.Empty\"\x93\x01\x92\xb5\x18\x0f\n" +
+	"\rproject:write\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02k:\x01*ZD:\x01*\"?/api/v1/analytics/{project_owner}/{project_slug}/cohorts/delete\" /api/v1/analytics/cohorts/delete\x12\xed\x03\n" +
 	"\n" +
-	"ExecuteSQL\x12\x1c.analytic_service.SQLRequest\x1a(.analytic_service.SyncExecuteSQLResponse\"\x82\x03\x92AN\"L\n" +
+	"ExecuteSQL\x12\x1c.analytic_service.SQLRequest\x1a(.analytic_service.SyncExecuteSQLResponse\"\x96\x03\x92AN\"L\n" +
 	"\x1afind more information here\x12.https://docs.sentio.xyz/reference/data#sql-api\x82\xb5\x18\xe5\x01\n" +
 	"\x12api_sqlquery_small\x12\x0fwebui_eventlogs:\xbd\x01\n" +
 	"\xba\x01\n" +
@@ -6722,8 +6729,9 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\x016\x12\x13api_sqlquery_medium\x1a\x0fwebui_eventlogs\x12+\n" +
 	"\x013\n" +
 	"\x017\x12\x12api_sqlquery_large\x1a\x0fwebui_eventlogs\x12(\n" +
-	"\x014\x12\x12api_sqlquery_ultra\x1a\x0fwebui_eventlogs\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/analytics/{project_owner}/{project_slug}/sql/execute\x12\x97\x03\n" +
-	"\x0fExecuteSQLAsync\x12\x1c.analytic_service.SQLRequest\x1a).analytic_service.AsyncExecuteSQLResponse\"\xba\x02\x92A\x00\x82\xb5\x18\xe5\x01\n" +
+	"\x014\x12\x12api_sqlquery_ultra\x1a\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02A:\x01*\"</api/v1/analytics/{project_owner}/{project_slug}/sql/execute\x12\xab\x03\n" +
+	"\x0fExecuteSQLAsync\x12\x1c.analytic_service.SQLRequest\x1a).analytic_service.AsyncExecuteSQLResponse\"\xce\x02\x92A\x00\x82\xb5\x18\xe5\x01\n" +
 	"\x12api_sqlquery_small\x12\x0fwebui_eventlogs:\xbd\x01\n" +
 	"\xba\x01\n" +
 	"\x06engine\x12+\n" +
@@ -6733,40 +6741,62 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\x016\x12\x13api_sqlquery_medium\x1a\x0fwebui_eventlogs\x12+\n" +
 	"\x013\n" +
 	"\x017\x12\x12api_sqlquery_large\x1a\x0fwebui_eventlogs\x12(\n" +
-	"\x014\x12\x12api_sqlquery_ultra\x1a\x0fwebui_eventlogs\x82\xd3\xe4\x93\x02G:\x01*\"B/api/v1/analytics/{project_owner}/{project_slug}/sql/execute/async\x12\xc8\x01\n" +
-	"\aTestSQL\x12\x1c.analytic_service.SQLRequest\x1a(.analytic_service.SyncExecuteSQLResponse\"u\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02_:\x01*Z\x1f:\x01*\"\x1a/api/v1/analytics/sql/test\"9/api/v1/analytics/{project_owner}/{project_slug}/sql/test\x12\xfc\x01\n" +
-	"\aSaveSQL\x12 .analytic_service.SaveSQLRequest\x1a!.analytic_service.SaveSQLResponse\"\xab\x01\x92A\x00\x82\xb5\x18 \n" +
-	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x82\xd3\xe4\x93\x02~:\x01*Z>:\x01*\x1a9/api/v1/analytics/{project_owner}/{project_slug}/sql/save\"9/api/v1/analytics/{project_owner}/{project_slug}/sql/save\x12\xe4\x01\n" +
-	"\x0eListSQLQueries\x12'.analytic_service.ListSQLQueriesRequest\x1a(.analytic_service.ListSQLQueriesResponse\"\x7f\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02iZ$\x12\"/api/v1/analytics/sql/list_queries\x12A/api/v1/analytics/{project_owner}/{project_slug}/sql/list_queries\x12\xe6\x01\n" +
-	"\rRerunSQLQuery\x12&.analytic_service.RerunSQLQueryRequest\x1a'.analytic_service.RerunSQLQueryResponse\"\x83\x01\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02m:\x01*Z&:\x01*\"!/api/v1/analytics/sql/rerun_query\"@/api/v1/analytics/{project_owner}/{project_slug}/sql/rerun_query\x12\xea\x01\n" +
-	"\x0eDeleteSQLQuery\x12'.analytic_service.DeleteSQLQueryRequest\x1a(.analytic_service.DeleteSQLQueryResponse\"\x84\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02o:\x01*Z':\x01*\"\"/api/v1/analytics/sql/delete_query\"A/api/v1/analytics/{project_owner}/{project_slug}/sql/delete_query\x12\xbc\x01\n" +
-	"\vGetSQLQuery\x12$.analytic_service.GetSQLQueryRequest\x1a%.analytic_service.GetSQLQueryResponse\"`\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02K\x12I/api/v1/analytics/{project_owner}/{project_slug}/sql/get_query/{query_id}\x12\xc0\x01\n" +
-	"\x0eQuerySQLResult\x12'.analytic_service.QuerySQLResultRequest\x1a(.analytic_service.QuerySQLResultResponse\"[\x92A\x00\x82\xd3\xe4\x93\x02R\x12P/api/v1/analytics/{project_owner}/{project_slug}/sql/query_result/{execution_id}\x12\xae\x01\n" +
-	"\x0eCancelSQLQuery\x12'.analytic_service.CancelSQLQueryRequest\x1a\x16.google.protobuf.Empty\"[\x92A\x00\x82\xd3\xe4\x93\x02R\x1aP/api/v1/analytics/{project_owner}/{project_slug}/sql/cancel_query/{execution_id}\x12\xe5\x01\n" +
-	"\x17QuerySQLExecutionDetail\x120.analytic_service.QuerySQLExecutionDetailRequest\x1a1.analytic_service.QuerySQLExecutionDetailResponse\"e\x92A\x00\x82\xd3\xe4\x93\x02\\\x12Z/api/v1/analytics/{project_owner}/{project_slug}/sql/query_execution_detail/{execution_id}\x12\xc2\x01\n" +
-	"\vQueryTables\x12$.analytic_service.QueryTablesRequest\x1a%.analytic_service.QueryTablesResponse\"f\x92A\x00\x82\xd3\xe4\x93\x02]Z\x1e\x12\x1c/api/v1/analytics/sql/tables\x12;/api/v1/analytics/{project_owner}/{project_slug}/sql/tables\x12\xb0\x01\n" +
+	"\x014\x12\x12api_sqlquery_ultra\x1a\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02G:\x01*\"B/api/v1/analytics/{project_owner}/{project_slug}/sql/execute/async\x12\xdd\x01\n" +
+	"\aTestSQL\x12\x1c.analytic_service.SQLRequest\x1a(.analytic_service.SyncExecuteSQLResponse\"\x89\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02_:\x01*Z\x1f:\x01*\"\x1a/api/v1/analytics/sql/test\"9/api/v1/analytics/{project_owner}/{project_slug}/sql/test\x12\x8f\x02\n" +
+	"\aSaveSQL\x12 .analytic_service.SaveSQLRequest\x1a!.analytic_service.SaveSQLResponse\"\xbe\x01\x92A\x00\x82\xb5\x18 \n" +
+	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x92\xb5\x18\x0f\n" +
+	"\rproject:write\x82\xd3\xe4\x93\x02~:\x01*Z>:\x01*\x1a9/api/v1/analytics/{project_owner}/{project_slug}/sql/save\"9/api/v1/analytics/{project_owner}/{project_slug}/sql/save\x12\xf9\x01\n" +
+	"\x0eListSQLQueries\x12'.analytic_service.ListSQLQueriesRequest\x1a(.analytic_service.ListSQLQueriesResponse\"\x93\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02iZ$\x12\"/api/v1/analytics/sql/list_queries\x12A/api/v1/analytics/{project_owner}/{project_slug}/sql/list_queries\x12\xfa\x01\n" +
+	"\rRerunSQLQuery\x12&.analytic_service.RerunSQLQueryRequest\x1a'.analytic_service.RerunSQLQueryResponse\"\x97\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02m:\x01*Z&:\x01*\"!/api/v1/analytics/sql/rerun_query\"@/api/v1/analytics/{project_owner}/{project_slug}/sql/rerun_query\x12\xfd\x01\n" +
+	"\x0eDeleteSQLQuery\x12'.analytic_service.DeleteSQLQueryRequest\x1a(.analytic_service.DeleteSQLQueryResponse\"\x97\x01\x92\xb5\x18\x0f\n" +
+	"\rproject:write\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02o:\x01*Z':\x01*\"\"/api/v1/analytics/sql/delete_query\"A/api/v1/analytics/{project_owner}/{project_slug}/sql/delete_query\x12\xd0\x01\n" +
+	"\vGetSQLQuery\x12$.analytic_service.GetSQLQueryRequest\x1a%.analytic_service.GetSQLQueryResponse\"t\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02K\x12I/api/v1/analytics/{project_owner}/{project_slug}/sql/get_query/{query_id}\x12\xd4\x01\n" +
+	"\x0eQuerySQLResult\x12'.analytic_service.QuerySQLResultRequest\x1a(.analytic_service.QuerySQLResultResponse\"o\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02R\x12P/api/v1/analytics/{project_owner}/{project_slug}/sql/query_result/{execution_id}\x12\xc0\x01\n" +
+	"\x0eCancelSQLQuery\x12'.analytic_service.CancelSQLQueryRequest\x1a\x16.google.protobuf.Empty\"m\x92A\x00\x92\xb5\x18\x0e\n" +
+	"\fproject:read\x82\xd3\xe4\x93\x02R\x1aP/api/v1/analytics/{project_owner}/{project_slug}/sql/cancel_query/{execution_id}\x12\xf9\x01\n" +
+	"\x17QuerySQLExecutionDetail\x120.analytic_service.QuerySQLExecutionDetailRequest\x1a1.analytic_service.QuerySQLExecutionDetailResponse\"y\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02\\\x12Z/api/v1/analytics/{project_owner}/{project_slug}/sql/query_execution_detail/{execution_id}\x12\xd6\x01\n" +
+	"\vQueryTables\x12$.analytic_service.QueryTablesRequest\x1a%.analytic_service.QueryTablesResponse\"z\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02]Z\x1e\x12\x1c/api/v1/analytics/sql/tables\x12;/api/v1/analytics/{project_owner}/{project_slug}/sql/tables\x12\xc4\x01\n" +
 	"\n" +
-	"QueryTable\x12#.analytic_service.QueryTableRequest\x1a$.analytic_service.QueryTableResponse\"W\x92A\x00\x82\xd3\xe4\x93\x02NZ\x13\x12\x11/api/v1/sql/table\x127/api/v1/sql/{project_owner}/{project_slug}/table/{name}\x12\xab\x01\n" +
+	"QueryTable\x12#.analytic_service.QueryTableRequest\x1a$.analytic_service.QueryTableResponse\"k\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02NZ\x13\x12\x11/api/v1/sql/table\x127/api/v1/sql/{project_owner}/{project_slug}/table/{name}\x12\xbf\x01\n" +
 	"\n" +
-	"ListTables\x12#.analytic_service.ListTablesRequest\x1a$.analytic_service.ListTablesResponse\"R\x92A\x00\x82\xd3\xe4\x93\x02IZ\x14\x12\x12/api/v1/sql/tables\x121/api/v1/sql/{project_owner}/{project_slug}/tables\x12\xf8\x01\n" +
-	"\x1fSaveRefreshableMaterializedView\x128.analytic_service.SaveRefreshableMaterializedViewRequest\x1a9.analytic_service.SaveRefreshableMaterializedViewResponse\"`\x92A\x00\x82\xd3\xe4\x93\x02W:\x01*\"R/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view\x12\x87\x02\n" +
-	" GetRefreshableMaterializedStatus\x12=.analytic_service.GetRefreshableMaterializedViewStatusRequest\x1a>.analytic_service.GetRefreshableMaterializedViewStatusResponse\"d\x92A\x00\x82\xd3\xe4\x93\x02[\x12Y/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view/{name}\x12\xdd\x01\n" +
-	"!DeleteRefreshableMaterializedView\x12:.analytic_service.DeleteRefreshableMaterializedViewRequest\x1a\x16.google.protobuf.Empty\"d\x92A\x00\x82\xd3\xe4\x93\x02[*Y/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view/{name}\x12\xf7\x01\n" +
-	" ListRefreshableMaterializedViews\x128.analytic_service.ListRefreshableMaterializedViewRequest\x1a9.analytic_service.ListRefreshableMaterializedViewResponse\"^\x92A\x00\x82\xd3\xe4\x93\x02U\x12S/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_views\x12\x90\x01\n" +
-	"\x0eSaveSharingSQL\x12'.analytic_service.SaveSharingSQLRequest\x1a(.analytic_service.SaveSharingSQLResponse\"+\x92A\x00\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/v1/analytics/sql/sharing\x12\x8f\x01\n" +
-	"\rGetSharingSQL\x12&.analytic_service.GetSharingSQLRequest\x1a'.analytic_service.GetSharingSQLResponse\"-\x92A\x00\x82\xd3\xe4\x93\x02$\x12\"/api/v1/analytics/sql/sharing/{id}\x1a\t\x92A\x06\n" +
-	"\x04Data2\x9e\a\n" +
-	"\rSearchService\x12\xd1\x01\n" +
+	"ListTables\x12#.analytic_service.ListTablesRequest\x1a$.analytic_service.ListTablesResponse\"f\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02IZ\x14\x12\x12/api/v1/sql/tables\x121/api/v1/sql/{project_owner}/{project_slug}/tables\x12\x8b\x02\n" +
+	"\x1fSaveRefreshableMaterializedView\x128.analytic_service.SaveRefreshableMaterializedViewRequest\x1a9.analytic_service.SaveRefreshableMaterializedViewResponse\"s\x92A\x00\x92\xb5\x18\x0f\n" +
+	"\rproject:write\x82\xd3\xe4\x93\x02W:\x01*\"R/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view\x12\x9b\x02\n" +
+	" GetRefreshableMaterializedStatus\x12=.analytic_service.GetRefreshableMaterializedViewStatusRequest\x1a>.analytic_service.GetRefreshableMaterializedViewStatusResponse\"x\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02[\x12Y/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view/{name}\x12\xf0\x01\n" +
+	"!DeleteRefreshableMaterializedView\x12:.analytic_service.DeleteRefreshableMaterializedViewRequest\x1a\x16.google.protobuf.Empty\"w\x92A\x00\x92\xb5\x18\x0f\n" +
+	"\rproject:write\x82\xd3\xe4\x93\x02[*Y/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_view/{name}\x12\x8b\x02\n" +
+	" ListRefreshableMaterializedViews\x128.analytic_service.ListRefreshableMaterializedViewRequest\x1a9.analytic_service.ListRefreshableMaterializedViewResponse\"r\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02U\x12S/api/v1/analytics/{project_owner}/{project_slug}/sql/refreshable_materialized_views\x12\xa5\x01\n" +
+	"\x0eSaveSharingSQL\x12'.analytic_service.SaveSharingSQLRequest\x1a(.analytic_service.SaveSharingSQLResponse\"@\x92A\x00\x92\xb5\x18\x11\n" +
+	"\x0fsql_query:write\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/v1/analytics/sql/sharing\x12\x95\x01\n" +
+	"\rGetSharingSQL\x12&.analytic_service.GetSharingSQLRequest\x1a'.analytic_service.GetSharingSQLResponse\"3\x92A\x00\x92\xb5\x18\x02\x18\x01\x82\xd3\xe4\x93\x02$\x12\"/api/v1/analytics/sql/sharing/{id}\x1a\t\x92A\x06\n" +
+	"\x04Data2\xf0\a\n" +
+	"\rSearchService\x12\xe6\x01\n" +
 	"\n" +
-	"ListFacets\x12#.analytic_service.ListFacetsRequest\x1a$.analytic_service.ListFacetsResponse\"x\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02bZ9\x127/api/v1/eventlogs/{project_owner}/{project_slug}/facets\x12%/api/v1/eventlogs/{project_id}/facets\x12\xe8\x01\n" +
-	"\bGetFacet\x12!.analytic_service.GetFacetRequest\x1a\".analytic_service.GetFacetResponse\"\x94\x01\xfa\xd2\xe4\x93\x02\n" +
-	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02~:\x01*ZG:\x01*\"B/api/v1/eventlogs/{project_owner}/{project_slug}/facets/{facet_id}\"0/api/v1/eventlogs/{project_id}/facets/{facet_id}\x12\xcb\x01\n" +
-	"\bQueryLog\x12!.analytic_service.LogQueryRequest\x1a\".analytic_service.LogQueryResponse\"x\x92A\x00\x82\xd3\xe4\x93\x02o:\x01*Z8\x126/api/v1/eventlogs/{project_owner}/{project_slug}/query\"0/api/v1/eventlogs/{project_owner}/{project_slug}\x12\xf4\x01\n" +
-	"\x0fQueryLogMetrics\x12!.analytic_service.LogQueryRequest\x1a).analytic_service.QueryLogMetricsResponse\"\x92\x01\x92A\x00\xfa\xd2\xe4\x93\x02\n" +
+	"ListFacets\x12#.analytic_service.ListFacetsRequest\x1a$.analytic_service.ListFacetsResponse\"\x8c\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02bZ9\x127/api/v1/eventlogs/{project_owner}/{project_slug}/facets\x12%/api/v1/eventlogs/{project_id}/facets\x12\xfc\x01\n" +
+	"\bGetFacet\x12!.analytic_service.GetFacetRequest\x1a\".analytic_service.GetFacetResponse\"\xa8\x01\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
+	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02~:\x01*ZG:\x01*\"B/api/v1/eventlogs/{project_owner}/{project_slug}/facets/{facet_id}\"0/api/v1/eventlogs/{project_id}/facets/{facet_id}\x12\xe0\x01\n" +
+	"\bQueryLog\x12!.analytic_service.LogQueryRequest\x1a\".analytic_service.LogQueryResponse\"\x8c\x01\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02o:\x01*Z8\x126/api/v1/eventlogs/{project_owner}/{project_slug}/query\"0/api/v1/eventlogs/{project_owner}/{project_slug}\x12\x88\x02\n" +
+	"\x0fQueryLogMetrics\x12!.analytic_service.LogQueryRequest\x1a).analytic_service.QueryLogMetricsResponse\"\xa6\x01\x92A\x00\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\n" +
 	"\x12\bINTERNAL\x82\xd3\xe4\x93\x02y:\x01*Z:\x128/api/v1/eventlogs/{project_owner}/{project_slug}/metrics\"8/api/v1/eventlogs/{project_owner}/{project_slug}/metrics\x1a\t\x92A\x06\n" +
 	"\x04DataB/Z-sentioxyz/sentio-core/service/analytic/protosb\x06proto3"
 

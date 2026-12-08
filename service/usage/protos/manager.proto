@@ -7,6 +7,7 @@ option go_package = "sentioxyz/sentio-core/service/usage/protos";
 import "google/api/annotations.proto";
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
+import "service/common/protos/common.proto";
 
 service UsageService {
   rpc AsyncSave(AsyncSaveRequest) returns (AsyncSaveResponse);
@@ -14,18 +15,28 @@ service UsageService {
   rpc Statistic(StatisticRequest) returns (StatisticResponse);
 
   rpc CheckOverLimitExt(CheckOverLimitExtRequest) returns (CheckOverLimitResponse) {
+    option (common.auth) = {
+      permission: "project:read"
+      allow_anonymous: true
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/check-over-limit"
     };
   };
 
   rpc StatisticExt (StatisticRequest) returns (StatisticResponse) {
+    option (common.auth) = {
+      // Signed in; the server checks that the caller may read the named owner's usage.
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/statistic"
     };
   };
 
   rpc StatisticAdmin (StatisticRequest) returns (StatisticResponse) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/admin/statistic"
     };
@@ -34,18 +45,27 @@ service UsageService {
   rpc Ranking(RankingRequest) returns (StatisticResponse);
 
   rpc RankingAdmin (RankingRequest) returns (StatisticResponse) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/admin/ranking"
     };
   }
 
   rpc ListSkuCostConfigAdmin(ListSkuCostConfigRequest) returns (ListSkuCostConfigResponse) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/admin/sku-cost"
     };
   }
 
   rpc SetSkuCostAdmin(SetSkuCostRequest) returns (SetSkuCostResponse) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       post: "/api/v1/gateway-manager/admin/sku-cost"
       body: "*"
@@ -53,18 +73,28 @@ service UsageService {
   }
 
   rpc DelSkuCostAdmin(DelSkuCostRequest) returns (DelSkuCostResponse) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       delete: "/api/v1/gateway-manager/admin/sku-cost"
     };
   }
 
   rpc ListSKU(ListSKURequest) returns (ListSKUResponse) {
+    option (common.auth) = {
+      // The SKU price list is public.
+      allow_anonymous: true
+    };
     option (google.api.http) = {
       get: "/api/v1/gateway-manager/sku"
     };
   }
 
   rpc UpdateSKUMetaAdmin(UpdateSKUMetaRequest) returns (google.protobuf.Empty) {
+    option (common.auth) = {
+      permission: "platform:admin"
+    };
     option (google.api.http) = {
       post: "/api/v1/gateway-manager/admin/sku"
       body: "*"

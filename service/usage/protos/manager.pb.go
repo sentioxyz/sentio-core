@@ -13,6 +13,7 @@ import (
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
+	_ "sentioxyz/sentio-core/service/common/protos"
 	sync "sync"
 	unsafe "unsafe"
 )
@@ -2142,7 +2143,7 @@ var File_service_usage_protos_manager_proto protoreflect.FileDescriptor
 
 const file_service_usage_protos_manager_proto_rawDesc = "" +
 	"\n" +
-	"\"service/usage/protos/manager.proto\x12\rusage_service\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"b\n" +
+	"\"service/usage/protos/manager.proto\x12\rusage_service\x1a\x1cgoogle/api/annotations.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\"service/common/protos/common.proto\"b\n" +
 	"\x18CheckOverLimitExtRequest\x12#\n" +
 	"\rproject_owner\x18\x01 \x01(\tR\fprojectOwner\x12!\n" +
 	"\fproject_slug\x18\x02 \x01(\tR\vprojectSlug\"\xe9\x01\n" +
@@ -2313,21 +2314,28 @@ const file_service_usage_protos_manager_proto_rawDesc = "" +
 	"\x1aCheckQueryBalanceRejection\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\x18\n" +
 	"\x14INSUFFICIENT_BALANCE\x10\x01\x12\x17\n" +
-	"\x13UNAUTHORIZED_SIGNER\x10\x022\x99\f\n" +
+	"\x13UNAUTHORIZED_SIGNER\x10\x022\xb2\r\n" +
 	"\fUsageService\x12N\n" +
 	"\tAsyncSave\x12\x1f.usage_service.AsyncSaveRequest\x1a .usage_service.AsyncSaveResponse\x12]\n" +
 	"\x0eCheckOverLimit\x12$.usage_service.CheckOverLimitRequest\x1a%.usage_service.CheckOverLimitResponse\x12N\n" +
-	"\tStatistic\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\x12\x95\x01\n" +
-	"\x11CheckOverLimitExt\x12'.usage_service.CheckOverLimitExtRequest\x1a%.usage_service.CheckOverLimitResponse\"0\x82\xd3\xe4\x93\x02*\x12(/api/v1/gateway-manager/check-over-limit\x12|\n" +
-	"\fStatisticExt\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/v1/gateway-manager/statistic\x12\x84\x01\n" +
-	"\x0eStatisticAdmin\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\"/\x82\xd3\xe4\x93\x02)\x12'/api/v1/gateway-manager/admin/statistic\x12J\n" +
-	"\aRanking\x12\x1d.usage_service.RankingRequest\x1a .usage_service.StatisticResponse\x12~\n" +
-	"\fRankingAdmin\x12\x1d.usage_service.RankingRequest\x1a .usage_service.StatisticResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/v1/gateway-manager/admin/ranking\x12\x9b\x01\n" +
-	"\x16ListSkuCostConfigAdmin\x12'.usage_service.ListSkuCostConfigRequest\x1a(.usage_service.ListSkuCostConfigResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/v1/gateway-manager/admin/sku-cost\x12\x89\x01\n" +
-	"\x0fSetSkuCostAdmin\x12 .usage_service.SetSkuCostRequest\x1a!.usage_service.SetSkuCostResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/gateway-manager/admin/sku-cost\x12\x86\x01\n" +
-	"\x0fDelSkuCostAdmin\x12 .usage_service.DelSkuCostRequest\x1a!.usage_service.DelSkuCostResponse\".\x82\xd3\xe4\x93\x02(*&/api/v1/gateway-manager/admin/sku-cost\x12m\n" +
-	"\aListSKU\x12\x1d.usage_service.ListSKURequest\x1a\x1e.usage_service.ListSKUResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/gateway-manager/sku\x12\x7f\n" +
-	"\x12UpdateSKUMetaAdmin\x12#.usage_service.UpdateSKUMetaRequest\x1a\x16.google.protobuf.Empty\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/v1/gateway-manager/admin/sku2\xe0\x01\n" +
+	"\tStatistic\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\x12\xa9\x01\n" +
+	"\x11CheckOverLimitExt\x12'.usage_service.CheckOverLimitExtRequest\x1a%.usage_service.CheckOverLimitResponse\"D\x92\xb5\x18\x10\n" +
+	"\fproject:read\x18\x01\x82\xd3\xe4\x93\x02*\x12(/api/v1/gateway-manager/check-over-limit\x12\x80\x01\n" +
+	"\fStatisticExt\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\"-\x92\xb5\x18\x00\x82\xd3\xe4\x93\x02#\x12!/api/v1/gateway-manager/statistic\x12\x98\x01\n" +
+	"\x0eStatisticAdmin\x12\x1f.usage_service.StatisticRequest\x1a .usage_service.StatisticResponse\"C\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02)\x12'/api/v1/gateway-manager/admin/statistic\x12J\n" +
+	"\aRanking\x12\x1d.usage_service.RankingRequest\x1a .usage_service.StatisticResponse\x12\x92\x01\n" +
+	"\fRankingAdmin\x12\x1d.usage_service.RankingRequest\x1a .usage_service.StatisticResponse\"A\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02'\x12%/api/v1/gateway-manager/admin/ranking\x12\xaf\x01\n" +
+	"\x16ListSkuCostConfigAdmin\x12'.usage_service.ListSkuCostConfigRequest\x1a(.usage_service.ListSkuCostConfigResponse\"B\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02(\x12&/api/v1/gateway-manager/admin/sku-cost\x12\x9d\x01\n" +
+	"\x0fSetSkuCostAdmin\x12 .usage_service.SetSkuCostRequest\x1a!.usage_service.SetSkuCostResponse\"E\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02+:\x01*\"&/api/v1/gateway-manager/admin/sku-cost\x12\x9a\x01\n" +
+	"\x0fDelSkuCostAdmin\x12 .usage_service.DelSkuCostRequest\x1a!.usage_service.DelSkuCostResponse\"B\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02(*&/api/v1/gateway-manager/admin/sku-cost\x12s\n" +
+	"\aListSKU\x12\x1d.usage_service.ListSKURequest\x1a\x1e.usage_service.ListSKUResponse\")\x92\xb5\x18\x02\x18\x01\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/v1/gateway-manager/sku\x12\x93\x01\n" +
+	"\x12UpdateSKUMetaAdmin\x12#.usage_service.UpdateSKUMetaRequest\x1a\x16.google.protobuf.Empty\"@\x92\xb5\x18\x10\n" +
+	"\x0eplatform:admin\x82\xd3\xe4\x93\x02&:\x01*\"!/api/v1/gateway-manager/admin/sku2\xe0\x01\n" +
 	"\x11QueryUsageService\x12f\n" +
 	"\x11CheckQueryBalance\x12'.usage_service.CheckQueryBalanceRequest\x1a(.usage_service.CheckQueryBalanceResponse\x12c\n" +
 	"\x10ReportQueryUsage\x12&.usage_service.ReportQueryUsageRequest\x1a'.usage_service.ReportQueryUsageResponseB,Z*sentioxyz/sentio-core/service/usage/protosb\x06proto3"

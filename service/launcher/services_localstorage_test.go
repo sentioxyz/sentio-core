@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"errors"
 	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"testing"
@@ -57,4 +59,25 @@ func TestWriteObjectKeepsPreviousOnFailure(t *testing.T) {
 	require.Equal(t, "v1", string(got))
 	entries, _ := os.ReadDir(filepath.Join(base, "bucket"))
 	require.Len(t, entries, 1, "temporary file removed")
+}
+
+// An upload over the limit is refused with 413 and leaves the previous object in place.
+func TestUploadTooLarge(t *testing.T) {
+	base := t.TempDir()
+	rel := filepath.Join("bucket", "obj")
+	require.NoError(t, writeObject(base, rel, bytes.NewReader([]byte("v1"))))
+
+	lsi := &LocalStorageServiceInstance{sharedConfig: &SharedConfig{}}
+	lsi.sharedConfig.Storage.LocalStoragePath = base
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPut, "/upload/bucket/obj", bytes.NewReader(make([]byte, 16)))
+	req.Body = http.MaxBytesReader(rec, req.Body, 8)
+	lsi.handleUpload(rec, req)
+	require.Equal(t, http.StatusRequestEntityTooLarge, rec.Code)
+
+	f, err := openObject(base, rel)
+	require.NoError(t, err)
+	defer f.Close()
+	got, _ := io.ReadAll(f)
+	require.Equal(t, "v1", string(got))
 }

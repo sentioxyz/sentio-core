@@ -2,6 +2,7 @@ package launcher
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -261,7 +262,11 @@ func (lsi *LocalStorageServiceInstance) handleUpload(w http.ResponseWriter, r *h
 		return
 	}
 	if err := writeObject(lsi.sharedConfig.Storage.LocalStoragePath, rel, fileReader); err != nil {
-		http.Error(w, fmt.Sprintf("Failed to write file: %v", err), http.StatusInternalServerError)
+		code := http.StatusInternalServerError
+		if tooLarge := new(http.MaxBytesError); errors.As(err, &tooLarge) {
+			code = http.StatusRequestEntityTooLarge
+		}
+		http.Error(w, fmt.Sprintf("Failed to write file: %v", err), code)
 		return
 	}
 

@@ -61,6 +61,9 @@ func TestTransactionKindRoundTrip(t *testing.T) {
 		{"testdata/iota/consensus-commit-prologue-v1.json", VariationIOTA, "ConsensusCommitPrologueV1", true},
 		{"testdata/iota/randomness-state-update.json", VariationIOTA, "RandomnessStateUpdate", true},
 		{"testdata/iota/end-of-epoch.json", VariationIOTA, "EndOfEpochTransaction", true},
+		// The end-of-epoch transaction that moved iota testnet to protocol 42: it leads with the
+		// TransactionDenyRulesCreate unit (BCS variant 4), followed by ChangeEpochV4.
+		{"testdata/iota/end-of-epoch-deny-rules-create.json", VariationIOTA, "EndOfEpochTransaction", true},
 		{"testdata/iota/genesis.json", VariationIOTA, "Genesis", false},
 	}
 	for _, tc := range cases {

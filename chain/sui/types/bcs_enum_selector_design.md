@@ -248,7 +248,7 @@ with any `enumNum` entry at all.
 
 1. **Pure legacy type** — `HasAnyEnumNum(T)` is false → **position mode**:
    variant index = exported-field position (today's behavior; also what the
-   default selector `""` gets). Nothing changes for `CallArg`, `Command`, etc.
+   default selector `""` gets). Nothing changes for `Command`, `ObjectArg`, etc.
 
 2. **Tagged type, selector resolves variants** — `HasAnyEnumNum(T)` and
    `Resolved(T, S)` is non-empty → **tag mode for `S`**:
@@ -382,8 +382,10 @@ For each variant, validate against **real chain bytes** (do not trust prose):
 
 ## 7. Backward compatibility & risks
 
-- Enums without `enumNum` tags are unchanged (position-based): `CallArg`,
-  `Command`, `ObjectArg`, and `TransactionExpiration` (custom `MarshalBCS`).
+- Enums without `enumNum` tags are unchanged (position-based): `Command`,
+  `ObjectArg`, and `TransactionExpiration` (custom `MarshalBCS`). `CallArg` used
+  to be one of them; it is tagged per chain now, because variant 2 is
+  `FundsWithdrawal` on Sui and `TransactionDependency` on IOTA.
 - Default selector `""` reproduces today's behavior exactly.
 - Risk: a wrong `enumNum` or payload silently corrupts round-trip → mitigated by
   per-variant real-data round-trip tests and by erroring on unknown variants.

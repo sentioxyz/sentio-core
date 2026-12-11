@@ -273,6 +273,18 @@ touching a json shape, add a sample that actually exercises it.
   payload (`StoreExecutionTimeObservations`, `WriteAccumulatorStorageCost`); those
   payloads are `json:"-"` and filled in `DeriveAuxInformationFromBCSV1`. Every
   recent Sui end-of-epoch tx contains them.
+- `CallArg` variant 2 is `FundsWithdrawal` on Sui and `TransactionDependency`
+  (a transaction digest) on IOTA, so `CallArg` carries per-chain `enumNum` tags
+  like `TransactionKind` does.
+- A new end-of-epoch kind first appears in the **last checkpoint of the epoch
+  before** its protocol version takes effect (the end-of-epoch transaction that
+  activates the version carries it): IOTA's `TransactionDenyRulesCreate` sat in a
+  checkpoint that still reported protocol 41. The protocol-version guard cannot
+  see that one coming; only the decoder failing loudly does.
+- IOTA-only kinds: `TransactionDenyRulesUpdate` (TransactionKind 6, a system
+  transaction whose `deny_rules_obj_initial_shared_version` is BCS-only) and
+  `ClaimAccount` (TransactionKind 7, a *user* transaction; its BCS field `kind`
+  is `account_kind` in json, internally tagged as `"type":"smartAccount"`).
 - A non-pointer enum-valued struct field is NOT detected as an enum (the
   reflection check needs the field to be a pointer, since `IsBcsEnum` is a
   pointer receiver). Model nested enum fields as pointers (e.g.

@@ -251,6 +251,9 @@ func DeriveAuxInformationFromBCSV1(data *TransactionDataV1, rawTransaction []byt
 				if targetFW != nil {
 					*targetFW = *decodedFW
 				}
+				if (targetTx.Inputs[i].TransactionDependency == nil) != (decodedTx.Inputs[i].TransactionDependency == nil) {
+					return errors.New("target TransactionDependency nil mismatch with decoded")
+				}
 				continue
 			}
 			// Derive raw bytes from BCS.
@@ -329,6 +332,13 @@ func DeriveAuxInformationFromBCSV1(data *TransactionDataV1, rawTransaction []byt
 		}
 		// randomness_obj_initial_shared_version is not part of the json reply.
 		data.Kind.RandomnessStateUpdate.RandomnessObjInitialSharedVersion = decodedV1.Kind.RandomnessStateUpdate.RandomnessObjInitialSharedVersion
+	case data.Kind.TransactionDenyRulesUpdate != nil:
+		if decodedV1.Kind.TransactionDenyRulesUpdate == nil {
+			return errors.New("decodedV1.Kind.TransactionDenyRulesUpdate is nil")
+		}
+		// deny_rules_obj_initial_shared_version is not part of the json reply.
+		data.Kind.TransactionDenyRulesUpdate.DenyRulesObjInitialSharedVersion =
+			decodedV1.Kind.TransactionDenyRulesUpdate.DenyRulesObjInitialSharedVersion
 	case data.Kind.EndOfEpochTransaction != nil:
 		if decodedV1.Kind.EndOfEpochTransaction == nil {
 			// This indicates a mismatch between the given transaction data and the decoded transaction.

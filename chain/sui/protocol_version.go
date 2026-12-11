@@ -55,8 +55,9 @@ const (
 	// 146 adds no shape: it rejects secp256r1 keys in the SEC1 compact encoding, requires
 	// compressed BLS12-381 protocol keys in validator metadata, charges a flat amount for mutable
 	// inputs of configured system objects and bounds how long a consensus handler checkpoint queue
-	// may stay undrained.
-	maxSupportedSuiProtocolVersion = 146
+	// may stay undrained. 147 adds none: it lets validators register post-quantum public keys in
+	// their metadata, on devnet only, and neither the transaction data nor the grpc protos change.
+	maxSupportedSuiProtocolVersion = 147
 	// maxSupportedIotaProtocolVersion is the same for IOTA, whose protocol versions are numbered
 	// independently of Sui's. 36 adds no shape either: it only tightens validation (input object
 	// versions are checked from the transaction bytes, `<SELF>` is rejected as an identifier) and
@@ -70,10 +71,16 @@ const (
 	// only) lands in the checkpoint summary's opaque version_specific_data, not in transactions.
 	// 41 adds no shape on mainnet or testnet: a consensus commit rule off mainnet and a secp256r1
 	// ecrecover x-range check. Its enable_transaction_dependencies flag is on for neither network;
-	// the CallArg::TransactionDependency input it gates (BCS variant 2, the index Sui gives
-	// FundsWithdrawal) is NOT modeled here, so it must be added before raising this past a version
-	// that turns the flag on for a network we serve.
-	maxSupportedIotaProtocolVersion = 41
+	// the CallArg::TransactionDependency input it gates is BCS variant 2, the index Sui gives
+	// FundsWithdrawal. 42 turns the P-COOL flow on for testnet, which
+	// brings the TransactionDenyRulesCreate end-of-epoch kind (BCS variant 4, a unit, in the
+	// end-of-epoch transaction that activates the version) and the TransactionDenyRulesUpdate
+	// transaction kind (variant 6). Its ClaimAccount transaction kind (variant 7) and 41's
+	// TransactionDependency input stay devnet-only; all four are modeled here now. The rest of 42
+	// adds no shape: Move natives and their gas costs, authenticator signature costs, scorer and
+	// attestation parameters, loaded child value and binary table limits, and the validator
+	// attestation that lands in the checkpoint summary's opaque version_specific_data.
+	maxSupportedIotaProtocolVersion = 42
 )
 
 // Overrides for the constants above; 0 disables the guard for that variation entirely.

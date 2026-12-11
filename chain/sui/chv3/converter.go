@@ -315,6 +315,12 @@ func (m *SlotConverter) ConvertTxn(
 		case txKind.RandomnessStateUpdate != nil:
 			txn.Kind = "RandomnessStateUpdate"
 			txn.IsSystemTx = 1
+		case txKind.TransactionDenyRulesUpdate != nil:
+			txn.Kind = "TransactionDenyRulesUpdate"
+			txn.IsSystemTx = 1
+		case txKind.ClaimAccount != nil:
+			// a user transaction, like a programmable one
+			txn.Kind = "ClaimAccount"
 		default:
 			err = errors.Errorf("unsupported transaction kind: %#v", txKind)
 			return

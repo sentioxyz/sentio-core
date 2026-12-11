@@ -225,6 +225,14 @@ func (s MovePackage) MarshalStructpb() *structpb.Value {
 	})
 }
 
+func (s AccountClaimKind) MarshalStructpb() *structpb.Value {
+	j, err := s.buildRawStruct()
+	if err != nil {
+		panic(err)
+	}
+	return utils.MarshalStructpb(j)
+}
+
 func (s CallArg) MarshalStructpb() *structpb.Value {
 	switch {
 	case s.Pure != nil:
@@ -385,4 +393,5 @@ func init() {
 	utils.RegisterSpecialType(reflect.TypeOf(SharedObjectMutability(0)))
 	utils.RegisterSpecialType(reflect.TypeOf(Event{}))
 	utils.RegisterSpecialType(reflect.TypeOf(EndOfEpochTransactionSingle{}))
+	utils.RegisterSpecialType(reflect.TypeOf(AccountClaimKind{}))
 }

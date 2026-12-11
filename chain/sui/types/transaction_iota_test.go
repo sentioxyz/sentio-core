@@ -9,6 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"google.golang.org/protobuf/types/known/structpb"
 
 	"sentioxyz/sentio-core/chain/sui/types/serde"
 )
@@ -212,4 +213,42 @@ func Test_Iota_CallArg_TransactionDependency_RoundTrip(t *testing.T) {
 	// iota has no CallArg variant 3
 	var unknown CallArg
 	assert.Error(t, decodeHexForSelector(t, "03", VariationIOTA, &unknown))
+}
+
+// The structpb form (what processors receive) must carry the same shape as the json form: it is
+// built by reflection, not through MarshalJSON, so each custom json shape needs its own
+// MarshalStructpb.
+func Test_Iota_NewShapes_StructpbMatchesJSON(t *testing.T) {
+	var denyRulesUpdate, claimAccount TransactionKind
+	require.NoError(t, decodeHexForSelector(t, denyRulesUpdateHex, VariationIOTA, &denyRulesUpdate))
+	require.NoError(t, decodeHexForSelector(t, claimAccountHex, VariationIOTA, &claimAccount))
+	var dependency CallArg
+	require.NoError(t, decodeHexForSelector(t, transactionDependencyHex, VariationIOTA, &dependency))
+	var denyRulesCreate EndOfEpochTransactionSingle
+	require.NoError(t, decodeHexForSelector(t, "04", VariationIOTA, &denyRulesCreate))
+
+	cases := map[string]interface {
+		MarshalStructpb() *structpb.Value
+	}{
+		"TransactionDenyRulesUpdate": denyRulesUpdate,
+		"ClaimAccount":               claimAccount,
+		"TransactionDependency":      dependency,
+		"TransactionDenyRulesCreate": denyRulesCreate,
+	}
+	for name, v := range cases {
+		t.Run(name, func(t *testing.T) {
+			want, err := json.Marshal(v)
+			require.NoError(t, err)
+			got, err := v.MarshalStructpb().MarshalJSON()
+			require.NoError(t, err)
+			assert.JSONEq(t, string(want), string(got))
+		})
+	}
+
+	// and the structpb form of a ClaimAccount decodes back through the json path
+	pb, err := claimAccount.MarshalStructpb().MarshalJSON()
+	require.NoError(t, err)
+	var back TransactionKind
+	require.NoError(t, json.Unmarshal(pb, &back))
+	assert.Equal(t, claimAccountHex, encodeHexForSelector(t, VariationIOTA, &back))
 }

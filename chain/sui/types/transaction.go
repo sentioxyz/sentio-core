@@ -1056,14 +1056,25 @@ type SmartAccountClaim struct {
 	PublicKeyRawBytes Base64Data `json:"public_key_raw_bytes"`
 }
 
-func (s AccountClaimKind) MarshalJSON() ([]byte, error) {
+// accountClaimKindJSON is the internally tagged shape shared by the json and structpb forms.
+type accountClaimKindJSON struct {
+	Type string `json:"type"`
+	*SmartAccountClaim
+}
+
+func (s AccountClaimKind) buildRawStruct() (*accountClaimKindJSON, error) {
 	if s.SmartAccount == nil {
 		return nil, errors.New("invalid AccountClaimKind")
 	}
-	return json.Marshal(&struct {
-		Type string `json:"type"`
-		*SmartAccountClaim
-	}{Type: "smartAccount", SmartAccountClaim: s.SmartAccount})
+	return &accountClaimKindJSON{Type: "smartAccount", SmartAccountClaim: s.SmartAccount}, nil
+}
+
+func (s AccountClaimKind) MarshalJSON() ([]byte, error) {
+	j, err := s.buildRawStruct()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(j)
 }
 
 func (s *AccountClaimKind) UnmarshalJSON(data []byte) error {

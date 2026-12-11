@@ -47,6 +47,7 @@ go_test(
         "structpb_test.go",
         "transaction_command_test.go",
         "transaction_data_v1_test.go",
+        "transaction_iota_test.go",
         "transaction_kind_roundtrip_test.go",
         "transaction_test.go",
         "variation_test.go",
@@ -63,6 +64,7 @@ go_test(
         "@com_github_pkg_errors//:errors",
         "@com_github_stretchr_testify//assert",
         "@com_github_stretchr_testify//require",
+        "@org_golang_google_protobuf//types/known/structpb",
         "@org_uber_go_zap//zapcore",
     ],
 )

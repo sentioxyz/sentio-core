@@ -38,6 +38,7 @@ any node.
 | `iota/consensus-commit-prologue-v1.json` | iota testnet | ConsensusCommitPrologueV1 | 2 | 225937125 | yes |
 | `iota/randomness-state-update.json` | iota testnet | RandomnessStateUpdate | 5 | 225943753 | yes |
 | `iota/end-of-epoch.json` | iota testnet | EndOfEpochTransaction (ChangeEpochV4) | 4 | 225691396 | yes |
+| `iota/end-of-epoch-deny-rules-create.json` | iota testnet | EndOfEpochTransaction (TransactionDenyRulesCreate + ChangeEpochV4), the transaction that activated protocol 42 | 4 | 302106889 | yes |
 | `iota/genesis.json` | iota testnet | Genesis | 1 | 0 | no (payload unmodeled) |
 
 Notes:

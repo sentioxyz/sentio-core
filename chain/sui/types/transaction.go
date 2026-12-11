@@ -217,10 +217,20 @@ func (f FundsWithdrawal) MarshalJSON() ([]byte, error) {
 	return json.Marshal(r)
 }
 
+// CallArg is a BCS enum whose variant 2 differs per chain: Sui's is FundsWithdrawal, IOTA's is
+// TransactionDependency (the digest of a transaction that must have succeeded in the current
+// epoch; no command may use the input). Hence the per-selector enumNum tags.
 type CallArg struct {
-	Pure            *PureValue
-	Object          *ObjectArg
-	FundsWithdrawal *FundsWithdrawal
+	Pure                  *PureValue       `bcs:"enumNum[sui]=0,enumNum[iota]=0"`
+	Object                *ObjectArg       `bcs:"enumNum[sui]=1,enumNum[iota]=1"`
+	FundsWithdrawal       *FundsWithdrawal `bcs:"enumNum[sui]=2"`
+	TransactionDependency *Digest          `bcs:"enumNum[iota]=2"`
+}
+
+// callArgTransactionDependencyJSON is the json-rpc shape of IotaCallArg::TransactionDependency.
+type callArgTransactionDependencyJSON struct {
+	Type   string `json:"type"`
+	Digest Digest `json:"digest"`
 }
 
 type callArgObjectJSON struct {
@@ -256,6 +266,13 @@ func (s *CallArg) UnmarshalJSON(data []byte) error {
 	case "fundsWithdrawal":
 		s.FundsWithdrawal = &FundsWithdrawal{}
 		return json.Unmarshal(data, s.FundsWithdrawal)
+	case "transactionDependency":
+		var dep callArgTransactionDependencyJSON
+		if err := json.Unmarshal(data, &dep); err != nil {
+			return err
+		}
+		s.TransactionDependency = &dep.Digest
+		return nil
 	default:
 		return errors.Errorf("invalid call arg type %s", j.Type)
 	}
@@ -286,6 +303,8 @@ func (s CallArg) MarshalJSON() ([]byte, error) {
 		return json.Marshal(j)
 	case s.FundsWithdrawal != nil:
 		return json.Marshal(s.FundsWithdrawal)
+	case s.TransactionDependency != nil:
+		return json.Marshal(callArgTransactionDependencyJSON{"transactionDependency", *s.TransactionDependency})
 	default:
 		panic(errors.New("invalid CallArg"))
 	}
@@ -739,6 +758,9 @@ type EndOfEpochTransactionSingle struct {
 	ChangeEpochV2 *ChangeEpochV2 `bcs:"enumNum[iota]=1"`
 	ChangeEpochV3 *ChangeEpochV3 `bcs:"enumNum[iota]=2"`
 	ChangeEpochV4 *ChangeEpochV4 `bcs:"enumNum[iota]=3"`
+	// TransactionDenyRulesCreate (iota variant 4) is a unit: it creates the transaction deny rules
+	// object, once, in the end-of-epoch transaction that moves IOTA to the P-COOL flow.
+	TransactionDenyRulesCreate *struct{} `bcs:"enumNum[iota]=4"`
 }
 
 // StoredExecutionTimeObservations is the BCS payload of the
@@ -830,6 +852,8 @@ func (s EndOfEpochTransactionSingle) buildRawStruct() any {
 		j = "ForwardingAddressRegistryCreate"
 	case s.FreezeListCreate != nil:
 		j = "FreezeListCreate"
+	case s.TransactionDenyRulesCreate != nil:
+		j = "TransactionDenyRulesCreate"
 	case s.ChangeEpoch != nil:
 		j = &struct {
 			ChangeEpoch *ChangeEpoch `json:"ChangeEpoch"`
@@ -911,6 +935,8 @@ func (s *EndOfEpochTransactionSingle) UnmarshalJSON(data []byte) error {
 			s.ForwardingAddressRegistryCreate = &struct{}{}
 		case "FreezeListCreate":
 			s.FreezeListCreate = &struct{}{}
+		case "TransactionDenyRulesCreate":
+			s.TransactionDenyRulesCreate = &struct{}{}
 		default:
 			return errors.Errorf("invalid EndOfEpochTransactionSingle %q", str)
 		}
@@ -985,6 +1011,86 @@ type RandomnessStateUpdate struct {
 	RandomnessObjInitialSharedVersion uint64     `json:"-"`
 }
 
+// TransactionDenyRulesUpdate is IOTA's TransactionKind variant 6: a system transaction applying
+// an add/remove delta to the on-chain transaction deny rules (the switch states are absolute).
+// Field order follows the iota-core staged snapshot. deny_rules_obj_initial_shared_version is
+// not part of the json-rpc reply, so it is derived from the decoded BCS
+// (DeriveAuxInformationFromBCSV1).
+type TransactionDenyRulesUpdate struct {
+	Epoch                            Number     `json:"epoch"`
+	Round                            Number     `json:"round"`
+	AddedAddresses                   []Address  `json:"added_addresses"`
+	RemovedAddresses                 []Address  `json:"removed_addresses"`
+	AddedObjects                     []ObjectID `json:"added_objects"`
+	RemovedObjects                   []ObjectID `json:"removed_objects"`
+	AddedPackages                    []ObjectID `json:"added_packages"`
+	RemovedPackages                  []ObjectID `json:"removed_packages"`
+	PackagePublishDisabled           bool       `json:"package_publish_disabled"`
+	PackageUpgradeDisabled           bool       `json:"package_upgrade_disabled"`
+	SharedObjectDisabled             bool       `json:"shared_object_disabled"`
+	UserTransactionDisabled          bool       `json:"user_transaction_disabled"`
+	ReceivingObjectsDisabled         bool       `json:"receiving_objects_disabled"`
+	MoveAuthenticatorDisabled        bool       `json:"move_authenticator_disabled"`
+	DenyRulesObjInitialSharedVersion uint64     `json:"-"`
+}
+
+// ClaimAccountTransaction is IOTA's TransactionKind variant 7: a user transaction that claims
+// the sender's address as an account object. The BCS field is named `kind`; the json-rpc reply
+// calls it `account_kind`.
+type ClaimAccountTransaction struct {
+	AccountKind *AccountClaimKind `json:"account_kind"`
+}
+
+// AccountClaimKind is the BCS enum of account types a ClaimAccount transaction can create. The
+// json-rpc reply tags it internally: {"type":"smartAccount", ...SmartAccountClaim fields}.
+type AccountClaimKind struct {
+	SmartAccount *SmartAccountClaim
+}
+
+func (*AccountClaimKind) IsBcsEnum() {}
+
+// SmartAccountClaim carries the signature scheme flag and the raw public key (no flag prefix) of
+// the claimed address.
+type SmartAccountClaim struct {
+	PublicKeyScheme   uint8      `json:"public_key_scheme"`
+	PublicKeyRawBytes Base64Data `json:"public_key_raw_bytes"`
+}
+
+// accountClaimKindJSON is the internally tagged shape shared by the json and structpb forms.
+type accountClaimKindJSON struct {
+	Type string `json:"type"`
+	*SmartAccountClaim
+}
+
+func (s AccountClaimKind) buildRawStruct() (*accountClaimKindJSON, error) {
+	if s.SmartAccount == nil {
+		return nil, errors.New("invalid AccountClaimKind")
+	}
+	return &accountClaimKindJSON{Type: "smartAccount", SmartAccountClaim: s.SmartAccount}, nil
+}
+
+func (s AccountClaimKind) MarshalJSON() ([]byte, error) {
+	j, err := s.buildRawStruct()
+	if err != nil {
+		return nil, err
+	}
+	return json.Marshal(j)
+}
+
+func (s *AccountClaimKind) UnmarshalJSON(data []byte) error {
+	var j struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &j); err != nil {
+		return err
+	}
+	if j.Type != "smartAccount" {
+		return errors.Errorf("invalid AccountClaimKind type %q", j.Type)
+	}
+	s.SmartAccount = &SmartAccountClaim{}
+	return json.Unmarshal(data, s.SmartAccount)
+}
+
 // TransactionKind is a BCS enum whose variant indices differ between Sui and
 // IOTA, so each field carries per-selector enumNum tags rather than relying on
 // Go field position. See bcs_enum_selector_design.md for the full index table.
@@ -995,24 +1101,27 @@ type RandomnessStateUpdate struct {
 //
 // IOTA: 0 Programmable, 1 Genesis, 2 ConsensusCommitPrologueV1,
 //
-//	3 AuthenticatorStateUpdateV1(deprecated), 4 EndOfEpoch, 5 RandomnessStateUpdate.
+//	3 AuthenticatorStateUpdateV1(deprecated), 4 EndOfEpoch, 5 RandomnessStateUpdate,
+//	6 TransactionDenyRulesUpdate, 7 ClaimAccount.
 //
 // IOTA-only / Sui-only kinds whose payloads have not been verified are tagged
 // for the chain we have validated; an unverified variant decodes to a loud
 // "variant not defined" error rather than silently corrupting a round-trip.
 type TransactionKind struct {
-	ProgrammableTransaction       *ProgrammableTransaction   `bcs:"enumNum[sui]=0,enumNum[iota]=0"`
-	ChangeEpoch                   *ChangeEpoch               `bcs:"enumNum[sui]=1"`
-	Genesis                       *Genesis                   `bcs:"enumNum[sui]=2,enumNum[iota]=1"`
-	ConsensusCommitPrologue       *ConsensusCommitPrologue   `bcs:"enumNum[sui]=3"`
-	AuthenticatorStateUpdate      *AuthenticatorStateUpdate  `bcs:"enumNum[sui]=4"`
-	EndOfEpochTransaction         *EndOfEpochTransaction     `bcs:"enumNum[sui]=5,enumNum[iota]=4"`
-	RandomnessStateUpdate         *RandomnessStateUpdate     `bcs:"enumNum[sui]=6,enumNum[iota]=5"`
-	ConsensusCommitPrologueV2     *ConsensusCommitPrologueV2 `bcs:"enumNum[sui]=7"`
-	ConsensusCommitPrologueV3     *ConsensusCommitPrologueV3 `bcs:"enumNum[sui]=8"`
-	ConsensusCommitPrologueV4     *ConsensusCommitPrologueV4 `bcs:"enumNum[sui]=9"`
-	ProgrammableSystemTransaction *ProgrammableTransaction   `bcs:"enumNum[sui]=10"`
-	ConsensusCommitPrologueV1     *ConsensusCommitPrologueV1 `bcs:"enumNum[iota]=2"`
+	ProgrammableTransaction       *ProgrammableTransaction    `bcs:"enumNum[sui]=0,enumNum[iota]=0"`
+	ChangeEpoch                   *ChangeEpoch                `bcs:"enumNum[sui]=1"`
+	Genesis                       *Genesis                    `bcs:"enumNum[sui]=2,enumNum[iota]=1"`
+	ConsensusCommitPrologue       *ConsensusCommitPrologue    `bcs:"enumNum[sui]=3"`
+	AuthenticatorStateUpdate      *AuthenticatorStateUpdate   `bcs:"enumNum[sui]=4"`
+	EndOfEpochTransaction         *EndOfEpochTransaction      `bcs:"enumNum[sui]=5,enumNum[iota]=4"`
+	RandomnessStateUpdate         *RandomnessStateUpdate      `bcs:"enumNum[sui]=6,enumNum[iota]=5"`
+	ConsensusCommitPrologueV2     *ConsensusCommitPrologueV2  `bcs:"enumNum[sui]=7"`
+	ConsensusCommitPrologueV3     *ConsensusCommitPrologueV3  `bcs:"enumNum[sui]=8"`
+	ConsensusCommitPrologueV4     *ConsensusCommitPrologueV4  `bcs:"enumNum[sui]=9"`
+	ProgrammableSystemTransaction *ProgrammableTransaction    `bcs:"enumNum[sui]=10"`
+	ConsensusCommitPrologueV1     *ConsensusCommitPrologueV1  `bcs:"enumNum[iota]=2"`
+	TransactionDenyRulesUpdate    *TransactionDenyRulesUpdate `bcs:"enumNum[iota]=6"`
+	ClaimAccount                  *ClaimAccountTransaction    `bcs:"enumNum[iota]=7"`
 }
 
 func (s *TransactionKind) Kind() string {
@@ -1044,6 +1153,10 @@ func (s *TransactionKind) Kind() string {
 		return "EndOfEpochTransaction"
 	case s.RandomnessStateUpdate != nil:
 		return "RandomnessStateUpdate"
+	case s.TransactionDenyRulesUpdate != nil:
+		return "TransactionDenyRulesUpdate"
+	case s.ClaimAccount != nil:
+		return "ClaimAccount"
 	default:
 		panic(errors.New("invalid TransactionKind"))
 	}
@@ -1097,6 +1210,10 @@ func (s *TransactionKind) UnmarshalJSON(data []byte) error {
 		return json.Unmarshal(data, &s.EndOfEpochTransaction)
 	case "RandomnessStateUpdate":
 		return json.Unmarshal(data, &s.RandomnessStateUpdate)
+	case "TransactionDenyRulesUpdate":
+		return json.Unmarshal(data, &s.TransactionDenyRulesUpdate)
+	case "ClaimAccount":
+		return json.Unmarshal(data, &s.ClaimAccount)
 	default:
 		return errors.Errorf("invalid tx kind %q", j.Kind)
 	}
@@ -1201,6 +1318,22 @@ func (s TransactionKind) MarshalJSON() ([]byte, error) {
 		}{
 			Kind:                  "RandomnessStateUpdate",
 			RandomnessStateUpdate: s.RandomnessStateUpdate,
+		}
+	case s.TransactionDenyRulesUpdate != nil:
+		j = &struct {
+			Kind string `json:"kind"`
+			*TransactionDenyRulesUpdate
+		}{
+			Kind:                       "TransactionDenyRulesUpdate",
+			TransactionDenyRulesUpdate: s.TransactionDenyRulesUpdate,
+		}
+	case s.ClaimAccount != nil:
+		j = &struct {
+			Kind string `json:"kind"`
+			*ClaimAccountTransaction
+		}{
+			Kind:                    "ClaimAccount",
+			ClaimAccountTransaction: s.ClaimAccount,
 		}
 	}
 	return json.Marshal(j)

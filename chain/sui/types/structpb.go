@@ -156,6 +156,22 @@ func (s TransactionKind) MarshalStructpb() *structpb.Value {
 			Kind:                  "RandomnessStateUpdate",
 			RandomnessStateUpdate: s.RandomnessStateUpdate,
 		}
+	case s.TransactionDenyRulesUpdate != nil:
+		j = &struct {
+			Kind string `json:"kind"`
+			*TransactionDenyRulesUpdate
+		}{
+			Kind:                       "TransactionDenyRulesUpdate",
+			TransactionDenyRulesUpdate: s.TransactionDenyRulesUpdate,
+		}
+	case s.ClaimAccount != nil:
+		j = &struct {
+			Kind string `json:"kind"`
+			*ClaimAccountTransaction
+		}{
+			Kind:                    "ClaimAccount",
+			ClaimAccountTransaction: s.ClaimAccount,
+		}
 	}
 	return utils.MarshalStructpb(j)
 }
@@ -209,6 +225,14 @@ func (s MovePackage) MarshalStructpb() *structpb.Value {
 	})
 }
 
+func (s AccountClaimKind) MarshalStructpb() *structpb.Value {
+	j, err := s.buildRawStruct()
+	if err != nil {
+		panic(err)
+	}
+	return utils.MarshalStructpb(j)
+}
+
 func (s CallArg) MarshalStructpb() *structpb.Value {
 	switch {
 	case s.Pure != nil:
@@ -256,6 +280,8 @@ func (s CallArg) MarshalStructpb() *structpb.Value {
 		return utils.MarshalStructpb(j)
 	case s.FundsWithdrawal != nil:
 		return s.FundsWithdrawal.MarshalStructpb()
+	case s.TransactionDependency != nil:
+		return utils.MarshalStructpb(callArgTransactionDependencyJSON{"transactionDependency", *s.TransactionDependency})
 	default:
 		panic(errors.New("invalid CallArg"))
 	}
@@ -367,4 +393,5 @@ func init() {
 	utils.RegisterSpecialType(reflect.TypeOf(SharedObjectMutability(0)))
 	utils.RegisterSpecialType(reflect.TypeOf(Event{}))
 	utils.RegisterSpecialType(reflect.TypeOf(EndOfEpochTransactionSingle{}))
+	utils.RegisterSpecialType(reflect.TypeOf(AccountClaimKind{}))
 }

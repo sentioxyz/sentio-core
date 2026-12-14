@@ -80,11 +80,11 @@ func (ct *ClickhouseTransaction) toWrappedTransaction() (sol.WrappedTransaction,
 	if err != nil {
 		return sol.WrappedTransaction{}, errors.Wrapf(err, "parse signature %d/%s failed", ct.Slot, ct.Signature)
 	}
-	var transaction *rpc.ParsedTransaction
+	var transaction *sol.ParsedTransaction
 	if err = json.Unmarshal([]byte(ct.TransactionJSON), &transaction); err != nil {
 		return sol.WrappedTransaction{}, errors.Wrapf(err, "unmarshal transaction %d/%s failed", ct.Slot, ct.Signature)
 	}
-	var meta *rpc.ParsedTransactionMeta
+	var meta *sol.ParsedTransactionMeta
 	if err = json.Unmarshal([]byte(ct.MetaJSON), &meta); err != nil {
 		return sol.WrappedTransaction{}, errors.Wrapf(err, "unmarshal meta %d/%s failed", ct.Slot, ct.Signature)
 	}

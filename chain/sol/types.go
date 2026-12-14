@@ -128,20 +128,20 @@ func (p FindTransactionsParam) ProgramSet() map[string]struct{} {
 // WrappedTransaction is a full parsed transaction with its in-block index, returned by
 // sol_findTransactions.
 type WrappedTransaction struct {
-	TransactionIndex uint32                     `json:"transactionIndex"`
-	Signature        solana.Signature           `json:"signature"`
-	Version          rpc.TransactionVersion     `json:"version"`
-	Transaction      *rpc.ParsedTransaction     `json:"transaction"`
-	Meta             *rpc.ParsedTransactionMeta `json:"meta"`
+	TransactionIndex uint32                 `json:"transactionIndex"`
+	Signature        solana.Signature       `json:"signature"`
+	Version          rpc.TransactionVersion `json:"version"`
+	Transaction      *ParsedTransaction     `json:"transaction"`
+	Meta             *ParsedTransactionMeta `json:"meta"`
 }
 
-// ToParsedTransactionResult builds the rpc.GetParsedTransactionResult shape the driver serializes
+// ToParsedTransactionResult builds the getTransaction(jsonParsed) result shape the driver serializes
 // as the raw transaction.
 func (t WrappedTransaction) ToParsedTransactionResult(
 	slot uint64,
 	blockTime *solana.UnixTimeSeconds,
-) *rpc.GetParsedTransactionResult {
-	return &rpc.GetParsedTransactionResult{
+) *ParsedTransactionResult {
+	return &ParsedTransactionResult{
 		Slot:        slot,
 		BlockTime:   blockTime,
 		Transaction: t.Transaction,
@@ -179,12 +179,12 @@ type GetContractStartBlockResult struct {
 
 // CollectProgramIDs returns the deduplicated, sorted set of program ids invoked by a parsed
 // transaction (top-level and inner instructions). It is the index used for instruction lookups.
-func CollectProgramIDs(tx *rpc.ParsedTransaction, meta *rpc.ParsedTransactionMeta) []string {
+func CollectProgramIDs(tx *ParsedTransaction, meta *ParsedTransactionMeta) []string {
 	if tx == nil {
 		return nil
 	}
 	programs := make(map[string]struct{})
-	collect := func(instructions []*rpc.ParsedInstruction) {
+	collect := func(instructions []*ParsedInstruction) {
 		for _, in := range instructions {
 			if in != nil {
 				programs[in.ProgramId.String()] = struct{}{}

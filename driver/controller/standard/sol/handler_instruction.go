@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 
 	"github.com/gagliardetto/solana-go"
-	"github.com/gagliardetto/solana-go/rpc"
 	"github.com/pkg/errors"
 
+	solcore "sentioxyz/sentio-core/chain/sol"
 	"sentioxyz/sentio-core/common/utils"
 	"sentioxyz/sentio-core/driver/controller"
 	"sentioxyz/sentio-core/driver/controller/standard"
@@ -46,7 +46,7 @@ func (a HandlerAgentInstruction) BuildBindingDataList(
 			continue
 		}
 		// get instructions
-		var instructions []*rpc.ParsedInstruction
+		var instructions []*solcore.ParsedInstruction
 		var indexStartOffset int
 		if a.ProcessInnerInstruction && tx.Meta != nil {
 			for _, innerInstruction := range tx.Meta.InnerInstructions {
@@ -79,7 +79,7 @@ func (a HandlerAgentInstruction) BuildBindingDataList(
 			// get instructionData
 			var instructionData string
 			if a.ProcessRawInstruction {
-				instructionData = instruction.Data.String()
+				instructionData = instruction.Data
 			}
 			// get raw transaction
 			var rawTx *string

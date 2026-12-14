@@ -13,6 +13,7 @@ go_library(
     deps = [
         "//chain/chain",
         "//chain/clientpool",
+        "//common/envconf",
         "//common/https",
         "//common/range",
         "//common/utils",

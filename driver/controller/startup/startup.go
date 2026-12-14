@@ -109,7 +109,11 @@ func (c *baseStartupController) connectToUsageService(ctx context.Context) error
 		logger.Warnf("no usage service so will not connect to usage service")
 		return nil
 	}
-	conn, err := rpc.Dial(c.config.UsageService, c.dialOptions()...)
+	opts, err := c.usageDialOptions()
+	if err != nil {
+		return err
+	}
+	conn, err := rpc.Dial(c.config.UsageService, opts...)
 	if err != nil {
 		return errors.Wrapf(err, "dial to usage service %s failed", c.config.UsageService)
 	}
@@ -132,7 +136,11 @@ func (c *baseStartupController) connectToDBRegistryService(ctx context.Context) 
 		logger.Warnf("no db registry service configured so will not connect to it")
 		return nil
 	}
-	conn, err := rpc.Dial(c.config.DBRegistryService, c.dialOptions()...)
+	opts, err := c.usageDialOptions()
+	if err != nil {
+		return err
+	}
+	conn, err := rpc.Dial(c.config.DBRegistryService, opts...)
 	if err != nil {
 		return errors.Wrapf(err, "dial to db registry service %s failed", c.config.DBRegistryService)
 	}

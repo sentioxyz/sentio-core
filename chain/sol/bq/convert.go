@@ -1,7 +1,7 @@
 // Package bq implements the BigQuery-backed sol/supernode.Storage. It serves Solana history that
 // predates the ClickHouse range from the public BigQuery dataset
 // bigquery-public-data.crypto_solana_mainnet_us, reconstructing the same jsonParsed shapes
-// (rpc.ParsedTransaction / rpc.ParsedTransactionMeta / rpc.GetBlockResult) that the ClickHouse
+// (sol.ParsedTransaction / sol.ParsedTransactionMeta / rpc.GetBlockResult) that the ClickHouse
 // store produces. See chain/sol/BIGQUERY_DATASOURCE_DESIGN.md for the full field mapping.
 package bq
 
@@ -106,7 +106,7 @@ type instructionRow struct {
 
 // ---------------------------------------------------------------------------
 // Wire structs: the only part of the reconstruction that must go through JSON.
-// rpc.ParsedInstruction.Parsed is an InstructionInfoEnvelope whose fields are unexported with no
+// sol.ParsedInstruction.Parsed is an InstructionInfoEnvelope whose fields are unexported with no
 // constructor, so a parsed instruction can only be built by unmarshalling JSON into it.
 // ---------------------------------------------------------------------------
 
@@ -211,15 +211,15 @@ func toWrappedTransaction(tx txRow, instrs []instructionRow) (sol.WrappedTransac
 		computeUnits = &c
 	}
 
-	transaction := &rpc.ParsedTransaction{
+	transaction := &sol.ParsedTransaction{
 		Signatures: []solana.Signature{sig},
-		Message: rpc.ParsedMessage{
+		Message: sol.ParsedMessage{
 			AccountKeys:     accountKeys,
 			Instructions:    topInstructions,
 			RecentBlockHash: tx.RecentBlockHash,
 		},
 	}
-	meta := &rpc.ParsedTransactionMeta{
+	meta := &sol.ParsedTransactionMeta{
 		Err:                  errVal,
 		Fee:                  uint64(tx.Fee.Int64), // 0 when NULL
 		PreBalances:          pre,
@@ -270,8 +270,8 @@ func splitInstructions(instrs []instructionRow) (top []instructionRow, inner map
 	return top, inner
 }
 
-func buildInstructions(rows []instructionRow, stackHeight int64) ([]*rpc.ParsedInstruction, error) {
-	out := make([]*rpc.ParsedInstruction, 0, len(rows))
+func buildInstructions(rows []instructionRow, stackHeight int64) ([]*sol.ParsedInstruction, error) {
+	out := make([]*sol.ParsedInstruction, 0, len(rows))
 	for _, in := range rows {
 		pi, err := buildInstruction(in, stackHeight)
 		if err != nil {
@@ -283,7 +283,7 @@ func buildInstructions(rows []instructionRow, stackHeight int64) ([]*rpc.ParsedI
 }
 
 // buildInnerInstructions builds the meta.innerInstructions list, ordered by parent index ascending.
-func buildInnerInstructions(inner map[int64][]instructionRow) ([]rpc.ParsedInnerInstruction, error) {
+func buildInnerInstructions(inner map[int64][]instructionRow) ([]sol.ParsedInnerInstruction, error) {
 	if len(inner) == 0 {
 		return nil, nil
 	}
@@ -293,21 +293,21 @@ func buildInnerInstructions(inner map[int64][]instructionRow) ([]rpc.ParsedInner
 	}
 	sort.Slice(parents, func(i, j int) bool { return parents[i] < parents[j] })
 
-	out := make([]rpc.ParsedInnerInstruction, 0, len(parents))
+	out := make([]sol.ParsedInnerInstruction, 0, len(parents))
 	for _, p := range parents {
 		instructions, err := buildInstructions(inner[p], stackHeightInner)
 		if err != nil {
 			return nil, err
 		}
-		out = append(out, rpc.ParsedInnerInstruction{Index: uint64(p), Instructions: instructions})
+		out = append(out, sol.ParsedInnerInstruction{Index: uint64(p), Instructions: instructions})
 	}
 	return out, nil
 }
 
-// buildInstruction converts a single instruction row to an rpc.ParsedInstruction by marshalling a
+// buildInstruction converts a single instruction row to a sol.ParsedInstruction by marshalling a
 // wire representation and unmarshalling it back (the only way to populate the unexported
 // InstructionInfoEnvelope in the parsed case).
-func buildInstruction(in instructionRow, stackHeight int64) (*rpc.ParsedInstruction, error) {
+func buildInstruction(in instructionRow, stackHeight int64) (*sol.ParsedInstruction, error) {
 	w := wireInstruction{ProgramID: in.ProgramID, StackHeight: stackHeight}
 	if in.Program.Valid && in.Program.StringVal != "" {
 		// Parsed instruction: program + parsed{type, info}.
@@ -343,7 +343,7 @@ func buildInstruction(in instructionRow, stackHeight int64) (*rpc.ParsedInstruct
 	if err != nil {
 		return nil, errors.Wrap(err, "marshal wire instruction")
 	}
-	var pi rpc.ParsedInstruction
+	var pi sol.ParsedInstruction
 	if err := json.Unmarshal(raw, &pi); err != nil {
 		return nil, errors.Wrap(err, "unmarshal parsed instruction")
 	}

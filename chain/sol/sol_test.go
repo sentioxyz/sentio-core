@@ -14,15 +14,15 @@ var testSig = solana.MustSignatureFromBase58(
 
 func buildParsedTx(sig solana.Signature, topProgram, innerProgram solana.PublicKey) ParsedTransactionWithMeta {
 	return ParsedTransactionWithMeta{
-		Transaction: &rpc.ParsedTransaction{
+		Transaction: &ParsedTransaction{
 			Signatures: []solana.Signature{sig},
-			Message: rpc.ParsedMessage{
-				Instructions: []*rpc.ParsedInstruction{{ProgramId: topProgram}},
+			Message: ParsedMessage{
+				Instructions: []*ParsedInstruction{{ProgramId: topProgram}},
 			},
 		},
-		Meta: &rpc.ParsedTransactionMeta{
-			InnerInstructions: []rpc.ParsedInnerInstruction{
-				{Instructions: []*rpc.ParsedInstruction{{ProgramId: innerProgram}}},
+		Meta: &ParsedTransactionMeta{
+			InnerInstructions: []ParsedInnerInstruction{
+				{Instructions: []*ParsedInstruction{{ProgramId: innerProgram}}},
 			},
 		},
 		Version: rpc.LegacyTransactionVersion,

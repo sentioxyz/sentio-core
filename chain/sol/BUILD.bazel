@@ -5,6 +5,7 @@ go_library(
     srcs = [
         "client.go",
         "extserver.go",
+        "parsed.go",
         "slot.go",
         "types.go",
     ],
@@ -28,9 +29,18 @@ go_test(
     name = "sol_test",
     srcs = [
         "latest_header_test.go",
+        "parsed_test.go",
         "sol_test.go",
     ],
+    data = glob(["testdata/**"]),
     embed = [":sol"],
+    embedsrcs = [
+        "testdata/parsed-tx-edge-cases.json",
+        "testdata/parsed-tx-legacy.json",
+        "testdata/parsed-tx-v0-lookup-tables.json",
+        "testdata/parsed-tx-v1-failed.json",
+        "testdata/parsed-tx-v1-large-data.json",
+    ],
     deps = [
         "@com_github_gagliardetto_solana_go//:solana-go",
         "@com_github_gagliardetto_solana_go//rpc",

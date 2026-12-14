@@ -80,8 +80,8 @@ type parsedBlockResult struct {
 }
 
 type parsedTransactionWithMeta struct {
-	Transaction *rpc.ParsedTransaction     `json:"transaction"`
-	Meta        *rpc.ParsedTransactionMeta `json:"meta"`
+	Transaction *solcore.ParsedTransaction     `json:"transaction"`
+	Meta        *solcore.ParsedTransactionMeta `json:"meta"`
 }
 
 // callContext applies the concurrency token + statistics around a native Solana RPC call, dispatched

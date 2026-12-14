@@ -6,6 +6,7 @@ import (
 	"net/url"
 	"reflect"
 	"sentioxyz/sentio-core/chain/clientpool"
+	"sentioxyz/sentio-core/common/envconf"
 	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/utils"
 	"time"
@@ -48,7 +49,12 @@ type Client struct {
 	notifier clientpool.UsedNotifier
 }
 
-var httpClient = https.NewClient(https.WithTimeout(time.Minute))
+// httpTimeout bounds every request this package sends, whatever method_timeout says: a per-method
+// timeout longer than this is cut short here. getBlock on a block full of large transactions can
+// take a node more than a minute to serialize as jsonParsed, so the ceiling is overridable.
+var httpTimeout = envconf.LoadDuration("SENTIO_SOL_HTTP_TIMEOUT", 2*time.Minute, envconf.WithMinDuration(time.Second))
+
+var httpClient = https.NewClient(https.WithTimeout(httpTimeout))
 
 func NewClient(config ClientConfig, notifier clientpool.UsedNotifier) *Client {
 	client := rpc.NewWithCustomRPCClient(

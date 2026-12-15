@@ -55,9 +55,14 @@ const (
 	// 146 adds no shape: it rejects secp256r1 keys in the SEC1 compact encoding, requires
 	// compressed BLS12-381 protocol keys in validator metadata, charges a flat amount for mutable
 	// inputs of configured system objects and bounds how long a consensus handler checkpoint queue
-	// may stay undrained. 147 adds none: it lets validators register post-quantum public keys in
-	// their metadata, on devnet only, and neither the transaction data nor the grpc protos change.
-	maxSupportedSuiProtocolVersion = 147
+	// may stay undrained. 147 adds none: it charges for type instantiations and applies the
+	// pre-execution charge to transactions that fail early. 148 adds none either: validators may
+	// register post-quantum public keys in their metadata (devnet only), validators share denied
+	// signature schemes through consensus, a multisig whose signature count differs from its
+	// bitmap is rejected, and the ML-DSA-65 verification Move native is priced and turned on off
+	// mainnet. Neither the transaction data nor the grpc protos change with 147 or 148; the
+	// SignatureScheme SECP384R1 value the protos gained is not enabled by either version.
+	maxSupportedSuiProtocolVersion = 148
 	// maxSupportedIotaProtocolVersion is the same for IOTA, whose protocol versions are numbered
 	// independently of Sui's. 36 adds no shape either: it only tightens validation (input object
 	// versions are checked from the transaction bytes, `<SELF>` is rejected as an identifier) and
@@ -80,7 +85,10 @@ const (
 	// adds no shape: Move natives and their gas costs, authenticator signature costs, scorer and
 	// attestation parameters, loaded child value and binary table limits, and the validator
 	// attestation that lands in the checkpoint summary's opaque version_specific_data.
-	maxSupportedIotaProtocolVersion = 42
+	// 43 turns ClaimAccount on for testnet, together with the built-in Move authenticators and
+	// SmartAccounts, whose signatures travel as opaque bytes; it adds no shape beyond the
+	// already modeled ClaimAccount kind. 44 changes nothing.
+	maxSupportedIotaProtocolVersion = 44
 )
 
 // Overrides for the constants above; 0 disables the guard for that variation entirely.

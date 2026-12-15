@@ -33,10 +33,12 @@ go_test(
     ],
     embed = [":fuel"],
     deps = [
+        "//chain/clientpool",
         "@com_github_ethereum_go_ethereum//common",
         "@com_github_pkg_errors//:errors",
         "@com_github_sentioxyz_fuel_go//:fuel-go",
         "@com_github_sentioxyz_fuel_go//types",
         "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
     ],
 )

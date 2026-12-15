@@ -105,12 +105,23 @@ func IsQueryErrors(err error) bool {
 	return errors.As(err, &queryErrors)
 }
 
+// isBrokenError reports whether err says the endpoint itself is unhealthy. A query error is the node
+// answering, and a canceled or timed-out call says nothing about the endpoint: the caller gave up, or this
+// one request was too heavy for its deadline. Banning the endpoint for either takes it away from every
+// other caller, and the pool would go on to ban each remaining endpoint with the same dead context.
+func isBrokenError(err error) bool {
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return false
+	}
+	return !IsQueryErrors(err)
+}
+
 func (c *Client) _getLatest(ctx context.Context) (clientpool.Block, clientpool.Result) {
 	callCtx, cancel := context.WithTimeout(ctx, c.config.GetLatestTimeout)
 	defer cancel()
 	latest, err := c.client.GetLatestBlockHeader(callCtx)
 	if err != nil {
-		return clientpool.Block{}, clientpool.Result{Err: err, Broken: !IsQueryErrors(err)}
+		return clientpool.Block{}, clientpool.Result{Err: err, Broken: isBrokenError(err)}
 	}
 	return clientpool.Block{
 		Number:    uint64(latest.Height),
@@ -142,7 +153,7 @@ func (c *Client) _getBlock(
 	req := types.QueryBlockParams{Height: &height}
 	blk, err := c.client.GetBlock(callCtx, req, opt)
 	if err != nil {
-		return nil, clientpool.Result{Err: err, Broken: !IsQueryErrors(err)}
+		return nil, clientpool.Result{Err: err, Broken: isBrokenError(err)}
 	}
 	if err = c._checkBlock(bn, blk); err != nil {
 		return nil, clientpool.Result{Err: err, BrokenForTask: true}
@@ -163,7 +174,7 @@ func (c *Client) _getBlocks(
 	})
 	blocks, err := c.client.GetBlocks(callCtx, req, opt)
 	if err != nil {
-		return nil, clientpool.Result{Err: err, Broken: !IsQueryErrors(err)}
+		return nil, clientpool.Result{Err: err, Broken: isBrokenError(err)}
 	}
 	for i, block := range blocks {
 		if err = c._checkBlock(bns[i], block); err != nil {

@@ -68,7 +68,8 @@ BCS mismatch there must halt slot loading, not be skipped. See
   `UNKNOWN = 0`).
 - **Most authoritative for exact BCS layout**: the serde-reflection staged
   snapshots — `MystenLabs/sui` `crates/sui-types/tests/snapshots/format__sui.yaml.snap`
-  and `iotaledger/iota` `crates/iota-core/tests/staged/iota.yaml`. They give every
+  and `iotaledger/iota` `crates/iota-types/tests/snapshots/format__iota.yaml.snap` (it was
+  `crates/iota-core/tests/staged/iota.yaml` up to the v1.38 release tags). They give every
   enum's exact variant index and every struct's field order/types (e.g. the
   `EndOfEpochTransactionKind` index order, which does NOT match the json-rpc-types
   enum order). Prefer these over reading `.rs` declaration order when in doubt.
@@ -157,7 +158,8 @@ events, balanceChanges) comes from the **json reply, not `rawTransaction`**, so 
 is out of the BCS round-trip and not part of this audit.
 
 To fetch the snapshots: `gh api repos/MystenLabs/sui/contents/crates/sui-types/tests/snapshots/format__sui.yaml.snap -q .content | base64 -d`
-and `gh api repos/iotaledger/iota/contents/crates/iota-core/tests/staged/iota.yaml -q .content | base64 -d`.
+and `gh api repos/iotaledger/iota/contents/crates/iota-types/tests/snapshots/format__iota.yaml.snap -q .content | base64 -d`
+(add `?ref=<tag>` with the old `crates/iota-core/tests/staged/iota.yaml` path for tags up to v1.38).
 
 ## The JSON path has its own authority — audit it separately from BCS
 

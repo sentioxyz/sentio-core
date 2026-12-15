@@ -154,6 +154,12 @@ func isBrokenError(err error) bool {
 	if err == nil {
 		return false
 	}
+	// A canceled or timed-out call says nothing about the endpoint's health: the caller gave up, or this
+	// one request was too heavy for its deadline. Banning the endpoint for it takes every other caller
+	// down with it, and the pool would go on to ban each remaining endpoint with the same dead context.
+	if errors.Is(err, context.Canceled) || errors.Is(err, context.DeadlineExceeded) {
+		return false
+	}
 	var httpErr *jsonrpc.HTTPError
 	if errors.As(err, &httpErr) {
 		return httpErr.Code != http.StatusBadRequest && httpErr.Code != http.StatusNotFound

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"strings"
 	"sync"
@@ -90,6 +91,28 @@ type RequestSource struct {
 func (s RequestSource) BoolLabel(key string) bool {
 	v, _ := s.Labels[key].(bool)
 	return v
+}
+
+// UintLabel returns the label key as a non-negative integer. ok is false when the label is unset or is
+// not one. A label from RequestSourceHeader arrives as a JSON number, hence the float64 case.
+func (s RequestSource) UintLabel(key string) (value uint64, ok bool) {
+	switch v := s.Labels[key].(type) {
+	case float64:
+		if v >= 0 && v == math.Trunc(v) && v < 1<<63 {
+			return uint64(v), true
+		}
+	case int:
+		if v >= 0 {
+			return uint64(v), true
+		}
+	case int64:
+		if v >= 0 {
+			return uint64(v), true
+		}
+	case uint64:
+		return v, true
+	}
+	return 0, false
 }
 
 func (s RequestSource) Summary() string {
@@ -240,8 +263,9 @@ const HTTPRequestMethod = "methodHTTP"
 // Its value is a JSON-encoded RequestSource (Name + Labels fields only).
 const RequestSourceHeader = "X-Sentio-Source"
 
-// Labels an upstream proxy may set to true in RequestSourceHeader to control how the request is served.
-// A source recognized by its IP keeps its own labels, so they only apply to sources from the header.
+// Labels an upstream proxy may set in RequestSourceHeader to control how the request is served: to true,
+// unless said otherwise. A source recognized by its IP keeps its own labels, so they only apply to
+// sources from the header.
 const (
 	// NeverDowngradeLabel: only serve the request with the pool's top-priority endpoints. The proxy passes
 	// clientpool.NeverDowngrade, so the request neither waits for nor triggers a priority downgrade.
@@ -252,6 +276,9 @@ const (
 	// It matters for a chain whose nodes answer the older blocks by other, far more expensive means; such a
 	// chain declares where its native range starts, and a query below it is rejected instead of proxied.
 	NativeStateOnlyLabel = "native_state_only"
+	// MaxRangeSpanLabel: a number, the largest block span (to - from) a range query of the request may
+	// cover. It can only tighten the span the super node allows anyway, never widen it.
+	MaxRangeSpanLabel = "max_range_span"
 )
 
 func (s *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {

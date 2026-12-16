@@ -102,9 +102,44 @@ func withSizeOf[ELEM any](sizeOf func(ELEM) int) queryOption[ELEM] {
 
 func unsupportedTag[ELEM any](opts queryOptions[ELEM], tag rpc.BlockNumber) error {
 	if opts.rejectUnsupportedTags {
-		return errors.Errorf("block tag %q is not supported, use latest or an explicit block number", tag.String())
+		return unsupportedTagError(tag)
 	}
 	return jsonrpc.CallNextMiddleware
+}
+
+// rangeSpanCap is the block span cap of a range query. capped tells a cap of 0, which only admits a
+// single block, from no cap at all. fromSource is set when the request source asked for one with
+// jsonrpc.MaxRangeSpanLabel: the range must then be known here in full, so a block tag that only the
+// chain node could resolve is rejected instead of passed on unchecked.
+type rangeSpanCap struct {
+	span       uint64
+	capped     bool
+	fromSource bool
+}
+
+// sourceRangeSpanCap returns the span cap of a range query from the request source in ctx: maxSpan
+// (0 = uncapped), tightened to the source's jsonrpc.MaxRangeSpanLabel if it carries one.
+func sourceRangeSpanCap(ctx context.Context, maxSpan uint64) rangeSpanCap {
+	var src jsonrpc.RequestSource
+	if ctxData := jsonrpc.GetCtxData(ctx); ctxData != nil {
+		src = ctxData.ReqSrc
+	}
+	return tightenRangeSpan(src, maxSpan)
+}
+
+func tightenRangeSpan(src jsonrpc.RequestSource, maxSpan uint64) rangeSpanCap {
+	span, ok := src.UintLabel(jsonrpc.MaxRangeSpanLabel)
+	if !ok {
+		return rangeSpanCap{span: maxSpan, capped: maxSpan > 0}
+	}
+	if maxSpan > 0 && maxSpan < span {
+		span = maxSpan
+	}
+	return rangeSpanCap{span: span, capped: true, fromSource: true}
+}
+
+func unsupportedTagError(tag rpc.BlockNumber) error {
+	return errors.Errorf("block tag %q is not supported, use latest or an explicit block number", tag.String())
 }
 
 // queryWithCache resolves the requested range, checks the span cap, and serves it from the
@@ -130,6 +165,7 @@ func queryWithCache[ELEM any](
 	for _, option := range options {
 		option(&opts)
 	}
+	spanCap := sourceRangeSpanCap(ctx, maxQueryRangeSize)
 	if blockHash != nil {
 		st, err := slotCache.GetByHash(ctx, blockHash.String())
 		if err != nil {
@@ -163,7 +199,8 @@ func queryWithCache[ELEM any](
 			toBlock = utils.WrapPointer(rpc.LatestBlockNumber)
 		}
 		// slotCache only holds the latest block, other tags fall through to the next handler
-		// (or are rejected outright, see withoutTagFallthrough)
+		// (or are rejected outright, see withoutTagFallthrough and rangeSpanCap.fromSource)
+		opts.rejectUnsupportedTags = opts.rejectUnsupportedTags || spanCap.fromSource
 		if *fromBlock < 0 && *fromBlock != rpc.LatestBlockNumber {
 			return nil, unsupportedTag(opts, *fromBlock)
 		}
@@ -205,8 +242,8 @@ func queryWithCache[ELEM any](
 	// The span cap applies to the REQUESTED range — a caller-visible contract — not to the
 	// sub-range left over after the latest-slot cache serves its part: whether the cache covers
 	// some blocks is an internal, dynamically changing detail a caller cannot reason about.
-	if maxQueryRangeSize > 0 {
-		if err := chain.CheckQuerySpan(sn, en, maxQueryRangeSize); err != nil {
+	if spanCap.capped {
+		if err := chain.CheckQuerySpan(sn, en, spanCap.span); err != nil {
 			return nil, err
 		}
 	}

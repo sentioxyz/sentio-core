@@ -16,6 +16,7 @@ import (
 
 	solcore "sentioxyz/sentio-core/chain/sol"
 	"sentioxyz/sentio-core/common/concurrency"
+	"sentioxyz/sentio-core/common/envconf"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/utils"
 	"sentioxyz/sentio-core/driver/controller"
@@ -370,6 +371,17 @@ func (c *nativeClient) getSignaturesForAddress(
 	return sigs, nil
 }
 
+// nativeFindTransactionsTimeout must cover a whole getBlock(jsonParsed, full) call, which FindTransactions
+// issues for every matched slot. A node needs tens of seconds to encode a block packed with transactions
+// that carry large instruction data, and a slot that cannot be fetched within the timeout never can:
+// the fetcher retries the same slot until it gives up and the processor stops advancing.
+var nativeFindTransactionsTimeout = envconf.LoadDuration(
+	"SENTIO_SOL_NATIVE_FIND_TRANSACTIONS_TIMEOUT", 2*time.Minute, envconf.WithMinDuration(time.Second))
+
+func (c *nativeClient) FindTransactionsTimeout() time.Duration {
+	return nativeFindTransactionsTimeout
+}
+
 func (c *nativeClient) FindTransactions(
 	ctx context.Context,
 	from, to uint64,
@@ -527,6 +539,7 @@ func (c *nativeClient) Snapshot() any {
 			"firstBlockNumber":    c.firstBlockNumber,
 			"watchLatestInterval": c.watchLatestInterval.String(),
 			"getLatestTimeout":    c.getLatestTimeout.String(),
+			"findTxTimeout":       c.FindTransactionsTimeout().String(),
 		},
 		"savedFirstBlockNumber":  c.savedFirstBlockNumber.Load(),
 		"savedLatestBlockNumber": c.savedLatestBlockNumber.Load(),

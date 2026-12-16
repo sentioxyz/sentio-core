@@ -6,6 +6,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/gagliardetto/solana-go"
+	"github.com/gagliardetto/solana-go/rpc"
 	"github.com/stretchr/testify/assert"
 
 	"sentioxyz/sentio-core/driver/controller/data"
@@ -81,4 +83,28 @@ func Test_queryInterval(t *testing.T) {
 	bns, err := data.QueryInterval(ctx, s, e, first, latest, req, timeGetter)
 	assert.NoError(t, err)
 	fmt.Printf("!!! result: %v\n", bns)
+}
+
+// Test_txFetcherUsesClientFindTransactionsTimeout checks that the transaction fetcher bounds a query with
+// the timeout of the client it runs on: a native client fetches whole jsonParsed blocks and needs far
+// longer than the super node does for an already filtered answer.
+func Test_txFetcherUsesClientFindTransactionsTimeout(t *testing.T) {
+	native, err := newNativeClient("http://127.0.0.1:1", 1, 0, time.Second)
+	assert.NoError(t, err)
+	supernode := &supernodeClient{}
+
+	assert.Equal(t, 15*time.Second, supernode.FindTransactionsTimeout())
+	assert.Equal(t, 2*time.Minute, native.FindTransactionsTimeout())
+	assert.Equal(t, native.FindTransactionsTimeout().String(),
+		native.Snapshot().(map[string]any)["config"].(map[string]any)["findTxTimeout"])
+
+	blockTime := solana.UnixTimeSeconds(1)
+	latest := Block{Slot: 100, GetBlockResult: &rpc.GetBlockResult{BlockTime: &blockTime}}
+	for name, client := range map[string]Client{"native": native, "supernode": supernode} {
+		t.Run(name, func(t *testing.T) {
+			f := BuildTxFetcher("test", TransactionRequirement{}, 0, latest, client)
+			config := f.Snapshot().(map[string]any)["config"].(map[string]any)
+			assert.Equal(t, client.FindTransactionsTimeout().String(), config["maxQueryTime"])
+		})
+	}
 }

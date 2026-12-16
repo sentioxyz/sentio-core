@@ -44,32 +44,63 @@ func isProxyOnlyRequest(ctx context.Context, method string) bool {
 	return ctxData.ReqSrc.BoolLabel(jsonrpc.ProxyOnlyLabel)
 }
 
-// checkProxyOnlyRange gives a Proxy-Only range query the head check queryWithCache gives every other
-// one, since Proxy-Only only means "do not read the storage". A range reaching beyond the latest slot
-// reaches beyond the chain nodes as well, and a Bor/geth node answers it with -32000 "invalid block
-// range params", which the client pool takes for missing data: every node is then blacklisted for the
-// call, which goes on to the lower priority external endpoints and keeps the pool downgraded.
-// By-hash queries, tag bounds and params the node should judge itself pass through unchecked.
+// checkProxyOnlyRange gives a Proxy-Only range query the checks queryWithCache gives every other one,
+// since Proxy-Only only means "do not read the storage".
+//
+// The head check: a range reaching beyond the latest slot reaches beyond the chain nodes as well, and
+// a Bor/geth node answers it with -32000 "invalid block range params", which the client pool takes for
+// missing data: every node is then blacklisted for the call, which goes on to the lower priority
+// external endpoints and keeps the pool downgraded.
+//
+// The span check, when the request source carries jsonrpc.MaxRangeSpanLabel: the nodes would scan the
+// whole range otherwise. A tag bound counts as the latest slot here, "earliest" as block 0.
+//
+// By-hash queries and params the node should judge itself pass through unchecked.
 func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string, params json.RawMessage) error {
 	if method != "eth_getLogs" && method != "trace_filter" || s.slotCache == nil {
 		return nil
 	}
 	var args []struct {
 		BlockHash *common.Hash     `json:"blockHash"`
+		FromBlock *rpc.BlockNumber `json:"fromBlock"`
 		ToBlock   *rpc.BlockNumber `json:"toBlock"`
 	}
-	if json.Unmarshal(params, &args) != nil || len(args) == 0 {
+	if json.Unmarshal(params, &args) != nil || len(args) == 0 || args[0].BlockHash != nil {
 		return nil
 	}
-	if args[0].BlockHash != nil || args[0].ToBlock == nil || *args[0].ToBlock < 0 {
+	maxSpan := sourceMaxRangeSpan(ctx, 0)
+	toIsNumber := args[0].ToBlock != nil && *args[0].ToBlock >= 0
+	if !toIsNumber && maxSpan == 0 {
 		return nil
 	}
 	r, err := s.slotCache.GetRange(ctx)
 	if err != nil {
 		return err
 	}
-	if to := uint64(*args[0].ToBlock); r.End != nil && to > *r.End {
-		return beyondLatestBlockError(to, *r.End)
+	if r.End == nil {
+		return nil
+	}
+	if toIsNumber && uint64(*args[0].ToBlock) > *r.End {
+		return beyondLatestBlockError(uint64(*args[0].ToBlock), *r.End)
+	}
+	if maxSpan == 0 {
+		return nil
+	}
+	resolve := func(bound *rpc.BlockNumber) uint64 {
+		switch {
+		case bound == nil:
+			return *r.End
+		case *bound >= 0:
+			return uint64(*bound)
+		case *bound == rpc.EarliestBlockNumber:
+			return 0
+		default:
+			return *r.End
+		}
+	}
+	// a reversed range is the node's to reject
+	if from, to := resolve(args[0].FromBlock), resolve(args[0].ToBlock); from <= to {
+		return chain.CheckQuerySpan(from, to, maxSpan)
 	}
 	return nil
 }

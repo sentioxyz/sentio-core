@@ -109,3 +109,29 @@ func Test_getCtxData(t *testing.T) {
 		ReqSubID: 2,
 	}, GetCtxData(ctx2))
 }
+
+func TestRequestSourceUintLabel(t *testing.T) {
+	for _, tc := range []struct {
+		value any
+		want  uint64
+		ok    bool
+	}{
+		{float64(100), 100, true}, // the form a label from RequestSourceHeader takes
+		{float64(0), 0, true},
+		{int(7), 7, true},
+		{int64(7), 7, true},
+		{uint64(7), 7, true},
+		{float64(-1), 0, false},
+		{1.5, 0, false},
+		{int(-1), 0, false},
+		{"100", 0, false},
+		{true, 0, false},
+		{nil, 0, false},
+	} {
+		got, ok := RequestSource{Labels: map[string]any{"k": tc.value}}.UintLabel("k")
+		assert.Equal(t, tc.ok, ok, "%v", tc.value)
+		assert.Equal(t, tc.want, got, "%v", tc.value)
+	}
+	_, ok := RequestSource{}.UintLabel("k")
+	assert.False(t, ok)
+}

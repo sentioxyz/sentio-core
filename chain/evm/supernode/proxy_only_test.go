@@ -117,3 +117,108 @@ func Test_standardMiddleware_proxyOnly(t *testing.T) {
 	assert.Equal(t, "proxied", call("eth_getBlockByNumber", `["0x6a",false]`, "label"))
 	assert.Equal(t, 3, storageCalls)
 }
+
+// A request source carrying jsonrpc.MaxRangeSpanLabel gets its range queries held to that span, whether
+// they are served from the storage or, being Proxy-Only as well, handed on to the chain nodes.
+func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
+	var storageCalls int
+	h := jsonrpc.NewHandler("test", false, false, nil, nil, "")
+	h.RegisterMiddleware(
+		NewStandardMiddleware(
+			137,
+			newFakeSlotCache(100, 105),
+			fakeRangeStore{r: rg.NewRange(0, 99)},
+			logsSpyStorage{calls: &storageCalls},
+		),
+		func(next jsonrpc.MethodHandler) jsonrpc.MethodHandler {
+			return func(ctx context.Context, method string, params json.RawMessage) (any, error) {
+				return "proxied", nil
+			}
+		},
+	)
+	call := func(method, params, labels string) (any, string) {
+		req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader(
+			`{"jsonrpc":"2.0","id":1,"method":"`+method+`","params":`+params+`}`))
+		req.Header.Set("Content-Type", "application/json")
+		if labels != "" {
+			req.Header.Set(jsonrpc.RequestSourceHeader, `{"Labels":{`+labels+`}}`)
+		}
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, req)
+		require.Equal(t, http.StatusOK, rec.Code, rec.Body.String())
+		var resp struct {
+			Result any
+			Error  *struct{ Message string }
+		}
+		require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &resp))
+		if resp.Error != nil {
+			return resp.Result, resp.Error.Message
+		}
+		return resp.Result, ""
+	}
+	const span3 = `"max_range_span":3`
+	const proxyOnlySpan3 = `"proxy_only":true,` + span3
+
+	for _, method := range []string{"eth_getLogs", "trace_filter"} {
+		for _, tc := range []struct {
+			params, labels, wantErr string
+		}{
+			// handed on to the chain nodes
+			{`[{"fromBlock":"0x60","toBlock":"0x63"}]`, proxyOnlySpan3, ""},
+			{`[{"fromBlock":"0x60","toBlock":"0x64"}]`, proxyOnlySpan3, "block span 4 of range [96, 100] exceeds the limit 3"},
+			{`[{"fromBlock":"0x10","toBlock":"0x63"}]`, `"proxy_only":true`, ""},
+			// a tag bound counts as the latest slot (105), "earliest" as block 0
+			{`[{"fromBlock":"0x67","toBlock":"latest"}]`, proxyOnlySpan3, ""},
+			{`[{"fromBlock":"0x67"}]`, proxyOnlySpan3, ""},
+			{`[{"fromBlock":"0x64","toBlock":"latest"}]`, proxyOnlySpan3, "exceeds the limit 3"},
+			{`[{"fromBlock":"0x64"}]`, proxyOnlySpan3, "exceeds the limit 3"},
+			{`[{"fromBlock":"earliest","toBlock":"0x63"}]`, proxyOnlySpan3, "exceeds the limit 3"},
+			{`[{}]`, proxyOnlySpan3, ""},
+			// the head check comes first, a reversed range is left to the node
+			{`[{"fromBlock":"0x60","toBlock":"0x6a"}]`, proxyOnlySpan3, "block 106 is beyond the latest block 105"},
+			{`[{"fromBlock":"0x63","toBlock":"0x60"}]`, proxyOnlySpan3, ""},
+		} {
+			result, errMsg := call(method, tc.params, tc.labels)
+			if tc.wantErr == "" {
+				assert.Empty(t, errMsg, "%s %s", method, tc.params)
+				assert.Equal(t, "proxied", result, "%s %s", method, tc.params)
+			} else {
+				assert.Contains(t, errMsg, tc.wantErr, "%s %s", method, tc.params)
+			}
+		}
+	}
+	_, errMsg := call("eth_getLogs",
+		`[{"blockHash":"0x0000000000000000000000000000000000000000000000000000000000000001"}]`, proxyOnlySpan3)
+	assert.Empty(t, errMsg)
+	assert.Zero(t, storageCalls)
+
+	// served from the storage
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x60","toBlock":"0x63"}]`, span3)
+	assert.Empty(t, errMsg)
+	assert.Equal(t, 1, storageCalls)
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x5c","toBlock":"0x63"}]`, span3)
+	assert.Contains(t, errMsg, "block span 7 of range [92, 99] exceeds the limit 3")
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x5c","toBlock":"0x63"}]`, "")
+	assert.Empty(t, errMsg)
+	assert.Equal(t, 2, storageCalls)
+	// a single block is never over the span
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x63","toBlock":"0x63"}]`, `"max_range_span":0`)
+	assert.Empty(t, errMsg)
+}
+
+func Test_tightenRangeSpan(t *testing.T) {
+	src := func(v any) jsonrpc.RequestSource {
+		return jsonrpc.RequestSource{Labels: map[string]any{jsonrpc.MaxRangeSpanLabel: v}}
+	}
+	assert.EqualValues(t, 10000, tightenRangeSpan(jsonrpc.RequestSource{}, 10000))
+	// the label tightens the cap, and caps a query that has none
+	assert.EqualValues(t, 100, tightenRangeSpan(src(float64(100)), 10000))
+	assert.EqualValues(t, 100, tightenRangeSpan(src(float64(100)), 0))
+	assert.EqualValues(t, 0, tightenRangeSpan(src(float64(0)), 10000))
+	// but never widens it
+	assert.EqualValues(t, 10000, tightenRangeSpan(src(float64(1e9)), 10000))
+	// anything but a non-negative integer is ignored
+	for _, v := range []any{true, "100", float64(-1), 1.5} {
+		assert.EqualValues(t, 10000, tightenRangeSpan(src(v), 10000), "%v", v)
+	}
+}

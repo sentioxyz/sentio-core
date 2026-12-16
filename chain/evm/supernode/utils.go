@@ -107,6 +107,23 @@ func unsupportedTag[ELEM any](opts queryOptions[ELEM], tag rpc.BlockNumber) erro
 	return jsonrpc.CallNextMiddleware
 }
 
+// sourceMaxRangeSpan returns the span cap of a range query from the request source in ctx: maxSpan
+// (0 = uncapped), tightened to the source's jsonrpc.MaxRangeSpanLabel if it carries one.
+func sourceMaxRangeSpan(ctx context.Context, maxSpan uint64) uint64 {
+	if ctxData := jsonrpc.GetCtxData(ctx); ctxData != nil {
+		return tightenRangeSpan(ctxData.ReqSrc, maxSpan)
+	}
+	return maxSpan
+}
+
+func tightenRangeSpan(src jsonrpc.RequestSource, maxSpan uint64) uint64 {
+	span, ok := src.UintLabel(jsonrpc.MaxRangeSpanLabel)
+	if !ok || maxSpan > 0 && maxSpan <= span {
+		return maxSpan
+	}
+	return span
+}
+
 // queryWithCache resolves the requested range, checks the span cap, and serves it from the
 // latest-slot cache + store. resultLimit (0 = unlimited) caps how many records the merged response
 // may hold in TOTAL; single-block queries (including the blockHash / blockNumber forms) are exempt
@@ -130,6 +147,7 @@ func queryWithCache[ELEM any](
 	for _, option := range options {
 		option(&opts)
 	}
+	maxQueryRangeSize = sourceMaxRangeSpan(ctx, maxQueryRangeSize)
 	if blockHash != nil {
 		st, err := slotCache.GetByHash(ctx, blockHash.String())
 		if err != nil {

@@ -53,15 +53,20 @@ func isProxyOnlyRequest(ctx context.Context, method string) bool {
 // external endpoints and keeps the pool downgraded.
 //
 // The span check, when the request source carries jsonrpc.MaxRangeSpanLabel: the nodes would scan the
-// whole range otherwise. The range has to be known here for that, so "latest" counts as the latest
-// slot (the node's own head is at most a few blocks further), "earliest" as block 0, and any other tag
-// is rejected.
+// whole range otherwise. The range has to be known here for that, so "latest" (or a bound left out)
+// is taken as the latest slot, "earliest" as block 0, and any other tag is rejected. The params
+// returned are then the ones to hand on: they carry the range that was checked as explicit block
+// numbers, so a node whose head is further on cannot run a wider one.
 //
 // Without that label, by-hash queries, tag bounds and params the node should judge itself pass through
-// unchecked.
-func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string, params json.RawMessage) error {
+// unchecked and unchanged.
+func (s *standardService) checkProxyOnlyRange(
+	ctx context.Context,
+	method string,
+	params json.RawMessage,
+) (json.RawMessage, error) {
 	if method != "eth_getLogs" && method != "trace_filter" || s.slotCache == nil {
-		return nil
+		return params, nil
 	}
 	var args []struct {
 		BlockHash *common.Hash     `json:"blockHash"`
@@ -69,25 +74,25 @@ func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string
 		ToBlock   *rpc.BlockNumber `json:"toBlock"`
 	}
 	if json.Unmarshal(params, &args) != nil || len(args) == 0 || args[0].BlockHash != nil {
-		return nil
+		return params, nil
 	}
 	spanCap := sourceRangeSpanCap(ctx, 0)
 	toIsNumber := args[0].ToBlock != nil && *args[0].ToBlock >= 0
 	if !toIsNumber && !spanCap.capped {
-		return nil
+		return params, nil
 	}
 	r, err := s.slotCache.GetRange(ctx)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if r.End == nil {
-		return nil
+		return params, nil
 	}
 	if toIsNumber && uint64(*args[0].ToBlock) > *r.End {
-		return beyondLatestBlockError(uint64(*args[0].ToBlock), *r.End)
+		return nil, beyondLatestBlockError(uint64(*args[0].ToBlock), *r.End)
 	}
 	if !spanCap.capped {
-		return nil
+		return params, nil
 	}
 	resolve := func(bound *rpc.BlockNumber) (uint64, error) {
 		switch {
@@ -103,16 +108,45 @@ func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string
 	}
 	from, err := resolve(args[0].FromBlock)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	to, err := resolve(args[0].ToBlock)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if from > to {
-		return nil // a reversed range is the node's to reject
+		return params, nil // a reversed range is the node's to reject
 	}
-	return chain.CheckQuerySpan(from, to, spanCap.span)
+	if err := chain.CheckQuerySpan(from, to, spanCap.span); err != nil {
+		return nil, err
+	}
+	return withBlockRange(params, from, to)
+}
+
+// withBlockRange returns the params of an eth_getLogs / trace_filter call with the bounds of its
+// filter set to the given block numbers, everything else left as it is.
+func withBlockRange(params json.RawMessage, from, to uint64) (json.RawMessage, error) {
+	var list []json.RawMessage
+	if err := json.Unmarshal(params, &list); err != nil || len(list) == 0 {
+		return nil, errors.Errorf("invalid params")
+	}
+	var filter map[string]json.RawMessage
+	if err := json.Unmarshal(list[0], &filter); err != nil || filter == nil {
+		return nil, errors.Errorf("invalid params")
+	}
+	// the node matches the member names whatever their case, as the decoding above did
+	for key := range filter {
+		if strings.EqualFold(key, "fromBlock") || strings.EqualFold(key, "toBlock") {
+			delete(filter, key)
+		}
+	}
+	filter["fromBlock"] = json.RawMessage(`"` + hexutil.EncodeUint64(from) + `"`)
+	filter["toBlock"] = json.RawMessage(`"` + hexutil.EncodeUint64(to) + `"`)
+	var err error
+	if list[0], err = json.Marshal(filter); err != nil {
+		return nil, err
+	}
+	return json.Marshal(list)
 }
 
 type standardService struct {
@@ -135,10 +169,11 @@ func NewStandardMiddleware(
 	return func(next jsonrpc.MethodHandler) jsonrpc.MethodHandler {
 		return func(ctx context.Context, method string, params json.RawMessage) (result any, err error) {
 			if isProxyOnlyRequest(ctx, method) {
-				if err := s.checkProxyOnlyRange(ctx, method, params); err != nil {
+				checked, err := s.checkProxyOnlyRange(ctx, method, params)
+				if err != nil {
 					return nil, err
 				}
-				return next(ctx, method, params)
+				return next(ctx, method, checked)
 			}
 			switch method {
 			case "eth_chainId":

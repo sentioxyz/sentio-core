@@ -122,6 +122,7 @@ func Test_standardMiddleware_proxyOnly(t *testing.T) {
 // they are served from the storage or, being Proxy-Only as well, handed on to the chain nodes.
 func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 	var storageCalls int
+	var forwarded string // the params the chain nodes would get
 	h := jsonrpc.NewHandler("test", false, false, nil, nil, "")
 	h.RegisterMiddleware(
 		NewStandardMiddleware(
@@ -132,6 +133,7 @@ func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 		),
 		func(next jsonrpc.MethodHandler) jsonrpc.MethodHandler {
 			return func(ctx context.Context, method string, params json.RawMessage) (any, error) {
+				forwarded = string(params)
 				return "proxied", nil
 			}
 		},
@@ -199,6 +201,27 @@ func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 		`[{"blockHash":"0x0000000000000000000000000000000000000000000000000000000000000001"}]`, proxyOnlySpan3)
 	assert.Empty(t, errMsg)
 	assert.Zero(t, storageCalls)
+
+	// what is handed on is the range that was checked, as block numbers: a node whose head is beyond
+	// the latest slot (105) must not run a wider one. The rest of the filter is kept.
+	for _, tc := range []struct{ params, want string }{
+		{`[{"fromBlock":"0x67","toBlock":"latest","address":"0xdead"}]`, `[{"address":"0xdead","fromBlock":"0x67","toBlock":"0x69"}]`},
+		{`[{"fromBlock":"0x67","topics":[null]}]`, `[{"fromBlock":"0x67","toBlock":"0x69","topics":[null]}]`},
+		{`[{}]`, `[{"fromBlock":"0x69","toBlock":"0x69"}]`},
+		{`[{"FROMBLOCK":"0x67","ToBlock":"latest"}]`, `[{"fromBlock":"0x67","toBlock":"0x69"}]`},
+		{`[{"fromBlock":"0x60","toBlock":"0x63"}]`, `[{"fromBlock":"0x60","toBlock":"0x63"}]`},
+	} {
+		_, errMsg = call("eth_getLogs", tc.params, proxyOnlySpan3)
+		assert.Empty(t, errMsg, tc.params)
+		assert.JSONEq(t, tc.want, forwarded, tc.params)
+	}
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"earliest","toBlock":"0x2"}]`, proxyOnlySpan3)
+	assert.Empty(t, errMsg)
+	assert.JSONEq(t, `[{"fromBlock":"0x0","toBlock":"0x2"}]`, forwarded)
+	// without the label the params go on untouched, tags included
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x67","toBlock":"latest"}]`, `"proxy_only":true`)
+	assert.Empty(t, errMsg)
+	assert.Equal(t, `[{"fromBlock":"0x67","toBlock":"latest"}]`, forwarded)
 
 	// served from the storage
 	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x60","toBlock":"0x63"}]`, span3)

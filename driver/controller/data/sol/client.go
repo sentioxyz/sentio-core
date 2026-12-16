@@ -53,6 +53,9 @@ type Client interface {
 		from, to uint64,
 		programs []solana.PublicKey,
 	) ([]solcore.BlockTransactions, error)
+	// FindTransactionsTimeout is how long one FindTransactions call may take before the fetcher gives
+	// up on it and retries.
+	FindTransactionsTimeout() time.Duration
 	GetContractStartBlock(ctx context.Context, address solana.PublicKey, start, latest uint64) (uint64, bool, error)
 	// GetPreviousUnskippedBlock returns the nearest non-skipped block with slot < beforeSlot (pass
 	// slot+1 to include the slot itself), used to learn the chain time around a possibly-skipped slot.
@@ -322,6 +325,14 @@ func (c *supernodeClient) FindTransactions(
 		return nil, errors.Wrapf(err, "find transactions in [%d,%d] for %d programs failed", from, to, len(programs))
 	}
 	return result, nil
+}
+
+// supernodeFindTransactionsTimeout is ample for sol_findTransactions: the super node answers it from
+// its latest-slot cache and ClickHouse, already filtered down to the requested programs.
+const supernodeFindTransactionsTimeout = 15 * time.Second
+
+func (c *supernodeClient) FindTransactionsTimeout() time.Duration {
+	return supernodeFindTransactionsTimeout
 }
 
 // GetContractStartBlock asks the super node for the contract's earliest appearance block at or after

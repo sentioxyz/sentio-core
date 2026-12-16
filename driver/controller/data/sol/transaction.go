@@ -82,7 +82,7 @@ func BuildTxFetcher(
 		targetKeepBytes,
 		0, // maxReadyBlockCount: unlimited, entries exist only for blocks with data
 		targetQueryBytes,
-		time.Second*15,
+		client.FindTransactionsTimeout(),
 		20,
 		time.Second,
 		1.5,

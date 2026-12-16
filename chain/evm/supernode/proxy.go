@@ -29,6 +29,18 @@ func NewProxyMiddleware(client *evm.ClientPool) jsonrpc.Middleware {
 					fmt.Sprintf("the method %s is not proxied: notifications are not supported here", method),
 					nil,
 				)
+			case "eth_newfilter", "eth_newblockfilter", "eth_newpendingtransactionfilter",
+				"eth_getfilterchanges", "eth_getfilterlogs", "eth_uninstallfilter":
+				// A filter is state kept by the one chain node that created it, while every call is
+				// proxied to whichever node the pool picks: the calls that follow mostly miss it
+				// ("filter not found"). And a filter's block range is only scanned when it is read,
+				// by a call that carries nothing but its id, so no range limit can be put on it.
+				// Callers poll eth_getLogs instead.
+				return nil, jsonrpc.NewJSONError(
+					jsonrpc.MethodNotFoundErrorCode,
+					fmt.Sprintf("the method %s is not supported, use eth_getLogs instead", method),
+					nil,
+				)
 			}
 			args, err := jsonrpc.ParseParams(params)
 			if err != nil {

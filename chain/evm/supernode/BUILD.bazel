@@ -45,6 +45,7 @@ go_test(
         "ex_test.go",
         "native_state_test.go",
         "proxy_only_test.go",
+        "proxy_test.go",
         "rpc_test.go",
         "standard_packed_test.go",
     ],

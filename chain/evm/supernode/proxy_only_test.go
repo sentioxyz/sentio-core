@@ -174,6 +174,14 @@ func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 			{`[{"fromBlock":"0x64"}]`, proxyOnlySpan3, "exceeds the limit 3"},
 			{`[{"fromBlock":"earliest","toBlock":"0x63"}]`, proxyOnlySpan3, "exceeds the limit 3"},
 			{`[{}]`, proxyOnlySpan3, ""},
+			// a tag only the node could resolve is rejected, as the range cannot be checked here
+			{`[{"fromBlock":"finalized","toBlock":"latest"}]`, proxyOnlySpan3, `block tag "finalized" is not supported`},
+			{`[{"fromBlock":"0x60","toBlock":"safe"}]`, proxyOnlySpan3, `block tag "safe" is not supported`},
+			{`[{"fromBlock":"pending"}]`, proxyOnlySpan3, `block tag "pending" is not supported`},
+			{`[{"fromBlock":"finalized","toBlock":"latest"}]`, `"proxy_only":true`, ""},
+			// a span of 0 only admits a single block
+			{`[{"fromBlock":"0x63","toBlock":"0x63"}]`, `"proxy_only":true,"max_range_span":0`, ""},
+			{`[{"fromBlock":"0x62","toBlock":"0x63"}]`, `"proxy_only":true,"max_range_span":0`, "exceeds the limit 0"},
 			// the head check comes first, a reversed range is left to the node
 			{`[{"fromBlock":"0x60","toBlock":"0x6a"}]`, proxyOnlySpan3, "block 106 is beyond the latest block 105"},
 			{`[{"fromBlock":"0x63","toBlock":"0x60"}]`, proxyOnlySpan3, ""},
@@ -201,24 +209,41 @@ func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x5c","toBlock":"0x63"}]`, "")
 	assert.Empty(t, errMsg)
 	assert.Equal(t, 2, storageCalls)
-	// a single block is never over the span
+	// a span of 0 only admits a single block, it does not lift the cap
 	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x63","toBlock":"0x63"}]`, `"max_range_span":0`)
 	assert.Empty(t, errMsg)
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x62","toBlock":"0x63"}]`, `"max_range_span":0`)
+	assert.Contains(t, errMsg, "block span 1 of range [98, 99] exceeds the limit 0")
+	assert.Equal(t, 3, storageCalls)
+	// a tag other than latest falls through to the chain nodes unless the source caps the span
+	result, errMsg := call("eth_getLogs", `[{"fromBlock":"0x0","toBlock":"finalized"}]`, "")
+	assert.Empty(t, errMsg)
+	assert.Equal(t, "proxied", result)
+	_, errMsg = call("eth_getLogs", `[{"fromBlock":"0x0","toBlock":"finalized"}]`, span3)
+	assert.Contains(t, errMsg, `block tag "finalized" is not supported`)
+	// a single-block query with such a tag still does
+	result, errMsg = call("eth_getBlockByNumber", `["finalized",false]`, span3)
+	assert.Empty(t, errMsg)
+	assert.Equal(t, "proxied", result)
+	assert.Equal(t, 3, storageCalls)
 }
 
 func Test_tightenRangeSpan(t *testing.T) {
 	src := func(v any) jsonrpc.RequestSource {
 		return jsonrpc.RequestSource{Labels: map[string]any{jsonrpc.MaxRangeSpanLabel: v}}
 	}
-	assert.EqualValues(t, 10000, tightenRangeSpan(jsonrpc.RequestSource{}, 10000))
+	assert.Equal(t, rangeSpanCap{span: 10000, capped: true}, tightenRangeSpan(jsonrpc.RequestSource{}, 10000))
+	assert.Equal(t, rangeSpanCap{}, tightenRangeSpan(jsonrpc.RequestSource{}, 0))
 	// the label tightens the cap, and caps a query that has none
-	assert.EqualValues(t, 100, tightenRangeSpan(src(float64(100)), 10000))
-	assert.EqualValues(t, 100, tightenRangeSpan(src(float64(100)), 0))
-	assert.EqualValues(t, 0, tightenRangeSpan(src(float64(0)), 10000))
+	assert.Equal(t, rangeSpanCap{span: 100, capped: true, fromSource: true}, tightenRangeSpan(src(float64(100)), 10000))
+	assert.Equal(t, rangeSpanCap{span: 100, capped: true, fromSource: true}, tightenRangeSpan(src(float64(100)), 0))
+	// down to 0, which is a cap and not the lack of one
+	assert.Equal(t, rangeSpanCap{span: 0, capped: true, fromSource: true}, tightenRangeSpan(src(float64(0)), 10000))
+	assert.Equal(t, rangeSpanCap{span: 0, capped: true, fromSource: true}, tightenRangeSpan(src(float64(0)), 0))
 	// but never widens it
-	assert.EqualValues(t, 10000, tightenRangeSpan(src(float64(1e9)), 10000))
+	assert.Equal(t, rangeSpanCap{span: 10000, capped: true, fromSource: true}, tightenRangeSpan(src(float64(1e9)), 10000))
 	// anything but a non-negative integer is ignored
 	for _, v := range []any{true, "100", float64(-1), 1.5} {
-		assert.EqualValues(t, 10000, tightenRangeSpan(src(v), 10000), "%v", v)
+		assert.Equal(t, rangeSpanCap{span: 10000, capped: true}, tightenRangeSpan(src(v), 10000), "%v", v)
 	}
 }

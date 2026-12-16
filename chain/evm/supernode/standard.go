@@ -53,9 +53,12 @@ func isProxyOnlyRequest(ctx context.Context, method string) bool {
 // external endpoints and keeps the pool downgraded.
 //
 // The span check, when the request source carries jsonrpc.MaxRangeSpanLabel: the nodes would scan the
-// whole range otherwise. A tag bound counts as the latest slot here, "earliest" as block 0.
+// whole range otherwise. The range has to be known here for that, so "latest" counts as the latest
+// slot (the node's own head is at most a few blocks further), "earliest" as block 0, and any other tag
+// is rejected.
 //
-// By-hash queries and params the node should judge itself pass through unchecked.
+// Without that label, by-hash queries, tag bounds and params the node should judge itself pass through
+// unchecked.
 func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string, params json.RawMessage) error {
 	if method != "eth_getLogs" && method != "trace_filter" || s.slotCache == nil {
 		return nil
@@ -68,9 +71,9 @@ func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string
 	if json.Unmarshal(params, &args) != nil || len(args) == 0 || args[0].BlockHash != nil {
 		return nil
 	}
-	maxSpan := sourceMaxRangeSpan(ctx, 0)
+	spanCap := sourceRangeSpanCap(ctx, 0)
 	toIsNumber := args[0].ToBlock != nil && *args[0].ToBlock >= 0
-	if !toIsNumber && maxSpan == 0 {
+	if !toIsNumber && !spanCap.capped {
 		return nil
 	}
 	r, err := s.slotCache.GetRange(ctx)
@@ -83,26 +86,33 @@ func (s *standardService) checkProxyOnlyRange(ctx context.Context, method string
 	if toIsNumber && uint64(*args[0].ToBlock) > *r.End {
 		return beyondLatestBlockError(uint64(*args[0].ToBlock), *r.End)
 	}
-	if maxSpan == 0 {
+	if !spanCap.capped {
 		return nil
 	}
-	resolve := func(bound *rpc.BlockNumber) uint64 {
+	resolve := func(bound *rpc.BlockNumber) (uint64, error) {
 		switch {
-		case bound == nil:
-			return *r.End
+		case bound == nil || *bound == rpc.LatestBlockNumber:
+			return *r.End, nil
 		case *bound >= 0:
-			return uint64(*bound)
+			return uint64(*bound), nil
 		case *bound == rpc.EarliestBlockNumber:
-			return 0
+			return 0, nil
 		default:
-			return *r.End
+			return 0, unsupportedTagError(*bound)
 		}
 	}
-	// a reversed range is the node's to reject
-	if from, to := resolve(args[0].FromBlock), resolve(args[0].ToBlock); from <= to {
-		return chain.CheckQuerySpan(from, to, maxSpan)
+	from, err := resolve(args[0].FromBlock)
+	if err != nil {
+		return err
 	}
-	return nil
+	to, err := resolve(args[0].ToBlock)
+	if err != nil {
+		return err
+	}
+	if from > to {
+		return nil // a reversed range is the node's to reject
+	}
+	return chain.CheckQuerySpan(from, to, spanCap.span)
 }
 
 type standardService struct {

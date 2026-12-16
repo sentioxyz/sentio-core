@@ -58,6 +58,8 @@ func isProxyOnlyRequest(ctx context.Context, method string) bool {
 // returned are then the ones to hand on: they carry the range that was checked as explicit block
 // numbers, so a node whose head is further on cannot run a wider one.
 //
+// A range that is reversed, or starts beyond the latest slot, is rejected here too.
+//
 // Without that label, by-hash queries, tag bounds and params the node should judge itself pass through
 // unchecked and unchanged.
 func (s *standardService) checkProxyOnlyRange(
@@ -114,8 +116,10 @@ func (s *standardService) checkProxyOnlyRange(
 	if err != nil {
 		return nil, err
 	}
-	if from > to {
-		return params, nil // a reversed range is the node's to reject
+	// Nothing may go on unresolved: a range starting beyond the latest slot, or reversed against it,
+	// could be a valid and wider one at a node whose head is further on.
+	if from > *r.End {
+		return nil, beyondLatestBlockError(from, *r.End)
 	}
 	if err := chain.CheckQuerySpan(from, to, spanCap.span); err != nil {
 		return nil, err

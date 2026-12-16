@@ -184,9 +184,18 @@ func Test_standardMiddleware_maxRangeSpan(t *testing.T) {
 			// a span of 0 only admits a single block
 			{`[{"fromBlock":"0x63","toBlock":"0x63"}]`, `"proxy_only":true,"max_range_span":0`, ""},
 			{`[{"fromBlock":"0x62","toBlock":"0x63"}]`, `"proxy_only":true,"max_range_span":0`, "exceeds the limit 0"},
-			// the head check comes first, a reversed range is left to the node
+			// the head check comes first
 			{`[{"fromBlock":"0x60","toBlock":"0x6a"}]`, proxyOnlySpan3, "block 106 is beyond the latest block 105"},
-			{`[{"fromBlock":"0x63","toBlock":"0x60"}]`, proxyOnlySpan3, ""},
+			// nothing goes on unresolved: a range that starts beyond the latest slot or is reversed against
+			// it could be a valid, wider one at a node whose head is further on
+			{`[{"fromBlock":"0x6a","toBlock":"latest"}]`, proxyOnlySpan3, "block 106 is beyond the latest block 105"},
+			{`[{"fromBlock":"0x6a"}]`, proxyOnlySpan3, "block 106 is beyond the latest block 105"},
+			{`[{"fromBlock":"0x6a","toBlock":"latest"}]`, `"proxy_only":true,"max_range_span":0`, "block 106 is beyond the latest block 105"},
+			{`[{"fromBlock":"0x63","toBlock":"0x60"}]`, proxyOnlySpan3, "toBlock 96 cannot be less than fromBlock 99"},
+			{`[{"fromBlock":"latest","toBlock":"0x60"}]`, proxyOnlySpan3, "toBlock 96 cannot be less than fromBlock 105"},
+			// without the label such ranges are still the node's to judge
+			{`[{"fromBlock":"0x6a","toBlock":"latest"}]`, `"proxy_only":true`, ""},
+			{`[{"fromBlock":"0x63","toBlock":"0x60"}]`, `"proxy_only":true`, ""},
 		} {
 			result, errMsg := call(method, tc.params, tc.labels)
 			if tc.wantErr == "" {

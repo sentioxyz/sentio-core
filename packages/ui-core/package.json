@@ -21,12 +21,14 @@
     "dist"
   ],
   "scripts": {
-    "build": "pnpm build:css && pnpm build:js",
+    "build": "pnpm build:css && pnpm build:js && pnpm build:dts",
     "build:css": "tailwindcss -i ./src/styles.css -o ./dist/style.css --minify",
+    "build:dts": "tsdown",
     "build:js": "tsup",
     "clean": "rm -rf dist",
-    "dev": "concurrently \"pnpm:dev:css\" \"pnpm:dev:js\"",
+    "dev": "concurrently \"pnpm:dev:css\" \"pnpm:dev:js\" \"pnpm:dev:dts\"",
     "dev:css": "tailwindcss -i ./src/styles.css -o ./dist/style.css --watch",
+    "dev:dts": "tsdown --watch",
     "dev:js": "tsup --watch",
     "publish:npm": "pnpm build && npm publish --access public"
   },
@@ -77,7 +79,8 @@
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.69.0",
     "tailwindcss": "^4.3.0",
+    "tsdown": "^0.23.10",
     "tsup": "^8.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }

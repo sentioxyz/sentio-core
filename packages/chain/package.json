@@ -23,7 +23,7 @@
     "build": "tsc -p . && pnpm generate",
     "generate": "tsx src/codegen/generate-go.ts",
     "preinstall": "npx only-allow pnpm",
-    "lint": "eslint .",
+    "lint": "oxlint .",
     "package": "pnpm build",
     "pub": "pnpm test && pnpm package && pnpm clean-publish --fields scripts --package-manager pnpm -- --no-git-checks ",
     "prepublishOnly": "pnpm package",

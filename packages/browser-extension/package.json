@@ -8,7 +8,7 @@
     "build:firefox": "tsc --noEmit && NODE_ENV=production pnpm dev:firefox",
     "dev": "tsx build.ts",
     "dev:firefox": "BROWSER=firefox pnpm dev",
-    "lint": "eslint ."
+    "lint": "oxlint ."
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",

@@ -41,7 +41,7 @@ bazel_dep(name = "rules_python", version = "2.0.2")
 bazel_dep(name = "rules_python_gazelle_plugin", version = "2.0.2")
 bazel_dep(name = "rules_uv", version = "0.89.2")
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
-bazel_dep(name = "aspect_rules_ts", version = "3.8.10")
+bazel_dep(name = "aspect_rules_ts", version = "3.10.1")
 bazel_dep(name = "aspect_rules_py", version = "1.11.5")
 bazel_dep(name = "rules_img", version = "0.3.11")
 bazel_dep(name = "rules_multirun", version = "0.13.0")
@@ -249,14 +249,22 @@ pnpm.pnpm(
 )
 use_repo(pnpm, "pnpm")
 
+# rules_ts only ships the checksums of TypeScript's native binaries up to 7.0.2.
+# The patch adds those of 7.1.2; drop it once rules_ts mirrors that version.
+single_version_override(
+    module_name = "aspect_rules_ts",
+    patch_strip = 1,
+    patches = ["//third_party:aspect_rules_ts_typescript_7_1_2.patch"],
+)
+
 rules_ts_ext = use_extension(
     "@aspect_rules_ts//ts:extensions.bzl",
     "ext",
     isolate = True,
 )
 rules_ts_ext.deps(
-    # curl --silent https://registry.npmjs.org/typescript/6.0.3 | jq -r '.dist.integrity'
-    ts_integrity = "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+    # curl --silent https://registry.npmjs.org/typescript/7.1.2 | jq -r '.dist.integrity'
+    ts_integrity = "sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==",
     ts_version_from = "//:package.json",
 )
 use_repo(rules_ts_ext, "npm_typescript")

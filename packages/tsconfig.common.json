@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "rootDir": "./src",
-    "baseUrl": "./src",
     "outDir": "dist",
     "declaration": true,
     "declarationMap": true,
@@ -14,14 +13,13 @@
     "noImplicitAny": true,
     "resolveJsonModule": true,
     "module": "commonjs",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "isolatedModules": true,
     "strictNullChecks": true,
     "stripInternal": true,
     "noFallthroughCasesInSwitch": true,
     "noEmitOnError": true,
     "skipLibCheck": true,
-    "ignoreDeprecations": "6.0",
     "types": ["node"]
   }
 }

@@ -24,10 +24,6 @@ const (
 	AnalyticService_QuerySegmentationInternal_FullMethodName         = "/analytic_service.AnalyticService/QuerySegmentationInternal"
 	AnalyticService_GetEvents_FullMethodName                         = "/analytic_service.AnalyticService/GetEvents"
 	AnalyticService_GetEventPropertyValues_FullMethodName            = "/analytic_service.AnalyticService/GetEventPropertyValues"
-	AnalyticService_QueryCohorts_FullMethodName                      = "/analytic_service.AnalyticService/QueryCohorts"
-	AnalyticService_SaveCohorts_FullMethodName                       = "/analytic_service.AnalyticService/SaveCohorts"
-	AnalyticService_ListCohorts_FullMethodName                       = "/analytic_service.AnalyticService/ListCohorts"
-	AnalyticService_DeleteCohorts_FullMethodName                     = "/analytic_service.AnalyticService/DeleteCohorts"
 	AnalyticService_ExecuteSQL_FullMethodName                        = "/analytic_service.AnalyticService/ExecuteSQL"
 	AnalyticService_ExecuteSQLAsync_FullMethodName                   = "/analytic_service.AnalyticService/ExecuteSQLAsync"
 	AnalyticService_TestSQL_FullMethodName                           = "/analytic_service.AnalyticService/TestSQL"
@@ -58,10 +54,6 @@ type AnalyticServiceClient interface {
 	QuerySegmentationInternal(ctx context.Context, in *InternalSegmentationRequest, opts ...grpc.CallOption) (*QuerySegmentationResponse, error)
 	GetEvents(ctx context.Context, in *GetEventsRequest, opts ...grpc.CallOption) (*GetEventsResponse, error)
 	GetEventPropertyValues(ctx context.Context, in *GetEventPropertyValuesRequest, opts ...grpc.CallOption) (*GetEventPropertyValuesResponse, error)
-	QueryCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*QueryCohortsResponse, error)
-	SaveCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*SaveCohortsResponse, error)
-	ListCohorts(ctx context.Context, in *ListCohortsRequest, opts ...grpc.CallOption) (*ListCohortsResponse, error)
-	DeleteCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ExecuteSQL(ctx context.Context, in *SQLRequest, opts ...grpc.CallOption) (*SyncExecuteSQLResponse, error)
 	ExecuteSQLAsync(ctx context.Context, in *SQLRequest, opts ...grpc.CallOption) (*AsyncExecuteSQLResponse, error)
 	TestSQL(ctx context.Context, in *SQLRequest, opts ...grpc.CallOption) (*SyncExecuteSQLResponse, error)
@@ -126,46 +118,6 @@ func (c *analyticServiceClient) GetEventPropertyValues(ctx context.Context, in *
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetEventPropertyValuesResponse)
 	err := c.cc.Invoke(ctx, AnalyticService_GetEventPropertyValues_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *analyticServiceClient) QueryCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*QueryCohortsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(QueryCohortsResponse)
-	err := c.cc.Invoke(ctx, AnalyticService_QueryCohorts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *analyticServiceClient) SaveCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*SaveCohortsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(SaveCohortsResponse)
-	err := c.cc.Invoke(ctx, AnalyticService_SaveCohorts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *analyticServiceClient) ListCohorts(ctx context.Context, in *ListCohortsRequest, opts ...grpc.CallOption) (*ListCohortsResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(ListCohortsResponse)
-	err := c.cc.Invoke(ctx, AnalyticService_ListCohorts_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *analyticServiceClient) DeleteCohorts(ctx context.Context, in *CohortsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, AnalyticService_DeleteCohorts_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -380,10 +332,6 @@ type AnalyticServiceServer interface {
 	QuerySegmentationInternal(context.Context, *InternalSegmentationRequest) (*QuerySegmentationResponse, error)
 	GetEvents(context.Context, *GetEventsRequest) (*GetEventsResponse, error)
 	GetEventPropertyValues(context.Context, *GetEventPropertyValuesRequest) (*GetEventPropertyValuesResponse, error)
-	QueryCohorts(context.Context, *CohortsRequest) (*QueryCohortsResponse, error)
-	SaveCohorts(context.Context, *CohortsRequest) (*SaveCohortsResponse, error)
-	ListCohorts(context.Context, *ListCohortsRequest) (*ListCohortsResponse, error)
-	DeleteCohorts(context.Context, *CohortsRequest) (*emptypb.Empty, error)
 	ExecuteSQL(context.Context, *SQLRequest) (*SyncExecuteSQLResponse, error)
 	ExecuteSQLAsync(context.Context, *SQLRequest) (*AsyncExecuteSQLResponse, error)
 	TestSQL(context.Context, *SQLRequest) (*SyncExecuteSQLResponse, error)
@@ -425,18 +373,6 @@ func (UnimplementedAnalyticServiceServer) GetEvents(context.Context, *GetEventsR
 }
 func (UnimplementedAnalyticServiceServer) GetEventPropertyValues(context.Context, *GetEventPropertyValuesRequest) (*GetEventPropertyValuesResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetEventPropertyValues not implemented")
-}
-func (UnimplementedAnalyticServiceServer) QueryCohorts(context.Context, *CohortsRequest) (*QueryCohortsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method QueryCohorts not implemented")
-}
-func (UnimplementedAnalyticServiceServer) SaveCohorts(context.Context, *CohortsRequest) (*SaveCohortsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SaveCohorts not implemented")
-}
-func (UnimplementedAnalyticServiceServer) ListCohorts(context.Context, *ListCohortsRequest) (*ListCohortsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListCohorts not implemented")
-}
-func (UnimplementedAnalyticServiceServer) DeleteCohorts(context.Context, *CohortsRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteCohorts not implemented")
 }
 func (UnimplementedAnalyticServiceServer) ExecuteSQL(context.Context, *SQLRequest) (*SyncExecuteSQLResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExecuteSQL not implemented")
@@ -587,78 +523,6 @@ func _AnalyticService_GetEventPropertyValues_Handler(srv interface{}, ctx contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AnalyticServiceServer).GetEventPropertyValues(ctx, req.(*GetEventPropertyValuesRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AnalyticService_QueryCohorts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CohortsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AnalyticServiceServer).QueryCohorts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AnalyticService_QueryCohorts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AnalyticServiceServer).QueryCohorts(ctx, req.(*CohortsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AnalyticService_SaveCohorts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CohortsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AnalyticServiceServer).SaveCohorts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AnalyticService_SaveCohorts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AnalyticServiceServer).SaveCohorts(ctx, req.(*CohortsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AnalyticService_ListCohorts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(ListCohortsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AnalyticServiceServer).ListCohorts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AnalyticService_ListCohorts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AnalyticServiceServer).ListCohorts(ctx, req.(*ListCohortsRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _AnalyticService_DeleteCohorts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CohortsRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(AnalyticServiceServer).DeleteCohorts(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: AnalyticService_DeleteCohorts_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(AnalyticServiceServer).DeleteCohorts(ctx, req.(*CohortsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1045,22 +909,6 @@ var AnalyticService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEventPropertyValues",
 			Handler:    _AnalyticService_GetEventPropertyValues_Handler,
-		},
-		{
-			MethodName: "QueryCohorts",
-			Handler:    _AnalyticService_QueryCohorts_Handler,
-		},
-		{
-			MethodName: "SaveCohorts",
-			Handler:    _AnalyticService_SaveCohorts_Handler,
-		},
-		{
-			MethodName: "ListCohorts",
-			Handler:    _AnalyticService_ListCohorts_Handler,
-		},
-		{
-			MethodName: "DeleteCohorts",
-			Handler:    _AnalyticService_DeleteCohorts_Handler,
 		},
 		{
 			MethodName: "ExecuteSQL",

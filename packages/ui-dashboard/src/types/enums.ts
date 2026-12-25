@@ -22,7 +22,12 @@ export type ChartTypeLike =
   | 'SCATTER'
   | 'GROUP'
 
-/** Data source backing a chart. */
+/**
+ * Data source backing a chart.
+ *
+ * `RETENTION` is no longer served and no new chart uses it. It stays in the type
+ * because a stored panel can still carry it.
+ */
 export type DataSourceTypeLike =
   | 'METRICS'
   | 'NOTES'

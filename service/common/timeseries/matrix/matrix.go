@@ -12,15 +12,6 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-type CohortResultType string
-
-const (
-	CohortUser      CohortResultType = "user"
-	CohortChain     CohortResultType = "chain"
-	CohortUpdatedAt CohortResultType = "updated_at"
-	CohortAgg       CohortResultType = "total"
-)
-
 const (
 	TimeFieldName = "timestamp"
 	AggFieldName  = "agg"
@@ -41,8 +32,6 @@ type Matrix interface {
 	TimeSeriesTimeValue(idx int) time.Time
 	TimeSeriesAggValue(idx int) any
 	TimeSeriesLabelsValue(idx int) map[string]any
-
-	CohortValue(idx int, cohortType CohortResultType) any
 }
 
 type matrix struct {
@@ -215,17 +204,6 @@ func (m *matrix) TimeSeriesLabelsValue(idx int) map[string]any {
 		}
 	}
 	return result
-}
-
-func (m *matrix) CohortValue(idx int, cohortType CohortResultType) any {
-	if idx >= len(m.data) {
-		return nil
-	}
-	colIdx, ok := m.columnNameInvertedIndex[string(cohortType)]
-	if ok {
-		return m.DataValue(idx, colIdx)
-	}
-	return nil
 }
 
 func (m *matrix) ColumnNames() []string {

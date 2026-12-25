@@ -67,74 +67,6 @@ service AnalyticService {
     };
   }
 
-  rpc QueryCohorts(CohortsRequest) returns (QueryCohortsResponse) {
-    option (common.auth) = {
-      permission: "project:read"
-      allow_anonymous: true
-    };
-    option (common.track_usage) = {
-      api_sku: "api_eventlogs"
-      webui_sku: "webui_eventlogs"
-    };
-    option (google.api.method_visibility).restriction = "PREVIEW";
-
-    option (google.api.http) = {
-      post: "/api/v1/analytics/cohorts"
-      body: "*"
-      additional_bindings {
-        post: "/api/v1/analytics/{project_owner}/{project_slug}/cohorts"
-        body: "*"
-      }
-    };
-  };
-
-  rpc SaveCohorts(CohortsRequest) returns (SaveCohortsResponse) {
-    option (common.auth) = {
-      permission: "project:write"
-    };
-    option (google.api.method_visibility).restriction = "PREVIEW";
-
-    option (google.api.http) = {
-      post: "/api/v1/analytics/cohorts/save"
-      body: "*"
-      additional_bindings {
-        post: "/api/v1/analytics/{project_owner}/{project_slug}/cohorts/save"
-        body: "*"
-      }
-    };
-  };
-
-  rpc ListCohorts(ListCohortsRequest) returns (ListCohortsResponse) {
-    option (common.auth) = {
-      permission: "project:read"
-      allow_anonymous: true
-    };
-    option (google.api.method_visibility).restriction = "PREVIEW";
-
-    option (google.api.http) = {
-      get: "/api/v1/analytics/cohorts/list"
-      additional_bindings {
-        get: "/api/v1/analytics/{project_owner}/{project_slug}/cohorts/list"
-      }
-    };
-  };
-
-  rpc DeleteCohorts(CohortsRequest) returns (google.protobuf.Empty) {
-    option (common.auth) = {
-      permission: "project:write"
-    };
-    option (google.api.method_visibility).restriction = "PREVIEW";
-
-    option (google.api.http) = {
-      post: "/api/v1/analytics/cohorts/delete"
-      body: "*"
-      additional_bindings {
-        post: "/api/v1/analytics/{project_owner}/{project_slug}/cohorts/delete"
-        body: "*"
-      }
-    };
-  };
-
   // Execute SQL
   //
   // Execute SQL in a project. Go to "Data Studio" -> "SQL Editor", write your query and then click "Export as cURL"
@@ -643,51 +575,6 @@ message QuerySegmentationResponse {
   }
 
   repeated Result results = 1;
-}
-
-message CohortsRequest {
-  string project_owner = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {field_configuration: {path_param_name: "owner"}}];
-  string project_slug = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {field_configuration: {path_param_name: "slug"}}];
-  string project_id = 3;
-  int32 version = 4;
-
-  common.CohortsQuery query = 9;
-
-  int32 offset = 11;
-  int32 limit = 12;
-  message Sort {
-    string field = 1;
-    bool desc = 2;
-  }
-  Sort sorting = 13;
-  string search_query = 14;
-  bool debug = 10;
-}
-
-message QueryCohortsResponse {
-  message User {
-    string distinct_id = 1;
-    google.protobuf.Timestamp updated_at = 2;
-    string chain = 3;
-    int32 total = 4;
-  }
-  message Result {
-    string name = 1;
-    string display_name = 2;
-    int32 total = 4;
-    repeated string values = 3;
-    string execute_command = 5;
-    map<string, User> users = 6;
-  }
-  oneof analytic_query_response_type {
-    Result result = 1;
-    string error = 2;
-  }
-  common.ComputeStats compute_stats = 3;
-}
-
-message SaveCohortsResponse {
-  Cohort cohort = 1;
 }
 
 service SearchService {
@@ -1213,27 +1100,6 @@ message ListTablesRequest {
 message ListTablesResponse {
   repeated string names = 1;
   common.ComputeStats compute_stats = 2;
-}
-
-message Cohort {
-  common.CohortsQuery query = 3;
-  google.protobuf.Timestamp created_at = 4;
-  google.protobuf.Timestamp updated_at = 5;
-}
-
-message ListCohortsRequest {
-  string project_owner = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {field_configuration: {path_param_name: "owner"}}];
-  string project_slug = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {field_configuration: {path_param_name: "slug"}}];
-  string project_id = 3;
-  int32 version = 4;
-
-  int32 limit = 5;
-  int32 offset = 6;
-  string search_query = 7;
-}
-
-message ListCohortsResponse {
-  repeated Cohort cohorts = 1;
 }
 
 message QuerySQLExecutionDetailRequest {

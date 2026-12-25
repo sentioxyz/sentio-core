@@ -22,7 +22,6 @@ Here is an note type example:
       "segmentationQueries": [],
       "insightsQueries": [],
       "eventLogsConfig": null,
-      "retentionQuery": null,
       "sqlQuery": ""
     }
   }

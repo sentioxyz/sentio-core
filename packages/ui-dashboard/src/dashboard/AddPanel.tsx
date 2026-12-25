@@ -64,26 +64,6 @@ export const defaultGroupChart: ChartLike = {
     collapsed: false
   }
 }
-export const defaultRetentionChart: ChartLike = {
-  type: 'LINE',
-  datasourceType: 'RETENTION',
-  config: {
-    timeRangeOverride: {
-      timeRange: {}
-    }
-  },
-  retentionQuery: {
-    resources: [
-      { eventNames: [], filter: { timeFilter: { type: 'Disable' } } },
-      { eventNames: [], filter: { timeFilter: { type: 'Disable' } } }
-    ],
-    windowSize: 7,
-    interval: { unit: 'Day', value: 1 },
-    groupBy: [],
-    segmentBy: [],
-    criteria: 'On'
-  }
-}
 export const defaultSqlChart: ChartLike = {
   type: 'TABLE',
   datasourceType: 'SQL',
@@ -139,9 +119,6 @@ export const AddPanel = forwardRef(function AddPanel(
           break
         case 'events':
           chart = { ...defaultEventChart }
-          break
-        case 'retention':
-          chart = { ...defaultRetentionChart }
           break
         case 'sql':
           chart = { ...defaultSqlChart }

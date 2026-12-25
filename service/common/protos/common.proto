@@ -430,8 +430,12 @@ message Selector {
     IN = 15;
     NOT_IN = 16;
 
-    IN_COHORTS = 13;
-    NOT_IN_COHORTS = 14;
+    // Cohorts are no longer supported: a selector with this operator is
+    // rejected. The value stays so that a stored selector naming it still
+    // decodes to it instead of to EQ.
+    IN_COHORTS = 13 [deprecated = true];
+    // No longer supported, see IN_COHORTS.
+    NOT_IN_COHORTS = 14 [deprecated = true];
   }
 
   string key = 1;
@@ -452,31 +456,21 @@ message SelectorExpr {
   }
 }
 
-message CohortsGroup {
-  JoinOperator join_operator = 1;
-  repeated CohortsFilter filters = 2;
-}
-
-message CohortsQuery {
-  JoinOperator join_operator = 1;  // not support THEN
-  repeated CohortsGroup groups = 2;
-  string name = 3;
-  string id = 4;
-}
-
 message SegmentationQuery {
   message Resource {
     string name = 1;
     ResourceType type = 2;
-    oneof cohorts_value {
-      string cohorts_id = 3;
-      CohortsQuery cohorts_query = 4;
-    }
+    // Were cohorts_id and cohorts_query, the cohort of a COHORTS resource.
+    reserved 3, 4;
+    reserved "cohorts_id", "cohorts_query";
     repeated string multiple_names = 5;
   }
 
   enum ResourceType {
     EVENTS = 0;
+    // Cohorts are no longer supported: a query on this resource type is
+    // rejected. The value stays so that a stored query naming it still decodes
+    // to it instead of to EVENTS.
     COHORTS = 1 [deprecated=true];
   }
 
@@ -545,50 +539,6 @@ message SegmentationQuery {
   string color = 10;
 
   bool disabled = 7;
-}
-
-message CohortsFilter {
-  message Aggregation {
-    message Total {}
-    message AggregateProperties {
-      enum AggregationType {
-        SUM = 0;
-        AVG = 1;
-        MEDIAN = 2;
-        MIN = 3;
-        MAX = 4;
-        DISTINCT_COUNT = 5;
-        LAST = 6;
-        FIRST = 7;
-      }
-      AggregationType type = 1;
-      string property_name = 2;
-    }
-
-    enum OperatorType {
-      EQ = 0;
-      NEQ = 1;
-      GT = 2;
-      GTE = 3;
-      LT = 4;
-      LTE = 5;
-      BETWEEN = 7;
-      NOT_BETWEEN = 8;
-    }
-
-    oneof key {
-      Total total = 1;
-      AggregateProperties aggregate_properties = 2;
-    }
-    OperatorType operator = 5;
-    repeated Any value = 6;
-  }
-
-  bool symbol = 1;
-  string name = 2;
-  Aggregation aggregation = 3;
-  SelectorExpr selector_expr = 4;
-  TimeRangeLite time_range = 5;
 }
 
 enum Permission {
@@ -796,68 +746,6 @@ message ProjectSuperset {
   string project_id = 1;
   google.protobuf.Timestamp created_at = 2;
   google.protobuf.Timestamp sync_at = 3;
-}
-
-message SegmentParameter {
-  oneof parameter {
-    string cohort_id = 1;
-    bool all_users = 2;
-  }
-}
-
-message RetentionQuery {
-  enum Criteria {
-    OnOrAfter = 0;
-    On = 1;
-  }
-
-  message Filter {
-    message TimeFilter {
-      enum Type {
-        Disable = 0;
-        FirstInTimeRange = 1;
-        FirstInGlobal = 2;
-      }
-      Type type = 1;
-    }
-    SelectorExpr property_filter = 1;
-    TimeFilter time_filter = 2;
-  }
-
-  message Resource {
-    repeated string event_names = 1;
-    Filter filter = 2;
-  }
-
-  message Interval {
-    enum Unit {
-      Day = 0;
-      Week = 1;
-      Month = 2;
-    }
-    int32 value = 1;
-    Unit unit = 2;
-  }
-
-  repeated Resource resources = 1; // only support 2 resources
-  Criteria criteria = 2;
-  Interval interval = 3;
-  SelectorExpr selector_expr = 4;
-  repeated string group_by = 5;
-  repeated SegmentParameter segment_by = 6;
-  int32 window_size = 7;
-}
-
-message RetentionMatrix {
-  message Sample {
-    google.protobuf.Timestamp time = 1;
-    SegmentParameter segment_parameter = 2;
-    map<string, string> labels = 3;
-    int32 total_count = 4;
-    repeated int32 counts = 5;
-    repeated double rates = 6;
-  }
-  repeated Sample samples = 1;
 }
 
 message ComputeStats {

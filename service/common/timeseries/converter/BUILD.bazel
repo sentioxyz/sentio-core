@@ -33,7 +33,6 @@ go_test(
     deps = [
         "//service/common/protos",
         "//service/common/timerange",
-        "//service/common/timeseries/matrix",
         "@com_github_clickhouse_clickhouse_go_v2//lib/driver",
         "@com_github_stretchr_testify//assert",
         "@com_github_stretchr_testify//mock",

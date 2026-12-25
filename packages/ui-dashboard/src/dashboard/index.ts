@@ -30,7 +30,6 @@ export {
   defaultInsightChart,
   defaultEventChart,
   defaultGroupChart,
-  defaultRetentionChart,
   defaultSqlChart
 } from './AddPanel'
 export { AddPanelSlideover } from './AddPanelSlideover'

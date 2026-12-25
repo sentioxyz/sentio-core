@@ -31,6 +31,7 @@ go_test(
     embed = [":rpccache"],
     deps = [
         "//common/gonanoid",
+        "//common/rpccache/compression",
         "//service/common/protos",
         "@com_github_alicebob_miniredis_v2//:miniredis",
         "@com_github_redis_go_redis_v9//:go-redis",

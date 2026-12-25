@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"sentioxyz/sentio-core/service/common/timerange"
-	"sentioxyz/sentio-core/service/common/timeseries/matrix"
 
 	clickhouselib "github.com/ClickHouse/clickhouse-go/v2/lib/driver"
 	"github.com/stretchr/testify/assert"
@@ -119,10 +118,6 @@ func (m *mockMatrix) TimeSeriesLabelsValue(idx int) map[string]interface{} {
 		return nil
 	}
 	return m.data[idx].labelsValue
-}
-
-func (m *mockMatrix) CohortValue(idx int, cohortType matrix.CohortResultType) any {
-	return nil
 }
 
 func (m *mockMatrix) ColumnNames() []string {
@@ -420,63 +415,6 @@ func TestTimeSeriesMatrix_GetName_Events(t *testing.T) {
 			require.NotNil(t, tsm)
 			proto := tsm.ToProto()
 			assert.NotNil(t, proto)
-		})
-	}
-}
-
-func TestTimeSeriesMatrix_GetName_Cohorts(t *testing.T) {
-	tests := []struct {
-		name     string
-		resource *protos.SegmentationQuery_Resource
-		expected string
-	}{
-		{
-			name: "cohorts with ID",
-			resource: &protos.SegmentationQuery_Resource{
-				Type: protos.SegmentationQuery_COHORTS,
-				CohortsValue: &protos.SegmentationQuery_Resource_CohortsId{
-					CohortsId: "cohort_123",
-				},
-			},
-			expected: "Cohorts<cohort_123> Segmentation",
-		},
-		{
-			name: "cohorts with query",
-			resource: &protos.SegmentationQuery_Resource{
-				Type: protos.SegmentationQuery_COHORTS,
-				CohortsValue: &protos.SegmentationQuery_Resource_CohortsQuery{
-					CohortsQuery: &protos.CohortsQuery{
-						Name: "Test Cohort",
-					},
-				},
-			},
-			expected: "Test Cohort",
-		},
-	}
-
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			ctx := context.Background()
-			timeRange := &timerange.TimeRange{
-				Start:    time.Now().Add(-time.Hour),
-				End:      time.Now(),
-				Step:     time.Minute * 5,
-				Timezone: time.UTC,
-			}
-			query := &protos.SegmentationQuery{
-				Resource: tt.resource,
-				Aggregation: &protos.SegmentationQuery_Aggregation{
-					Value: &protos.SegmentationQuery_Aggregation_Total_{
-						Total: &protos.SegmentationQuery_Aggregation_Total{},
-					},
-				},
-			}
-
-			// Test the exported TimeSeriesMatrix interface by creating through NewTimeSeriesMatrix
-			tsm := NewTimeSeriesMatrix(ctx, Query{SegmentationQuery: query}, timeRange)
-			// Test through the public interface
-
-			assert.Equal(t, tt.expected, tsm.GetName())
 		})
 	}
 }

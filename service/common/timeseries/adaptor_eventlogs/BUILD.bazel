@@ -6,7 +6,6 @@ go_library(
         "aggregator.go",
         "base.go",
         "breakdown.go",
-        "cohort.go",
         "log.go",
         "rollup.go",
         "segmentation.go",
@@ -47,7 +46,6 @@ go_test(
     srcs = [
         "aggregator_test.go",
         "breakdown_test.go",
-        "cohort_test.go",
         "log_test.go",
         "segmentation_test.go",
         "selector_test.go",

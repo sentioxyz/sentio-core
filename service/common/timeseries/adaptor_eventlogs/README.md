@@ -4,7 +4,7 @@ Event logs adaptor package for building analytical queries on blockchain event d
 
 ## Overview
 
-This package provides high-level abstractions for querying event log data from ClickHouse. It transforms protocol buffer query specifications into optimized SQL queries with support for aggregations, cohort analysis, segmentation, and log exploration.
+This package provides high-level abstractions for querying event log data from ClickHouse. It transforms protocol buffer query specifications into optimized SQL queries with support for aggregations, segmentation, and log exploration.
 
 ## Key Components
 
@@ -69,27 +69,6 @@ Implements various aggregation strategies for segmentation queries.
 - Lifetime unique users calculation
 - Rolling window aggregations using ClickHouse window functions
 - Pre-aggregation for cumulative queries to improve performance
-
-### CohortAdaptor (`cohort.go`)
-
-Builds user cohort queries with complex filtering and set operations.
-
-**Features:**
-- Nested filter groups with AND/OR logic
-- User property aggregation and counting
-- Cohort intersection and union operations
-- User search and pagination
-
-**Usage:**
-```go
-adaptor := NewCohortAdaptor(ctx, store, processor).
-    Add(JoinOperator_AND, group1, group2).
-    FetchUserProperty().
-    Search("0x").
-    Limit(100)
-
-sql := adaptor.Build()
-```
 
 ### Selector (`selector.go`)
 
@@ -160,34 +139,6 @@ sql := adaptor.Build()
 matrix, err := adaptor.Scan(ctx, scanFunc, sql)
 ```
 
-### Working with Cohorts
-
-```go
-// Define filter groups
-filter := &CohortsFilter{
-    Name: "Transfer",
-    Aggregation: &CohortsFilter_Aggregation{
-        Key: &CohortsFilter_Aggregation_Total_{},
-        Operator: CohortsFilter_Aggregation_GT,
-        Value: []*structpb.Value{structpb.NewNumberValue(10)},
-    },
-    TimeRange: timeRangeLite,
-}
-
-group := &CohortsGroup{
-    Filters: []*CohortsFilter{filter},
-    JoinOperator: JoinOperator_AND,
-}
-
-// Build cohort query
-adaptor := NewCohortAdaptor(ctx, store, processor).
-    Add(JoinOperator_OR, group).
-    FetchUserProperty().
-    CountUser()
-
-sql := adaptor.Build()
-```
-
 ## Query Options
 
 The `QueryOption` type controls query formatting and optimization:
@@ -202,7 +153,6 @@ The `QueryOption` type controls query formatting and optimization:
 
 Test files are co-located with implementation:
 - `aggregator_test.go`
-- `cohort_test.go`
 - `log_test.go`
 - `segmentation_test.go`
 - `selector_test.go`

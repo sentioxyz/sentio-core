@@ -34,18 +34,18 @@ func (s *LogAdaptorSuite) SetupSuite() {
 	if err := s.store.Init(s.ctx); err != nil {
 		panic(err)
 	}
-	log.Infof("setup suite for cohort test")
+	log.Infof("setup suite for log test")
 }
 
 func (s *LogAdaptorSuite) TearDownSuite() {
 	if err := s.store.CleanAll(s.ctx); err != nil {
 		panic(err)
 	}
-	log.Infof("tear down suite for cohort test")
+	log.Infof("tear down suite for log test")
 }
 
 func (s *LogAdaptorSuite) SetupTest() {
-	log.Infof("setup test for cohort test")
+	log.Infof("setup test for log test")
 }
 
 func Test_RunSuite(t *testing.T) {

@@ -199,14 +199,6 @@ func (m *timeSeriesMatrix) nameOfSegmentationQuery() (name string) {
 					name += "(Aggregate of " + propertyName + ")"
 				}
 			}
-		case protos.SegmentationQuery_COHORTS:
-			switch resource.GetCohortsValue().(type) {
-			case *protos.SegmentationQuery_Resource_CohortsId:
-				// TODO need read name from db
-				name = "Cohorts<" + resource.GetCohortsId() + "> Segmentation"
-			case *protos.SegmentationQuery_Resource_CohortsQuery:
-				name = resource.GetCohortsQuery().GetName()
-			}
 		}
 	} else {
 		name = "<Nil Resource> - "

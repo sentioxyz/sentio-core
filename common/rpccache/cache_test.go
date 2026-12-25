@@ -1,11 +1,16 @@
 package cache
 
 import (
+	"bytes"
+	"compress/gzip"
 	"context"
+	"encoding/gob"
+	"io"
 	"testing"
 	"time"
 
 	"sentioxyz/sentio-core/common/gonanoid"
+	"sentioxyz/sentio-core/common/rpccache/compression"
 	"sentioxyz/sentio-core/service/common/protos"
 
 	"github.com/alicebob/miniredis/v2"
@@ -213,4 +218,92 @@ func (s *Suite) Test_BypassCache() {
 	response, err = c.Query(context.Background(), request, loader)
 	s.NoError(err)
 	s.Equal(7, response.Data)
+}
+
+// MockOneofResponse carries its result behind an interface, the way a generated
+// message carries a oneof: gob can only decode it while the concrete type is
+// registered.
+type MockOneofResponse struct {
+	Result       any
+	ComputeStats *protos.ComputeStats
+}
+
+func (r *MockOneofResponse) GetComputeStats() *protos.ComputeStats {
+	return r.ComputeStats
+}
+
+type mockOneofResult struct {
+	Data int
+}
+
+const (
+	mockOneofResultName        = "rpccache_test.mockOneofResult"
+	mockOneofResultRetiredName = "rpccache_test.goneOneofResult"
+)
+
+// retireGobName rewrites a compressed gob stream so that a value registered as
+// from reads as registered under to, a name of the same length that this process
+// never registered. That is what a cached value looks like once the type it was
+// written with is no longer registered.
+func (s *Suite) retireGobName(encoded, from, to string) string {
+	s.Require().Equal(len(from), len(to))
+	reader, err := gzip.NewReader(bytes.NewBufferString(encoded))
+	s.Require().NoError(err)
+	stream, err := io.ReadAll(reader)
+	s.Require().NoError(err)
+	s.Require().Equal(1, bytes.Count(stream, []byte(from)))
+
+	var buf bytes.Buffer
+	writer := gzip.NewWriter(&buf)
+	_, err = writer.Write(bytes.Replace(stream, []byte(from), []byte(to), 1))
+	s.Require().NoError(err)
+	s.Require().NoError(writer.Close())
+	return buf.String()
+}
+
+// A cached value can outlive the gob registration of a type inside it, when a
+// release stops registering a response type that older releases cached. Reading
+// such a value must be a cache miss that reloads, never an error for the caller.
+func (s *Suite) Test_UnregisteredTypeIsCacheMiss() {
+	gob.RegisterName(mockOneofResultName, &mockOneofResult{})
+	c := NewRpcCache[*MockRequest, *MockOneofResponse](s.redisClient)
+	loaded := 0
+	loader := func(ctx context.Context, req *MockRequest, argv ...any) (*MockOneofResponse, error) {
+		loaded++
+		return &MockOneofResponse{Result: &mockOneofResult{Data: req.Data}}, nil
+	}
+
+	request := NewMockRequest(8)
+	response, err := c.Query(context.Background(), request, loader)
+	s.Require().NoError(err)
+	s.Equal(&mockOneofResult{Data: 8}, response.Result)
+	s.Equal(1, loaded)
+
+	// Replace the cached value with one whose result type is not registered.
+	stale := &MockOneofResponse{Result: &mockOneofResult{Data: 9}}
+	body, err := compression.Encode(&stale)
+	s.Require().NoError(err)
+	body = s.retireGobName(body, mockOneofResultName, mockOneofResultRetiredName)
+	_, err = compression.Decode[*MockOneofResponse](body)
+	s.Require().ErrorContains(err, "name not registered for interface")
+	data, err := (&cachedResponse[*MockOneofResponse]{Body: body, Timestamp: time.Now().UnixMilli()}).Marshal()
+	s.Require().NoError(err)
+	s.Require().NoError(s.redisClient.Set(context.Background(), request.Key().String(), data, time.Minute).Err())
+
+	// Get reports a miss rather than the undecodable value.
+	_, ok := c.Get(context.Background(), request, loader)
+	s.False(ok)
+
+	// Query reloads, and the reloaded value replaces the undecodable one.
+	request.Data = 10
+	response, err = c.Query(context.Background(), request, loader)
+	s.Require().NoError(err)
+	s.Equal(&mockOneofResult{Data: 10}, response.Result)
+	s.Equal(2, loaded)
+
+	request.Data = 11
+	response, err = c.Query(context.Background(), request, loader)
+	s.Require().NoError(err)
+	s.Equal(&mockOneofResult{Data: 10}, response.Result)
+	s.Equal(2, loaded)
 }

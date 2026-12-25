@@ -287,6 +287,5 @@ export interface ChartLike {
   formulas?: unknown[]
   insightsQueries?: unknown[]
   segmentationQueries?: unknown[]
-  retentionQuery?: unknown
   eventLogsConfig?: unknown
 }

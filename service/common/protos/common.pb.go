@@ -659,21 +659,23 @@ func (Aggregate_AggregateOps) EnumDescriptor() ([]byte, []int) {
 type Selector_OperatorType int32
 
 const (
-	Selector_EQ             Selector_OperatorType = 0
-	Selector_NEQ            Selector_OperatorType = 1
-	Selector_EXISTS         Selector_OperatorType = 9
-	Selector_NOT_EXISTS     Selector_OperatorType = 10
-	Selector_GT             Selector_OperatorType = 2
-	Selector_GTE            Selector_OperatorType = 3
-	Selector_LT             Selector_OperatorType = 4
-	Selector_LTE            Selector_OperatorType = 5
-	Selector_BETWEEN        Selector_OperatorType = 7
-	Selector_NOT_BETWEEN    Selector_OperatorType = 8
-	Selector_CONTAINS       Selector_OperatorType = 11
-	Selector_NOT_CONTAINS   Selector_OperatorType = 12
-	Selector_IN             Selector_OperatorType = 15
-	Selector_NOT_IN         Selector_OperatorType = 16
-	Selector_IN_COHORTS     Selector_OperatorType = 13
+	Selector_EQ           Selector_OperatorType = 0
+	Selector_NEQ          Selector_OperatorType = 1
+	Selector_EXISTS       Selector_OperatorType = 9
+	Selector_NOT_EXISTS   Selector_OperatorType = 10
+	Selector_GT           Selector_OperatorType = 2
+	Selector_GTE          Selector_OperatorType = 3
+	Selector_LT           Selector_OperatorType = 4
+	Selector_LTE          Selector_OperatorType = 5
+	Selector_BETWEEN      Selector_OperatorType = 7
+	Selector_NOT_BETWEEN  Selector_OperatorType = 8
+	Selector_CONTAINS     Selector_OperatorType = 11
+	Selector_NOT_CONTAINS Selector_OperatorType = 12
+	Selector_IN           Selector_OperatorType = 15
+	Selector_NOT_IN       Selector_OperatorType = 16
+	// Deprecated: Marked as deprecated in service/common/protos/common.proto.
+	Selector_IN_COHORTS Selector_OperatorType = 13
+	// Deprecated: Marked as deprecated in service/common/protos/common.proto.
 	Selector_NOT_IN_COHORTS Selector_OperatorType = 14
 )
 
@@ -788,7 +790,7 @@ func (x SegmentationQuery_ResourceType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use SegmentationQuery_ResourceType.Descriptor instead.
 func (SegmentationQuery_ResourceType) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 0}
 }
 
 type SegmentationQuery_Aggregation_AggregateProperties_AggregationType int32
@@ -882,135 +884,7 @@ func (x SegmentationQuery_Aggregation_AggregateProperties_AggregationType) Numbe
 
 // Deprecated: Use SegmentationQuery_Aggregation_AggregateProperties_AggregationType.Descriptor instead.
 func (SegmentationQuery_Aggregation_AggregateProperties_AggregationType) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1, 3, 0}
-}
-
-type CohortsFilter_Aggregation_OperatorType int32
-
-const (
-	CohortsFilter_Aggregation_EQ          CohortsFilter_Aggregation_OperatorType = 0
-	CohortsFilter_Aggregation_NEQ         CohortsFilter_Aggregation_OperatorType = 1
-	CohortsFilter_Aggregation_GT          CohortsFilter_Aggregation_OperatorType = 2
-	CohortsFilter_Aggregation_GTE         CohortsFilter_Aggregation_OperatorType = 3
-	CohortsFilter_Aggregation_LT          CohortsFilter_Aggregation_OperatorType = 4
-	CohortsFilter_Aggregation_LTE         CohortsFilter_Aggregation_OperatorType = 5
-	CohortsFilter_Aggregation_BETWEEN     CohortsFilter_Aggregation_OperatorType = 7
-	CohortsFilter_Aggregation_NOT_BETWEEN CohortsFilter_Aggregation_OperatorType = 8
-)
-
-// Enum value maps for CohortsFilter_Aggregation_OperatorType.
-var (
-	CohortsFilter_Aggregation_OperatorType_name = map[int32]string{
-		0: "EQ",
-		1: "NEQ",
-		2: "GT",
-		3: "GTE",
-		4: "LT",
-		5: "LTE",
-		7: "BETWEEN",
-		8: "NOT_BETWEEN",
-	}
-	CohortsFilter_Aggregation_OperatorType_value = map[string]int32{
-		"EQ":          0,
-		"NEQ":         1,
-		"GT":          2,
-		"GTE":         3,
-		"LT":          4,
-		"LTE":         5,
-		"BETWEEN":     7,
-		"NOT_BETWEEN": 8,
-	}
-)
-
-func (x CohortsFilter_Aggregation_OperatorType) Enum() *CohortsFilter_Aggregation_OperatorType {
-	p := new(CohortsFilter_Aggregation_OperatorType)
-	*p = x
-	return p
-}
-
-func (x CohortsFilter_Aggregation_OperatorType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CohortsFilter_Aggregation_OperatorType) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[15].Descriptor()
-}
-
-func (CohortsFilter_Aggregation_OperatorType) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[15]
-}
-
-func (x CohortsFilter_Aggregation_OperatorType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CohortsFilter_Aggregation_OperatorType.Descriptor instead.
-func (CohortsFilter_Aggregation_OperatorType) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28, 0, 0}
-}
-
-type CohortsFilter_Aggregation_AggregateProperties_AggregationType int32
-
-const (
-	CohortsFilter_Aggregation_AggregateProperties_SUM            CohortsFilter_Aggregation_AggregateProperties_AggregationType = 0
-	CohortsFilter_Aggregation_AggregateProperties_AVG            CohortsFilter_Aggregation_AggregateProperties_AggregationType = 1
-	CohortsFilter_Aggregation_AggregateProperties_MEDIAN         CohortsFilter_Aggregation_AggregateProperties_AggregationType = 2
-	CohortsFilter_Aggregation_AggregateProperties_MIN            CohortsFilter_Aggregation_AggregateProperties_AggregationType = 3
-	CohortsFilter_Aggregation_AggregateProperties_MAX            CohortsFilter_Aggregation_AggregateProperties_AggregationType = 4
-	CohortsFilter_Aggregation_AggregateProperties_DISTINCT_COUNT CohortsFilter_Aggregation_AggregateProperties_AggregationType = 5
-	CohortsFilter_Aggregation_AggregateProperties_LAST           CohortsFilter_Aggregation_AggregateProperties_AggregationType = 6
-	CohortsFilter_Aggregation_AggregateProperties_FIRST          CohortsFilter_Aggregation_AggregateProperties_AggregationType = 7
-)
-
-// Enum value maps for CohortsFilter_Aggregation_AggregateProperties_AggregationType.
-var (
-	CohortsFilter_Aggregation_AggregateProperties_AggregationType_name = map[int32]string{
-		0: "SUM",
-		1: "AVG",
-		2: "MEDIAN",
-		3: "MIN",
-		4: "MAX",
-		5: "DISTINCT_COUNT",
-		6: "LAST",
-		7: "FIRST",
-	}
-	CohortsFilter_Aggregation_AggregateProperties_AggregationType_value = map[string]int32{
-		"SUM":            0,
-		"AVG":            1,
-		"MEDIAN":         2,
-		"MIN":            3,
-		"MAX":            4,
-		"DISTINCT_COUNT": 5,
-		"LAST":           6,
-		"FIRST":          7,
-	}
-)
-
-func (x CohortsFilter_Aggregation_AggregateProperties_AggregationType) Enum() *CohortsFilter_Aggregation_AggregateProperties_AggregationType {
-	p := new(CohortsFilter_Aggregation_AggregateProperties_AggregationType)
-	*p = x
-	return p
-}
-
-func (x CohortsFilter_Aggregation_AggregateProperties_AggregationType) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (CohortsFilter_Aggregation_AggregateProperties_AggregationType) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[16].Descriptor()
-}
-
-func (CohortsFilter_Aggregation_AggregateProperties_AggregationType) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[16]
-}
-
-func (x CohortsFilter_Aggregation_AggregateProperties_AggregationType) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use CohortsFilter_Aggregation_AggregateProperties_AggregationType.Descriptor instead.
-func (CohortsFilter_Aggregation_AggregateProperties_AggregationType) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28, 0, 1, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1, 3, 0}
 }
 
 type Contract_Source int32
@@ -1043,11 +917,11 @@ func (x Contract_Source) String() string {
 }
 
 func (Contract_Source) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[17].Descriptor()
+	return file_service_common_protos_common_proto_enumTypes[15].Descriptor()
 }
 
 func (Contract_Source) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[17]
+	return &file_service_common_protos_common_proto_enumTypes[15]
 }
 
 func (x Contract_Source) Number() protoreflect.EnumNumber {
@@ -1056,7 +930,7 @@ func (x Contract_Source) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Contract_Source.Descriptor instead.
 func (Contract_Source) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{29, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{26, 0}
 }
 
 type Channel_Type int32
@@ -1104,11 +978,11 @@ func (x Channel_Type) String() string {
 }
 
 func (Channel_Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[18].Descriptor()
+	return file_service_common_protos_common_proto_enumTypes[16].Descriptor()
 }
 
 func (Channel_Type) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[18]
+	return &file_service_common_protos_common_proto_enumTypes[16]
 }
 
 func (x Channel_Type) Number() protoreflect.EnumNumber {
@@ -1117,7 +991,7 @@ func (x Channel_Type) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Channel_Type.Descriptor instead.
 func (Channel_Type) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{33, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{30, 0}
 }
 
 type TabularData_ColumnType int32
@@ -1171,11 +1045,11 @@ func (x TabularData_ColumnType) String() string {
 }
 
 func (TabularData_ColumnType) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[19].Descriptor()
+	return file_service_common_protos_common_proto_enumTypes[17].Descriptor()
 }
 
 func (TabularData_ColumnType) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[19]
+	return &file_service_common_protos_common_proto_enumTypes[17]
 }
 
 func (x TabularData_ColumnType) Number() protoreflect.EnumNumber {
@@ -1184,151 +1058,7 @@ func (x TabularData_ColumnType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TabularData_ColumnType.Descriptor instead.
 func (TabularData_ColumnType) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{40, 0}
-}
-
-type RetentionQuery_Criteria int32
-
-const (
-	RetentionQuery_OnOrAfter RetentionQuery_Criteria = 0
-	RetentionQuery_On        RetentionQuery_Criteria = 1
-)
-
-// Enum value maps for RetentionQuery_Criteria.
-var (
-	RetentionQuery_Criteria_name = map[int32]string{
-		0: "OnOrAfter",
-		1: "On",
-	}
-	RetentionQuery_Criteria_value = map[string]int32{
-		"OnOrAfter": 0,
-		"On":        1,
-	}
-)
-
-func (x RetentionQuery_Criteria) Enum() *RetentionQuery_Criteria {
-	p := new(RetentionQuery_Criteria)
-	*p = x
-	return p
-}
-
-func (x RetentionQuery_Criteria) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (RetentionQuery_Criteria) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[20].Descriptor()
-}
-
-func (RetentionQuery_Criteria) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[20]
-}
-
-func (x RetentionQuery_Criteria) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use RetentionQuery_Criteria.Descriptor instead.
-func (RetentionQuery_Criteria) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 0}
-}
-
-type RetentionQuery_Filter_TimeFilter_Type int32
-
-const (
-	RetentionQuery_Filter_TimeFilter_Disable          RetentionQuery_Filter_TimeFilter_Type = 0
-	RetentionQuery_Filter_TimeFilter_FirstInTimeRange RetentionQuery_Filter_TimeFilter_Type = 1
-	RetentionQuery_Filter_TimeFilter_FirstInGlobal    RetentionQuery_Filter_TimeFilter_Type = 2
-)
-
-// Enum value maps for RetentionQuery_Filter_TimeFilter_Type.
-var (
-	RetentionQuery_Filter_TimeFilter_Type_name = map[int32]string{
-		0: "Disable",
-		1: "FirstInTimeRange",
-		2: "FirstInGlobal",
-	}
-	RetentionQuery_Filter_TimeFilter_Type_value = map[string]int32{
-		"Disable":          0,
-		"FirstInTimeRange": 1,
-		"FirstInGlobal":    2,
-	}
-)
-
-func (x RetentionQuery_Filter_TimeFilter_Type) Enum() *RetentionQuery_Filter_TimeFilter_Type {
-	p := new(RetentionQuery_Filter_TimeFilter_Type)
-	*p = x
-	return p
-}
-
-func (x RetentionQuery_Filter_TimeFilter_Type) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (RetentionQuery_Filter_TimeFilter_Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[21].Descriptor()
-}
-
-func (RetentionQuery_Filter_TimeFilter_Type) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[21]
-}
-
-func (x RetentionQuery_Filter_TimeFilter_Type) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use RetentionQuery_Filter_TimeFilter_Type.Descriptor instead.
-func (RetentionQuery_Filter_TimeFilter_Type) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 0, 0, 0}
-}
-
-type RetentionQuery_Interval_Unit int32
-
-const (
-	RetentionQuery_Interval_Day   RetentionQuery_Interval_Unit = 0
-	RetentionQuery_Interval_Week  RetentionQuery_Interval_Unit = 1
-	RetentionQuery_Interval_Month RetentionQuery_Interval_Unit = 2
-)
-
-// Enum value maps for RetentionQuery_Interval_Unit.
-var (
-	RetentionQuery_Interval_Unit_name = map[int32]string{
-		0: "Day",
-		1: "Week",
-		2: "Month",
-	}
-	RetentionQuery_Interval_Unit_value = map[string]int32{
-		"Day":   0,
-		"Week":  1,
-		"Month": 2,
-	}
-)
-
-func (x RetentionQuery_Interval_Unit) Enum() *RetentionQuery_Interval_Unit {
-	p := new(RetentionQuery_Interval_Unit)
-	*p = x
-	return p
-}
-
-func (x RetentionQuery_Interval_Unit) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (RetentionQuery_Interval_Unit) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[22].Descriptor()
-}
-
-func (RetentionQuery_Interval_Unit) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[22]
-}
-
-func (x RetentionQuery_Interval_Unit) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use RetentionQuery_Interval_Unit.Descriptor instead.
-func (RetentionQuery_Interval_Unit) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 2, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{37, 0}
 }
 
 type RichValue_NullValue int32
@@ -1358,11 +1088,11 @@ func (x RichValue_NullValue) String() string {
 }
 
 func (RichValue_NullValue) Descriptor() protoreflect.EnumDescriptor {
-	return file_service_common_protos_common_proto_enumTypes[23].Descriptor()
+	return file_service_common_protos_common_proto_enumTypes[18].Descriptor()
 }
 
 func (RichValue_NullValue) Type() protoreflect.EnumType {
-	return &file_service_common_protos_common_proto_enumTypes[23]
+	return &file_service_common_protos_common_proto_enumTypes[18]
 }
 
 func (x RichValue_NullValue) Number() protoreflect.EnumNumber {
@@ -1371,7 +1101,7 @@ func (x RichValue_NullValue) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use RichValue_NullValue.Descriptor instead.
 func (RichValue_NullValue) EnumDescriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{52, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{46, 0}
 }
 
 type UsageTracker struct {
@@ -3696,126 +3426,6 @@ func (*SelectorExpr_Selector) isSelectorExpr_Expr() {}
 
 func (*SelectorExpr_LogicExpr_) isSelectorExpr_Expr() {}
 
-type CohortsGroup struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	JoinOperator  JoinOperator           `protobuf:"varint,1,opt,name=join_operator,json=joinOperator,proto3,enum=common.JoinOperator" json:"join_operator,omitempty"`
-	Filters       []*CohortsFilter       `protobuf:"bytes,2,rep,name=filters,proto3" json:"filters,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsGroup) Reset() {
-	*x = CohortsGroup{}
-	mi := &file_service_common_protos_common_proto_msgTypes[25]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsGroup) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsGroup) ProtoMessage() {}
-
-func (x *CohortsGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[25]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsGroup.ProtoReflect.Descriptor instead.
-func (*CohortsGroup) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25}
-}
-
-func (x *CohortsGroup) GetJoinOperator() JoinOperator {
-	if x != nil {
-		return x.JoinOperator
-	}
-	return JoinOperator_AND
-}
-
-func (x *CohortsGroup) GetFilters() []*CohortsFilter {
-	if x != nil {
-		return x.Filters
-	}
-	return nil
-}
-
-type CohortsQuery struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	JoinOperator  JoinOperator           `protobuf:"varint,1,opt,name=join_operator,json=joinOperator,proto3,enum=common.JoinOperator" json:"join_operator,omitempty"`
-	Groups        []*CohortsGroup        `protobuf:"bytes,2,rep,name=groups,proto3" json:"groups,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Id            string                 `protobuf:"bytes,4,opt,name=id,proto3" json:"id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsQuery) Reset() {
-	*x = CohortsQuery{}
-	mi := &file_service_common_protos_common_proto_msgTypes[26]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsQuery) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsQuery) ProtoMessage() {}
-
-func (x *CohortsQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[26]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsQuery.ProtoReflect.Descriptor instead.
-func (*CohortsQuery) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{26}
-}
-
-func (x *CohortsQuery) GetJoinOperator() JoinOperator {
-	if x != nil {
-		return x.JoinOperator
-	}
-	return JoinOperator_AND
-}
-
-func (x *CohortsQuery) GetGroups() []*CohortsGroup {
-	if x != nil {
-		return x.Groups
-	}
-	return nil
-}
-
-func (x *CohortsQuery) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CohortsQuery) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
 type SegmentationQuery struct {
 	state         protoimpl.MessageState          `protogen:"open.v1"`
 	Resource      *SegmentationQuery_Resource     `protobuf:"bytes,1,opt,name=resource,proto3" json:"resource,omitempty"`
@@ -3834,7 +3444,7 @@ type SegmentationQuery struct {
 
 func (x *SegmentationQuery) Reset() {
 	*x = SegmentationQuery{}
-	mi := &file_service_common_protos_common_proto_msgTypes[27]
+	mi := &file_service_common_protos_common_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3846,7 +3456,7 @@ func (x *SegmentationQuery) String() string {
 func (*SegmentationQuery) ProtoMessage() {}
 
 func (x *SegmentationQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[27]
+	mi := &file_service_common_protos_common_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3859,7 +3469,7 @@ func (x *SegmentationQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SegmentationQuery.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *SegmentationQuery) GetResource() *SegmentationQuery_Resource {
@@ -3932,82 +3542,6 @@ func (x *SegmentationQuery) GetDisabled() bool {
 	return false
 }
 
-type CohortsFilter struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Symbol        bool                       `protobuf:"varint,1,opt,name=symbol,proto3" json:"symbol,omitempty"`
-	Name          string                     `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Aggregation   *CohortsFilter_Aggregation `protobuf:"bytes,3,opt,name=aggregation,proto3" json:"aggregation,omitempty"`
-	SelectorExpr  *SelectorExpr              `protobuf:"bytes,4,opt,name=selector_expr,json=selectorExpr,proto3" json:"selector_expr,omitempty"`
-	TimeRange     *TimeRangeLite             `protobuf:"bytes,5,opt,name=time_range,json=timeRange,proto3" json:"time_range,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsFilter) Reset() {
-	*x = CohortsFilter{}
-	mi := &file_service_common_protos_common_proto_msgTypes[28]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsFilter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsFilter) ProtoMessage() {}
-
-func (x *CohortsFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[28]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsFilter.ProtoReflect.Descriptor instead.
-func (*CohortsFilter) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28}
-}
-
-func (x *CohortsFilter) GetSymbol() bool {
-	if x != nil {
-		return x.Symbol
-	}
-	return false
-}
-
-func (x *CohortsFilter) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *CohortsFilter) GetAggregation() *CohortsFilter_Aggregation {
-	if x != nil {
-		return x.Aggregation
-	}
-	return nil
-}
-
-func (x *CohortsFilter) GetSelectorExpr() *SelectorExpr {
-	if x != nil {
-		return x.SelectorExpr
-	}
-	return nil
-}
-
-func (x *CohortsFilter) GetTimeRange() *TimeRangeLite {
-	if x != nil {
-		return x.TimeRange
-	}
-	return nil
-}
-
 type Contract struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Address       string                 `protobuf:"bytes,1,opt,name=address,proto3" json:"address,omitempty"`
@@ -4021,7 +3555,7 @@ type Contract struct {
 
 func (x *Contract) Reset() {
 	*x = Contract{}
-	mi := &file_service_common_protos_common_proto_msgTypes[29]
+	mi := &file_service_common_protos_common_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4033,7 +3567,7 @@ func (x *Contract) String() string {
 func (*Contract) ProtoMessage() {}
 
 func (x *Contract) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[29]
+	mi := &file_service_common_protos_common_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4046,7 +3580,7 @@ func (x *Contract) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Contract.ProtoReflect.Descriptor instead.
 func (*Contract) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{29}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Contract) GetAddress() string {
@@ -4098,7 +3632,7 @@ type ErrorRecord struct {
 
 func (x *ErrorRecord) Reset() {
 	*x = ErrorRecord{}
-	mi := &file_service_common_protos_common_proto_msgTypes[30]
+	mi := &file_service_common_protos_common_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4110,7 +3644,7 @@ func (x *ErrorRecord) String() string {
 func (*ErrorRecord) ProtoMessage() {}
 
 func (x *ErrorRecord) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[30]
+	mi := &file_service_common_protos_common_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4123,7 +3657,7 @@ func (x *ErrorRecord) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ErrorRecord.ProtoReflect.Descriptor instead.
 func (*ErrorRecord) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{30}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *ErrorRecord) GetId() string {
@@ -4177,7 +3711,7 @@ type StringList struct {
 
 func (x *StringList) Reset() {
 	*x = StringList{}
-	mi := &file_service_common_protos_common_proto_msgTypes[31]
+	mi := &file_service_common_protos_common_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4189,7 +3723,7 @@ func (x *StringList) String() string {
 func (*StringList) ProtoMessage() {}
 
 func (x *StringList) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[31]
+	mi := &file_service_common_protos_common_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4202,7 +3736,7 @@ func (x *StringList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StringList.ProtoReflect.Descriptor instead.
 func (*StringList) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{31}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *StringList) GetValues() []string {
@@ -4230,7 +3764,7 @@ type Any struct {
 
 func (x *Any) Reset() {
 	*x = Any{}
-	mi := &file_service_common_protos_common_proto_msgTypes[32]
+	mi := &file_service_common_protos_common_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4242,7 +3776,7 @@ func (x *Any) String() string {
 func (*Any) ProtoMessage() {}
 
 func (x *Any) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[32]
+	mi := &file_service_common_protos_common_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4255,7 +3789,7 @@ func (x *Any) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Any.ProtoReflect.Descriptor instead.
 func (*Any) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{32}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *Any) GetAnyValue() isAny_AnyValue {
@@ -4395,7 +3929,7 @@ type Channel struct {
 
 func (x *Channel) Reset() {
 	*x = Channel{}
-	mi := &file_service_common_protos_common_proto_msgTypes[33]
+	mi := &file_service_common_protos_common_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4407,7 +3941,7 @@ func (x *Channel) String() string {
 func (*Channel) ProtoMessage() {}
 
 func (x *Channel) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[33]
+	mi := &file_service_common_protos_common_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4420,7 +3954,7 @@ func (x *Channel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Channel.ProtoReflect.Descriptor instead.
 func (*Channel) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{33}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *Channel) GetId() string {
@@ -4538,7 +4072,7 @@ type EventLogEntry struct {
 
 func (x *EventLogEntry) Reset() {
 	*x = EventLogEntry{}
-	mi := &file_service_common_protos_common_proto_msgTypes[34]
+	mi := &file_service_common_protos_common_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4550,7 +4084,7 @@ func (x *EventLogEntry) String() string {
 func (*EventLogEntry) ProtoMessage() {}
 
 func (x *EventLogEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[34]
+	mi := &file_service_common_protos_common_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4563,7 +4097,7 @@ func (x *EventLogEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventLogEntry.ProtoReflect.Descriptor instead.
 func (*EventLogEntry) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{34}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *EventLogEntry) GetMessage() string {
@@ -4688,7 +4222,7 @@ type Matrix struct {
 
 func (x *Matrix) Reset() {
 	*x = Matrix{}
-	mi := &file_service_common_protos_common_proto_msgTypes[35]
+	mi := &file_service_common_protos_common_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4700,7 +4234,7 @@ func (x *Matrix) String() string {
 func (*Matrix) ProtoMessage() {}
 
 func (x *Matrix) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[35]
+	mi := &file_service_common_protos_common_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4713,7 +4247,7 @@ func (x *Matrix) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Matrix.ProtoReflect.Descriptor instead.
 func (*Matrix) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Matrix) GetSamples() []*Matrix_Sample {
@@ -4745,7 +4279,7 @@ type DashboardSharingRequest struct {
 
 func (x *DashboardSharingRequest) Reset() {
 	*x = DashboardSharingRequest{}
-	mi := &file_service_common_protos_common_proto_msgTypes[36]
+	mi := &file_service_common_protos_common_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4757,7 +4291,7 @@ func (x *DashboardSharingRequest) String() string {
 func (*DashboardSharingRequest) ProtoMessage() {}
 
 func (x *DashboardSharingRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[36]
+	mi := &file_service_common_protos_common_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4770,7 +4304,7 @@ func (x *DashboardSharingRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardSharingRequest.ProtoReflect.Descriptor instead.
 func (*DashboardSharingRequest) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{36}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *DashboardSharingRequest) GetSharingId() string {
@@ -4834,7 +4368,7 @@ type UserUsage struct {
 
 func (x *UserUsage) Reset() {
 	*x = UserUsage{}
-	mi := &file_service_common_protos_common_proto_msgTypes[37]
+	mi := &file_service_common_protos_common_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4846,7 +4380,7 @@ func (x *UserUsage) String() string {
 func (*UserUsage) ProtoMessage() {}
 
 func (x *UserUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[37]
+	mi := &file_service_common_protos_common_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4859,7 +4393,7 @@ func (x *UserUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserUsage.ProtoReflect.Descriptor instead.
 func (*UserUsage) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{37}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *UserUsage) GetTier() Tier {
@@ -4903,7 +4437,7 @@ type CoinID struct {
 
 func (x *CoinID) Reset() {
 	*x = CoinID{}
-	mi := &file_service_common_protos_common_proto_msgTypes[38]
+	mi := &file_service_common_protos_common_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4915,7 +4449,7 @@ func (x *CoinID) String() string {
 func (*CoinID) ProtoMessage() {}
 
 func (x *CoinID) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[38]
+	mi := &file_service_common_protos_common_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4928,7 +4462,7 @@ func (x *CoinID) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoinID.ProtoReflect.Descriptor instead.
 func (*CoinID) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{38}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CoinID) GetId() isCoinID_Id {
@@ -4985,7 +4519,7 @@ type PriceSegmentationQuery struct {
 
 func (x *PriceSegmentationQuery) Reset() {
 	*x = PriceSegmentationQuery{}
-	mi := &file_service_common_protos_common_proto_msgTypes[39]
+	mi := &file_service_common_protos_common_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4997,7 +4531,7 @@ func (x *PriceSegmentationQuery) String() string {
 func (*PriceSegmentationQuery) ProtoMessage() {}
 
 func (x *PriceSegmentationQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[39]
+	mi := &file_service_common_protos_common_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5010,7 +4544,7 @@ func (x *PriceSegmentationQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PriceSegmentationQuery.ProtoReflect.Descriptor instead.
 func (*PriceSegmentationQuery) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{39}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *PriceSegmentationQuery) GetId() string {
@@ -5061,7 +4595,7 @@ type TabularData struct {
 
 func (x *TabularData) Reset() {
 	*x = TabularData{}
-	mi := &file_service_common_protos_common_proto_msgTypes[40]
+	mi := &file_service_common_protos_common_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5073,7 +4607,7 @@ func (x *TabularData) String() string {
 func (*TabularData) ProtoMessage() {}
 
 func (x *TabularData) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[40]
+	mi := &file_service_common_protos_common_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5086,7 +4620,7 @@ func (x *TabularData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TabularData.ProtoReflect.Descriptor instead.
 func (*TabularData) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{40}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *TabularData) GetColumns() []string {
@@ -5144,7 +4678,7 @@ type Account struct {
 
 func (x *Account) Reset() {
 	*x = Account{}
-	mi := &file_service_common_protos_common_proto_msgTypes[41]
+	mi := &file_service_common_protos_common_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5156,7 +4690,7 @@ func (x *Account) String() string {
 func (*Account) ProtoMessage() {}
 
 func (x *Account) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[41]
+	mi := &file_service_common_protos_common_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5169,7 +4703,7 @@ func (x *Account) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Account.ProtoReflect.Descriptor instead.
 func (*Account) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{41}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Account) GetName() string {
@@ -5267,7 +4801,7 @@ type ImportedProject struct {
 
 func (x *ImportedProject) Reset() {
 	*x = ImportedProject{}
-	mi := &file_service_common_protos_common_proto_msgTypes[42]
+	mi := &file_service_common_protos_common_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5279,7 +4813,7 @@ func (x *ImportedProject) String() string {
 func (*ImportedProject) ProtoMessage() {}
 
 func (x *ImportedProject) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[42]
+	mi := &file_service_common_protos_common_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5292,7 +4826,7 @@ func (x *ImportedProject) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportedProject.ProtoReflect.Descriptor instead.
 func (*ImportedProject) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{42}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ImportedProject) GetName() string {
@@ -5327,7 +4861,7 @@ type ProjectSuperset struct {
 
 func (x *ProjectSuperset) Reset() {
 	*x = ProjectSuperset{}
-	mi := &file_service_common_protos_common_proto_msgTypes[43]
+	mi := &file_service_common_protos_common_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5339,7 +4873,7 @@ func (x *ProjectSuperset) String() string {
 func (*ProjectSuperset) ProtoMessage() {}
 
 func (x *ProjectSuperset) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[43]
+	mi := &file_service_common_protos_common_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5352,7 +4886,7 @@ func (x *ProjectSuperset) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectSuperset.ProtoReflect.Descriptor instead.
 func (*ProjectSuperset) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{43}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ProjectSuperset) GetProjectId() string {
@@ -5376,224 +4910,6 @@ func (x *ProjectSuperset) GetSyncAt() *timestamppb.Timestamp {
 	return nil
 }
 
-type SegmentParameter struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Parameter:
-	//
-	//	*SegmentParameter_CohortId
-	//	*SegmentParameter_AllUsers
-	Parameter     isSegmentParameter_Parameter `protobuf_oneof:"parameter"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SegmentParameter) Reset() {
-	*x = SegmentParameter{}
-	mi := &file_service_common_protos_common_proto_msgTypes[44]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SegmentParameter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SegmentParameter) ProtoMessage() {}
-
-func (x *SegmentParameter) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[44]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SegmentParameter.ProtoReflect.Descriptor instead.
-func (*SegmentParameter) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{44}
-}
-
-func (x *SegmentParameter) GetParameter() isSegmentParameter_Parameter {
-	if x != nil {
-		return x.Parameter
-	}
-	return nil
-}
-
-func (x *SegmentParameter) GetCohortId() string {
-	if x != nil {
-		if x, ok := x.Parameter.(*SegmentParameter_CohortId); ok {
-			return x.CohortId
-		}
-	}
-	return ""
-}
-
-func (x *SegmentParameter) GetAllUsers() bool {
-	if x != nil {
-		if x, ok := x.Parameter.(*SegmentParameter_AllUsers); ok {
-			return x.AllUsers
-		}
-	}
-	return false
-}
-
-type isSegmentParameter_Parameter interface {
-	isSegmentParameter_Parameter()
-}
-
-type SegmentParameter_CohortId struct {
-	CohortId string `protobuf:"bytes,1,opt,name=cohort_id,json=cohortId,proto3,oneof"`
-}
-
-type SegmentParameter_AllUsers struct {
-	AllUsers bool `protobuf:"varint,2,opt,name=all_users,json=allUsers,proto3,oneof"`
-}
-
-func (*SegmentParameter_CohortId) isSegmentParameter_Parameter() {}
-
-func (*SegmentParameter_AllUsers) isSegmentParameter_Parameter() {}
-
-type RetentionQuery struct {
-	state         protoimpl.MessageState     `protogen:"open.v1"`
-	Resources     []*RetentionQuery_Resource `protobuf:"bytes,1,rep,name=resources,proto3" json:"resources,omitempty"`
-	Criteria      RetentionQuery_Criteria    `protobuf:"varint,2,opt,name=criteria,proto3,enum=common.RetentionQuery_Criteria" json:"criteria,omitempty"`
-	Interval      *RetentionQuery_Interval   `protobuf:"bytes,3,opt,name=interval,proto3" json:"interval,omitempty"`
-	SelectorExpr  *SelectorExpr              `protobuf:"bytes,4,opt,name=selector_expr,json=selectorExpr,proto3" json:"selector_expr,omitempty"`
-	GroupBy       []string                   `protobuf:"bytes,5,rep,name=group_by,json=groupBy,proto3" json:"group_by,omitempty"`
-	SegmentBy     []*SegmentParameter        `protobuf:"bytes,6,rep,name=segment_by,json=segmentBy,proto3" json:"segment_by,omitempty"`
-	WindowSize    int32                      `protobuf:"varint,7,opt,name=window_size,json=windowSize,proto3" json:"window_size,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetentionQuery) Reset() {
-	*x = RetentionQuery{}
-	mi := &file_service_common_protos_common_proto_msgTypes[45]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionQuery) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionQuery) ProtoMessage() {}
-
-func (x *RetentionQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[45]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionQuery.ProtoReflect.Descriptor instead.
-func (*RetentionQuery) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45}
-}
-
-func (x *RetentionQuery) GetResources() []*RetentionQuery_Resource {
-	if x != nil {
-		return x.Resources
-	}
-	return nil
-}
-
-func (x *RetentionQuery) GetCriteria() RetentionQuery_Criteria {
-	if x != nil {
-		return x.Criteria
-	}
-	return RetentionQuery_OnOrAfter
-}
-
-func (x *RetentionQuery) GetInterval() *RetentionQuery_Interval {
-	if x != nil {
-		return x.Interval
-	}
-	return nil
-}
-
-func (x *RetentionQuery) GetSelectorExpr() *SelectorExpr {
-	if x != nil {
-		return x.SelectorExpr
-	}
-	return nil
-}
-
-func (x *RetentionQuery) GetGroupBy() []string {
-	if x != nil {
-		return x.GroupBy
-	}
-	return nil
-}
-
-func (x *RetentionQuery) GetSegmentBy() []*SegmentParameter {
-	if x != nil {
-		return x.SegmentBy
-	}
-	return nil
-}
-
-func (x *RetentionQuery) GetWindowSize() int32 {
-	if x != nil {
-		return x.WindowSize
-	}
-	return 0
-}
-
-type RetentionMatrix struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Samples       []*RetentionMatrix_Sample `protobuf:"bytes,1,rep,name=samples,proto3" json:"samples,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetentionMatrix) Reset() {
-	*x = RetentionMatrix{}
-	mi := &file_service_common_protos_common_proto_msgTypes[46]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionMatrix) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionMatrix) ProtoMessage() {}
-
-func (x *RetentionMatrix) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[46]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionMatrix.ProtoReflect.Descriptor instead.
-func (*RetentionMatrix) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{46}
-}
-
-func (x *RetentionMatrix) GetSamples() []*RetentionMatrix_Sample {
-	if x != nil {
-		return x.Samples
-	}
-	return nil
-}
-
 type ComputeStats struct {
 	state             protoimpl.MessageState        `protogen:"open.v1"`
 	ComputedAt        *timestamppb.Timestamp        `protobuf:"bytes,1,opt,name=computed_at,json=computedAt,proto3" json:"computed_at,omitempty"`
@@ -5609,7 +4925,7 @@ type ComputeStats struct {
 
 func (x *ComputeStats) Reset() {
 	*x = ComputeStats{}
-	mi := &file_service_common_protos_common_proto_msgTypes[47]
+	mi := &file_service_common_protos_common_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5621,7 +4937,7 @@ func (x *ComputeStats) String() string {
 func (*ComputeStats) ProtoMessage() {}
 
 func (x *ComputeStats) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[47]
+	mi := &file_service_common_protos_common_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5634,7 +4950,7 @@ func (x *ComputeStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComputeStats.ProtoReflect.Descriptor instead.
 func (*ComputeStats) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{47}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ComputeStats) GetComputedAt() *timestamppb.Timestamp {
@@ -5696,7 +5012,7 @@ type ClickhouseStatus struct {
 
 func (x *ClickhouseStatus) Reset() {
 	*x = ClickhouseStatus{}
-	mi := &file_service_common_protos_common_proto_msgTypes[48]
+	mi := &file_service_common_protos_common_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5708,7 +5024,7 @@ func (x *ClickhouseStatus) String() string {
 func (*ClickhouseStatus) ProtoMessage() {}
 
 func (x *ClickhouseStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[48]
+	mi := &file_service_common_protos_common_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5721,7 +5037,7 @@ func (x *ClickhouseStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClickhouseStatus.ProtoReflect.Descriptor instead.
 func (*ClickhouseStatus) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{48}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ClickhouseStatus) GetMutations() map[int32]*ClickhouseStatus_Mutation {
@@ -5748,7 +5064,7 @@ type ProjectVariables struct {
 
 func (x *ProjectVariables) Reset() {
 	*x = ProjectVariables{}
-	mi := &file_service_common_protos_common_proto_msgTypes[49]
+	mi := &file_service_common_protos_common_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5760,7 +5076,7 @@ func (x *ProjectVariables) String() string {
 func (*ProjectVariables) ProtoMessage() {}
 
 func (x *ProjectVariables) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[49]
+	mi := &file_service_common_protos_common_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5773,7 +5089,7 @@ func (x *ProjectVariables) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectVariables.ProtoReflect.Descriptor instead.
 func (*ProjectVariables) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{49}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ProjectVariables) GetProjectId() string {
@@ -5802,7 +5118,7 @@ type CachePolicy struct {
 
 func (x *CachePolicy) Reset() {
 	*x = CachePolicy{}
-	mi := &file_service_common_protos_common_proto_msgTypes[50]
+	mi := &file_service_common_protos_common_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5814,7 +5130,7 @@ func (x *CachePolicy) String() string {
 func (*CachePolicy) ProtoMessage() {}
 
 func (x *CachePolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[50]
+	mi := &file_service_common_protos_common_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5827,7 +5143,7 @@ func (x *CachePolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CachePolicy.ProtoReflect.Descriptor instead.
 func (*CachePolicy) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{50}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *CachePolicy) GetCacheTtlSecs() int32 {
@@ -5879,7 +5195,7 @@ type Notification struct {
 
 func (x *Notification) Reset() {
 	*x = Notification{}
-	mi := &file_service_common_protos_common_proto_msgTypes[51]
+	mi := &file_service_common_protos_common_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5891,7 +5207,7 @@ func (x *Notification) String() string {
 func (*Notification) ProtoMessage() {}
 
 func (x *Notification) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[51]
+	mi := &file_service_common_protos_common_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5904,7 +5220,7 @@ func (x *Notification) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Notification.ProtoReflect.Descriptor instead.
 func (*Notification) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{51}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *Notification) GetId() string {
@@ -6022,7 +5338,7 @@ type RichValue struct {
 
 func (x *RichValue) Reset() {
 	*x = RichValue{}
-	mi := &file_service_common_protos_common_proto_msgTypes[52]
+	mi := &file_service_common_protos_common_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6034,7 +5350,7 @@ func (x *RichValue) String() string {
 func (*RichValue) ProtoMessage() {}
 
 func (x *RichValue) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[52]
+	mi := &file_service_common_protos_common_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6047,7 +5363,7 @@ func (x *RichValue) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RichValue.ProtoReflect.Descriptor instead.
 func (*RichValue) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{52}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *RichValue) GetValue() isRichValue_Value {
@@ -6265,7 +5581,7 @@ type RichStruct struct {
 
 func (x *RichStruct) Reset() {
 	*x = RichStruct{}
-	mi := &file_service_common_protos_common_proto_msgTypes[53]
+	mi := &file_service_common_protos_common_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6277,7 +5593,7 @@ func (x *RichStruct) String() string {
 func (*RichStruct) ProtoMessage() {}
 
 func (x *RichStruct) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[53]
+	mi := &file_service_common_protos_common_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6290,7 +5606,7 @@ func (x *RichStruct) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RichStruct.ProtoReflect.Descriptor instead.
 func (*RichStruct) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{53}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *RichStruct) GetFields() map[string]*RichValue {
@@ -6309,7 +5625,7 @@ type RichValueList struct {
 
 func (x *RichValueList) Reset() {
 	*x = RichValueList{}
-	mi := &file_service_common_protos_common_proto_msgTypes[54]
+	mi := &file_service_common_protos_common_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6321,7 +5637,7 @@ func (x *RichValueList) String() string {
 func (*RichValueList) ProtoMessage() {}
 
 func (x *RichValueList) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[54]
+	mi := &file_service_common_protos_common_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6334,7 +5650,7 @@ func (x *RichValueList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RichValueList.ProtoReflect.Descriptor instead.
 func (*RichValueList) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{54}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *RichValueList) GetValues() []*RichValue {
@@ -6353,7 +5669,7 @@ type RichStructList struct {
 
 func (x *RichStructList) Reset() {
 	*x = RichStructList{}
-	mi := &file_service_common_protos_common_proto_msgTypes[55]
+	mi := &file_service_common_protos_common_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6365,7 +5681,7 @@ func (x *RichStructList) String() string {
 func (*RichStructList) ProtoMessage() {}
 
 func (x *RichStructList) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[55]
+	mi := &file_service_common_protos_common_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6378,7 +5694,7 @@ func (x *RichStructList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RichStructList.ProtoReflect.Descriptor instead.
 func (*RichStructList) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{55}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *RichStructList) GetEntities() []*RichStruct {
@@ -6398,7 +5714,7 @@ type BigDecimal struct {
 
 func (x *BigDecimal) Reset() {
 	*x = BigDecimal{}
-	mi := &file_service_common_protos_common_proto_msgTypes[56]
+	mi := &file_service_common_protos_common_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6410,7 +5726,7 @@ func (x *BigDecimal) String() string {
 func (*BigDecimal) ProtoMessage() {}
 
 func (x *BigDecimal) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[56]
+	mi := &file_service_common_protos_common_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6423,7 +5739,7 @@ func (x *BigDecimal) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BigDecimal.ProtoReflect.Descriptor instead.
 func (*BigDecimal) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{56}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *BigDecimal) GetValue() *BigInteger {
@@ -6450,7 +5766,7 @@ type BigInteger struct {
 
 func (x *BigInteger) Reset() {
 	*x = BigInteger{}
-	mi := &file_service_common_protos_common_proto_msgTypes[57]
+	mi := &file_service_common_protos_common_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6462,7 +5778,7 @@ func (x *BigInteger) String() string {
 func (*BigInteger) ProtoMessage() {}
 
 func (x *BigInteger) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[57]
+	mi := &file_service_common_protos_common_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6475,7 +5791,7 @@ func (x *BigInteger) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BigInteger.ProtoReflect.Descriptor instead.
 func (*BigInteger) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{57}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *BigInteger) GetNegative() bool {
@@ -6503,7 +5819,7 @@ type TokenAmount struct {
 
 func (x *TokenAmount) Reset() {
 	*x = TokenAmount{}
-	mi := &file_service_common_protos_common_proto_msgTypes[58]
+	mi := &file_service_common_protos_common_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6515,7 +5831,7 @@ func (x *TokenAmount) String() string {
 func (*TokenAmount) ProtoMessage() {}
 
 func (x *TokenAmount) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[58]
+	mi := &file_service_common_protos_common_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6528,7 +5844,7 @@ func (x *TokenAmount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenAmount.ProtoReflect.Descriptor instead.
 func (*TokenAmount) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{58}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *TokenAmount) GetToken() *CoinID {
@@ -6578,7 +5894,7 @@ type RequestLog struct {
 
 func (x *RequestLog) Reset() {
 	*x = RequestLog{}
-	mi := &file_service_common_protos_common_proto_msgTypes[59]
+	mi := &file_service_common_protos_common_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6590,7 +5906,7 @@ func (x *RequestLog) String() string {
 func (*RequestLog) ProtoMessage() {}
 
 func (x *RequestLog) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[59]
+	mi := &file_service_common_protos_common_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6603,7 +5919,7 @@ func (x *RequestLog) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RequestLog.ProtoReflect.Descriptor instead.
 func (*RequestLog) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{59}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *RequestLog) GetRequestId() string {
@@ -6749,7 +6065,7 @@ type HistoryChat struct {
 
 func (x *HistoryChat) Reset() {
 	*x = HistoryChat{}
-	mi := &file_service_common_protos_common_proto_msgTypes[60]
+	mi := &file_service_common_protos_common_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6761,7 +6077,7 @@ func (x *HistoryChat) String() string {
 func (*HistoryChat) ProtoMessage() {}
 
 func (x *HistoryChat) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[60]
+	mi := &file_service_common_protos_common_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6774,7 +6090,7 @@ func (x *HistoryChat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HistoryChat.ProtoReflect.Descriptor instead.
 func (*HistoryChat) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{60}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *HistoryChat) GetId() string {
@@ -6850,7 +6166,7 @@ type ProjectOwnerAndSlug struct {
 
 func (x *ProjectOwnerAndSlug) Reset() {
 	*x = ProjectOwnerAndSlug{}
-	mi := &file_service_common_protos_common_proto_msgTypes[61]
+	mi := &file_service_common_protos_common_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6862,7 +6178,7 @@ func (x *ProjectOwnerAndSlug) String() string {
 func (*ProjectOwnerAndSlug) ProtoMessage() {}
 
 func (x *ProjectOwnerAndSlug) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[61]
+	mi := &file_service_common_protos_common_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6875,7 +6191,7 @@ func (x *ProjectOwnerAndSlug) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectOwnerAndSlug.ProtoReflect.Descriptor instead.
 func (*ProjectOwnerAndSlug) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{61}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ProjectOwnerAndSlug) GetOwnerName() string {
@@ -6903,7 +6219,7 @@ type UsageTracker_SkuWithFieldValue struct {
 
 func (x *UsageTracker_SkuWithFieldValue) Reset() {
 	*x = UsageTracker_SkuWithFieldValue{}
-	mi := &file_service_common_protos_common_proto_msgTypes[62]
+	mi := &file_service_common_protos_common_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6915,7 +6231,7 @@ func (x *UsageTracker_SkuWithFieldValue) String() string {
 func (*UsageTracker_SkuWithFieldValue) ProtoMessage() {}
 
 func (x *UsageTracker_SkuWithFieldValue) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[62]
+	mi := &file_service_common_protos_common_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6962,7 +6278,7 @@ type UsageTracker_SkusByField struct {
 
 func (x *UsageTracker_SkusByField) Reset() {
 	*x = UsageTracker_SkusByField{}
-	mi := &file_service_common_protos_common_proto_msgTypes[63]
+	mi := &file_service_common_protos_common_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6974,7 +6290,7 @@ func (x *UsageTracker_SkusByField) String() string {
 func (*UsageTracker_SkusByField) ProtoMessage() {}
 
 func (x *UsageTracker_SkusByField) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[63]
+	mi := &file_service_common_protos_common_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7014,7 +6330,7 @@ type UsageTracker_CustomSkus struct {
 
 func (x *UsageTracker_CustomSkus) Reset() {
 	*x = UsageTracker_CustomSkus{}
-	mi := &file_service_common_protos_common_proto_msgTypes[64]
+	mi := &file_service_common_protos_common_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7026,7 +6342,7 @@ func (x *UsageTracker_CustomSkus) String() string {
 func (*UsageTracker_CustomSkus) ProtoMessage() {}
 
 func (x *UsageTracker_CustomSkus) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[64]
+	mi := &file_service_common_protos_common_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7066,7 +6382,7 @@ type Project_ProjectMember struct {
 
 func (x *Project_ProjectMember) Reset() {
 	*x = Project_ProjectMember{}
-	mi := &file_service_common_protos_common_proto_msgTypes[66]
+	mi := &file_service_common_protos_common_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7078,7 +6394,7 @@ func (x *Project_ProjectMember) String() string {
 func (*Project_ProjectMember) ProtoMessage() {}
 
 func (x *Project_ProjectMember) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[66]
+	mi := &file_service_common_protos_common_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7118,7 +6434,7 @@ type ColumnState_Sort struct {
 
 func (x *ColumnState_Sort) Reset() {
 	*x = ColumnState_Sort{}
-	mi := &file_service_common_protos_common_proto_msgTypes[70]
+	mi := &file_service_common_protos_common_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7130,7 +6446,7 @@ func (x *ColumnState_Sort) String() string {
 func (*ColumnState_Sort) ProtoMessage() {}
 
 func (x *ColumnState_Sort) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[70]
+	mi := &file_service_common_protos_common_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7169,7 +6485,7 @@ type ProjectView_ProjectViewConfig struct {
 
 func (x *ProjectView_ProjectViewConfig) Reset() {
 	*x = ProjectView_ProjectViewConfig{}
-	mi := &file_service_common_protos_common_proto_msgTypes[71]
+	mi := &file_service_common_protos_common_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7181,7 +6497,7 @@ func (x *ProjectView_ProjectViewConfig) String() string {
 func (*ProjectView_ProjectViewConfig) ProtoMessage() {}
 
 func (x *ProjectView_ProjectViewConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[71]
+	mi := &file_service_common_protos_common_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7214,7 +6530,7 @@ type Organization_Member struct {
 
 func (x *Organization_Member) Reset() {
 	*x = Organization_Member{}
-	mi := &file_service_common_protos_common_proto_msgTypes[72]
+	mi := &file_service_common_protos_common_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7226,7 +6542,7 @@ func (x *Organization_Member) String() string {
 func (*Organization_Member) ProtoMessage() {}
 
 func (x *Organization_Member) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[72]
+	mi := &file_service_common_protos_common_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7269,7 +6585,7 @@ type TimeRange_TimeLike struct {
 
 func (x *TimeRange_TimeLike) Reset() {
 	*x = TimeRange_TimeLike{}
-	mi := &file_service_common_protos_common_proto_msgTypes[74]
+	mi := &file_service_common_protos_common_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7281,7 +6597,7 @@ func (x *TimeRange_TimeLike) String() string {
 func (*TimeRange_TimeLike) ProtoMessage() {}
 
 func (x *TimeRange_TimeLike) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[74]
+	mi := &file_service_common_protos_common_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7349,7 +6665,7 @@ type TimeRange_RelativeTime struct {
 
 func (x *TimeRange_RelativeTime) Reset() {
 	*x = TimeRange_RelativeTime{}
-	mi := &file_service_common_protos_common_proto_msgTypes[75]
+	mi := &file_service_common_protos_common_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7361,7 +6677,7 @@ func (x *TimeRange_RelativeTime) String() string {
 func (*TimeRange_RelativeTime) ProtoMessage() {}
 
 func (x *TimeRange_RelativeTime) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[75]
+	mi := &file_service_common_protos_common_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7408,7 +6724,7 @@ type SelectorExpr_LogicExpr struct {
 
 func (x *SelectorExpr_LogicExpr) Reset() {
 	*x = SelectorExpr_LogicExpr{}
-	mi := &file_service_common_protos_common_proto_msgTypes[77]
+	mi := &file_service_common_protos_common_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7420,7 +6736,7 @@ func (x *SelectorExpr_LogicExpr) String() string {
 func (*SelectorExpr_LogicExpr) ProtoMessage() {}
 
 func (x *SelectorExpr_LogicExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[77]
+	mi := &file_service_common_protos_common_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7451,22 +6767,17 @@ func (x *SelectorExpr_LogicExpr) GetOperator() JoinOperator {
 }
 
 type SegmentationQuery_Resource struct {
-	state protoimpl.MessageState         `protogen:"open.v1"`
-	Name  string                         `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	Type  SegmentationQuery_ResourceType `protobuf:"varint,2,opt,name=type,proto3,enum=common.SegmentationQuery_ResourceType" json:"type,omitempty"`
-	// Types that are valid to be assigned to CohortsValue:
-	//
-	//	*SegmentationQuery_Resource_CohortsId
-	//	*SegmentationQuery_Resource_CohortsQuery
-	CohortsValue  isSegmentationQuery_Resource_CohortsValue `protobuf_oneof:"cohorts_value"`
-	MultipleNames []string                                  `protobuf:"bytes,5,rep,name=multiple_names,json=multipleNames,proto3" json:"multiple_names,omitempty"`
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Name          string                         `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Type          SegmentationQuery_ResourceType `protobuf:"varint,2,opt,name=type,proto3,enum=common.SegmentationQuery_ResourceType" json:"type,omitempty"`
+	MultipleNames []string                       `protobuf:"bytes,5,rep,name=multiple_names,json=multipleNames,proto3" json:"multiple_names,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SegmentationQuery_Resource) Reset() {
 	*x = SegmentationQuery_Resource{}
-	mi := &file_service_common_protos_common_proto_msgTypes[78]
+	mi := &file_service_common_protos_common_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7478,7 +6789,7 @@ func (x *SegmentationQuery_Resource) String() string {
 func (*SegmentationQuery_Resource) ProtoMessage() {}
 
 func (x *SegmentationQuery_Resource) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[78]
+	mi := &file_service_common_protos_common_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7491,7 +6802,7 @@ func (x *SegmentationQuery_Resource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SegmentationQuery_Resource.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Resource) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 0}
 }
 
 func (x *SegmentationQuery_Resource) GetName() string {
@@ -7508,53 +6819,12 @@ func (x *SegmentationQuery_Resource) GetType() SegmentationQuery_ResourceType {
 	return SegmentationQuery_EVENTS
 }
 
-func (x *SegmentationQuery_Resource) GetCohortsValue() isSegmentationQuery_Resource_CohortsValue {
-	if x != nil {
-		return x.CohortsValue
-	}
-	return nil
-}
-
-func (x *SegmentationQuery_Resource) GetCohortsId() string {
-	if x != nil {
-		if x, ok := x.CohortsValue.(*SegmentationQuery_Resource_CohortsId); ok {
-			return x.CohortsId
-		}
-	}
-	return ""
-}
-
-func (x *SegmentationQuery_Resource) GetCohortsQuery() *CohortsQuery {
-	if x != nil {
-		if x, ok := x.CohortsValue.(*SegmentationQuery_Resource_CohortsQuery); ok {
-			return x.CohortsQuery
-		}
-	}
-	return nil
-}
-
 func (x *SegmentationQuery_Resource) GetMultipleNames() []string {
 	if x != nil {
 		return x.MultipleNames
 	}
 	return nil
 }
-
-type isSegmentationQuery_Resource_CohortsValue interface {
-	isSegmentationQuery_Resource_CohortsValue()
-}
-
-type SegmentationQuery_Resource_CohortsId struct {
-	CohortsId string `protobuf:"bytes,3,opt,name=cohorts_id,json=cohortsId,proto3,oneof"`
-}
-
-type SegmentationQuery_Resource_CohortsQuery struct {
-	CohortsQuery *CohortsQuery `protobuf:"bytes,4,opt,name=cohorts_query,json=cohortsQuery,proto3,oneof"`
-}
-
-func (*SegmentationQuery_Resource_CohortsId) isSegmentationQuery_Resource_CohortsValue() {}
-
-func (*SegmentationQuery_Resource_CohortsQuery) isSegmentationQuery_Resource_CohortsValue() {}
 
 type SegmentationQuery_Aggregation struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -7571,7 +6841,7 @@ type SegmentationQuery_Aggregation struct {
 
 func (x *SegmentationQuery_Aggregation) Reset() {
 	*x = SegmentationQuery_Aggregation{}
-	mi := &file_service_common_protos_common_proto_msgTypes[79]
+	mi := &file_service_common_protos_common_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7583,7 +6853,7 @@ func (x *SegmentationQuery_Aggregation) String() string {
 func (*SegmentationQuery_Aggregation) ProtoMessage() {}
 
 func (x *SegmentationQuery_Aggregation) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[79]
+	mi := &file_service_common_protos_common_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7596,7 +6866,7 @@ func (x *SegmentationQuery_Aggregation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SegmentationQuery_Aggregation.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Aggregation) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1}
 }
 
 func (x *SegmentationQuery_Aggregation) GetValue() isSegmentationQuery_Aggregation_Value {
@@ -7683,7 +6953,7 @@ type SegmentationQuery_SelectorExpr struct {
 
 func (x *SegmentationQuery_SelectorExpr) Reset() {
 	*x = SegmentationQuery_SelectorExpr{}
-	mi := &file_service_common_protos_common_proto_msgTypes[80]
+	mi := &file_service_common_protos_common_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7695,7 +6965,7 @@ func (x *SegmentationQuery_SelectorExpr) String() string {
 func (*SegmentationQuery_SelectorExpr) ProtoMessage() {}
 
 func (x *SegmentationQuery_SelectorExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[80]
+	mi := &file_service_common_protos_common_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7708,7 +6978,7 @@ func (x *SegmentationQuery_SelectorExpr) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SegmentationQuery_SelectorExpr.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_SelectorExpr) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 2}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 2}
 }
 
 func (x *SegmentationQuery_SelectorExpr) GetExpr() isSegmentationQuery_SelectorExpr_Expr {
@@ -7760,7 +7030,7 @@ type SegmentationQuery_Aggregation_Total struct {
 
 func (x *SegmentationQuery_Aggregation_Total) Reset() {
 	*x = SegmentationQuery_Aggregation_Total{}
-	mi := &file_service_common_protos_common_proto_msgTypes[81]
+	mi := &file_service_common_protos_common_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7772,7 +7042,7 @@ func (x *SegmentationQuery_Aggregation_Total) String() string {
 func (*SegmentationQuery_Aggregation_Total) ProtoMessage() {}
 
 func (x *SegmentationQuery_Aggregation_Total) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[81]
+	mi := &file_service_common_protos_common_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7785,7 +7055,7 @@ func (x *SegmentationQuery_Aggregation_Total) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use SegmentationQuery_Aggregation_Total.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Aggregation_Total) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1, 0}
 }
 
 type SegmentationQuery_Aggregation_Unique struct {
@@ -7796,7 +7066,7 @@ type SegmentationQuery_Aggregation_Unique struct {
 
 func (x *SegmentationQuery_Aggregation_Unique) Reset() {
 	*x = SegmentationQuery_Aggregation_Unique{}
-	mi := &file_service_common_protos_common_proto_msgTypes[82]
+	mi := &file_service_common_protos_common_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7808,7 +7078,7 @@ func (x *SegmentationQuery_Aggregation_Unique) String() string {
 func (*SegmentationQuery_Aggregation_Unique) ProtoMessage() {}
 
 func (x *SegmentationQuery_Aggregation_Unique) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[82]
+	mi := &file_service_common_protos_common_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7821,7 +7091,7 @@ func (x *SegmentationQuery_Aggregation_Unique) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use SegmentationQuery_Aggregation_Unique.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Aggregation_Unique) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1, 1}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1, 1}
 }
 
 type SegmentationQuery_Aggregation_CountUnique struct {
@@ -7833,7 +7103,7 @@ type SegmentationQuery_Aggregation_CountUnique struct {
 
 func (x *SegmentationQuery_Aggregation_CountUnique) Reset() {
 	*x = SegmentationQuery_Aggregation_CountUnique{}
-	mi := &file_service_common_protos_common_proto_msgTypes[83]
+	mi := &file_service_common_protos_common_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7845,7 +7115,7 @@ func (x *SegmentationQuery_Aggregation_CountUnique) String() string {
 func (*SegmentationQuery_Aggregation_CountUnique) ProtoMessage() {}
 
 func (x *SegmentationQuery_Aggregation_CountUnique) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[83]
+	mi := &file_service_common_protos_common_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7858,7 +7128,7 @@ func (x *SegmentationQuery_Aggregation_CountUnique) ProtoReflect() protoreflect.
 
 // Deprecated: Use SegmentationQuery_Aggregation_CountUnique.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Aggregation_CountUnique) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1, 2}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1, 2}
 }
 
 func (x *SegmentationQuery_Aggregation_CountUnique) GetDuration() *Duration {
@@ -7878,7 +7148,7 @@ type SegmentationQuery_Aggregation_AggregateProperties struct {
 
 func (x *SegmentationQuery_Aggregation_AggregateProperties) Reset() {
 	*x = SegmentationQuery_Aggregation_AggregateProperties{}
-	mi := &file_service_common_protos_common_proto_msgTypes[84]
+	mi := &file_service_common_protos_common_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7890,7 +7160,7 @@ func (x *SegmentationQuery_Aggregation_AggregateProperties) String() string {
 func (*SegmentationQuery_Aggregation_AggregateProperties) ProtoMessage() {}
 
 func (x *SegmentationQuery_Aggregation_AggregateProperties) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[84]
+	mi := &file_service_common_protos_common_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7903,7 +7173,7 @@ func (x *SegmentationQuery_Aggregation_AggregateProperties) ProtoReflect() proto
 
 // Deprecated: Use SegmentationQuery_Aggregation_AggregateProperties.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_Aggregation_AggregateProperties) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 1, 3}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 1, 3}
 }
 
 func (x *SegmentationQuery_Aggregation_AggregateProperties) GetType() SegmentationQuery_Aggregation_AggregateProperties_AggregationType {
@@ -7930,7 +7200,7 @@ type SegmentationQuery_SelectorExpr_LogicExpr struct {
 
 func (x *SegmentationQuery_SelectorExpr_LogicExpr) Reset() {
 	*x = SegmentationQuery_SelectorExpr_LogicExpr{}
-	mi := &file_service_common_protos_common_proto_msgTypes[85]
+	mi := &file_service_common_protos_common_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7942,7 +7212,7 @@ func (x *SegmentationQuery_SelectorExpr_LogicExpr) String() string {
 func (*SegmentationQuery_SelectorExpr_LogicExpr) ProtoMessage() {}
 
 func (x *SegmentationQuery_SelectorExpr_LogicExpr) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[85]
+	mi := &file_service_common_protos_common_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7955,7 +7225,7 @@ func (x *SegmentationQuery_SelectorExpr_LogicExpr) ProtoReflect() protoreflect.M
 
 // Deprecated: Use SegmentationQuery_SelectorExpr_LogicExpr.ProtoReflect.Descriptor instead.
 func (*SegmentationQuery_SelectorExpr_LogicExpr) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{27, 2, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{25, 2, 0}
 }
 
 func (x *SegmentationQuery_SelectorExpr_LogicExpr) GetExpressions() []*SegmentationQuery_SelectorExpr {
@@ -7972,192 +7242,6 @@ func (x *SegmentationQuery_SelectorExpr_LogicExpr) GetOperator() JoinOperator {
 	return JoinOperator_AND
 }
 
-type CohortsFilter_Aggregation struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to Key:
-	//
-	//	*CohortsFilter_Aggregation_Total_
-	//	*CohortsFilter_Aggregation_AggregateProperties_
-	Key           isCohortsFilter_Aggregation_Key        `protobuf_oneof:"key"`
-	Operator      CohortsFilter_Aggregation_OperatorType `protobuf:"varint,5,opt,name=operator,proto3,enum=common.CohortsFilter_Aggregation_OperatorType" json:"operator,omitempty"`
-	Value         []*Any                                 `protobuf:"bytes,6,rep,name=value,proto3" json:"value,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsFilter_Aggregation) Reset() {
-	*x = CohortsFilter_Aggregation{}
-	mi := &file_service_common_protos_common_proto_msgTypes[86]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsFilter_Aggregation) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsFilter_Aggregation) ProtoMessage() {}
-
-func (x *CohortsFilter_Aggregation) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[86]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsFilter_Aggregation.ProtoReflect.Descriptor instead.
-func (*CohortsFilter_Aggregation) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28, 0}
-}
-
-func (x *CohortsFilter_Aggregation) GetKey() isCohortsFilter_Aggregation_Key {
-	if x != nil {
-		return x.Key
-	}
-	return nil
-}
-
-func (x *CohortsFilter_Aggregation) GetTotal() *CohortsFilter_Aggregation_Total {
-	if x != nil {
-		if x, ok := x.Key.(*CohortsFilter_Aggregation_Total_); ok {
-			return x.Total
-		}
-	}
-	return nil
-}
-
-func (x *CohortsFilter_Aggregation) GetAggregateProperties() *CohortsFilter_Aggregation_AggregateProperties {
-	if x != nil {
-		if x, ok := x.Key.(*CohortsFilter_Aggregation_AggregateProperties_); ok {
-			return x.AggregateProperties
-		}
-	}
-	return nil
-}
-
-func (x *CohortsFilter_Aggregation) GetOperator() CohortsFilter_Aggregation_OperatorType {
-	if x != nil {
-		return x.Operator
-	}
-	return CohortsFilter_Aggregation_EQ
-}
-
-func (x *CohortsFilter_Aggregation) GetValue() []*Any {
-	if x != nil {
-		return x.Value
-	}
-	return nil
-}
-
-type isCohortsFilter_Aggregation_Key interface {
-	isCohortsFilter_Aggregation_Key()
-}
-
-type CohortsFilter_Aggregation_Total_ struct {
-	Total *CohortsFilter_Aggregation_Total `protobuf:"bytes,1,opt,name=total,proto3,oneof"`
-}
-
-type CohortsFilter_Aggregation_AggregateProperties_ struct {
-	AggregateProperties *CohortsFilter_Aggregation_AggregateProperties `protobuf:"bytes,2,opt,name=aggregate_properties,json=aggregateProperties,proto3,oneof"`
-}
-
-func (*CohortsFilter_Aggregation_Total_) isCohortsFilter_Aggregation_Key() {}
-
-func (*CohortsFilter_Aggregation_AggregateProperties_) isCohortsFilter_Aggregation_Key() {}
-
-type CohortsFilter_Aggregation_Total struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsFilter_Aggregation_Total) Reset() {
-	*x = CohortsFilter_Aggregation_Total{}
-	mi := &file_service_common_protos_common_proto_msgTypes[87]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsFilter_Aggregation_Total) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsFilter_Aggregation_Total) ProtoMessage() {}
-
-func (x *CohortsFilter_Aggregation_Total) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[87]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsFilter_Aggregation_Total.ProtoReflect.Descriptor instead.
-func (*CohortsFilter_Aggregation_Total) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28, 0, 0}
-}
-
-type CohortsFilter_Aggregation_AggregateProperties struct {
-	state         protoimpl.MessageState                                        `protogen:"open.v1"`
-	Type          CohortsFilter_Aggregation_AggregateProperties_AggregationType `protobuf:"varint,1,opt,name=type,proto3,enum=common.CohortsFilter_Aggregation_AggregateProperties_AggregationType" json:"type,omitempty"`
-	PropertyName  string                                                        `protobuf:"bytes,2,opt,name=property_name,json=propertyName,proto3" json:"property_name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsFilter_Aggregation_AggregateProperties) Reset() {
-	*x = CohortsFilter_Aggregation_AggregateProperties{}
-	mi := &file_service_common_protos_common_proto_msgTypes[88]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsFilter_Aggregation_AggregateProperties) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsFilter_Aggregation_AggregateProperties) ProtoMessage() {}
-
-func (x *CohortsFilter_Aggregation_AggregateProperties) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[88]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsFilter_Aggregation_AggregateProperties.ProtoReflect.Descriptor instead.
-func (*CohortsFilter_Aggregation_AggregateProperties) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{28, 0, 1}
-}
-
-func (x *CohortsFilter_Aggregation_AggregateProperties) GetType() CohortsFilter_Aggregation_AggregateProperties_AggregationType {
-	if x != nil {
-		return x.Type
-	}
-	return CohortsFilter_Aggregation_AggregateProperties_SUM
-}
-
-func (x *CohortsFilter_Aggregation_AggregateProperties) GetPropertyName() string {
-	if x != nil {
-		return x.PropertyName
-	}
-	return ""
-}
-
 type Matrix_Sample struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Metric        *Matrix_Metric         `protobuf:"bytes,1,opt,name=metric,proto3" json:"metric,omitempty"`
@@ -8168,7 +7252,7 @@ type Matrix_Sample struct {
 
 func (x *Matrix_Sample) Reset() {
 	*x = Matrix_Sample{}
-	mi := &file_service_common_protos_common_proto_msgTypes[90]
+	mi := &file_service_common_protos_common_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8180,7 +7264,7 @@ func (x *Matrix_Sample) String() string {
 func (*Matrix_Sample) ProtoMessage() {}
 
 func (x *Matrix_Sample) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[90]
+	mi := &file_service_common_protos_common_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8193,7 +7277,7 @@ func (x *Matrix_Sample) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Matrix_Sample.ProtoReflect.Descriptor instead.
 func (*Matrix_Sample) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{32, 0}
 }
 
 func (x *Matrix_Sample) GetMetric() *Matrix_Metric {
@@ -8221,7 +7305,7 @@ type Matrix_Metric struct {
 
 func (x *Matrix_Metric) Reset() {
 	*x = Matrix_Metric{}
-	mi := &file_service_common_protos_common_proto_msgTypes[91]
+	mi := &file_service_common_protos_common_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8233,7 +7317,7 @@ func (x *Matrix_Metric) String() string {
 func (*Matrix_Metric) ProtoMessage() {}
 
 func (x *Matrix_Metric) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[91]
+	mi := &file_service_common_protos_common_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8246,7 +7330,7 @@ func (x *Matrix_Metric) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Matrix_Metric.ProtoReflect.Descriptor instead.
 func (*Matrix_Metric) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35, 1}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{32, 1}
 }
 
 func (x *Matrix_Metric) GetName() string {
@@ -8280,7 +7364,7 @@ type Matrix_Value struct {
 
 func (x *Matrix_Value) Reset() {
 	*x = Matrix_Value{}
-	mi := &file_service_common_protos_common_proto_msgTypes[92]
+	mi := &file_service_common_protos_common_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8292,7 +7376,7 @@ func (x *Matrix_Value) String() string {
 func (*Matrix_Value) ProtoMessage() {}
 
 func (x *Matrix_Value) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[92]
+	mi := &file_service_common_protos_common_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8305,7 +7389,7 @@ func (x *Matrix_Value) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Matrix_Value.ProtoReflect.Descriptor instead.
 func (*Matrix_Value) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35, 2}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{32, 2}
 }
 
 func (x *Matrix_Value) GetTimestamp() int64 {
@@ -8333,7 +7417,7 @@ type UserUsage_ProjectUsage struct {
 
 func (x *UserUsage_ProjectUsage) Reset() {
 	*x = UserUsage_ProjectUsage{}
-	mi := &file_service_common_protos_common_proto_msgTypes[94]
+	mi := &file_service_common_protos_common_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8345,7 +7429,7 @@ func (x *UserUsage_ProjectUsage) String() string {
 func (*UserUsage_ProjectUsage) ProtoMessage() {}
 
 func (x *UserUsage_ProjectUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[94]
+	mi := &file_service_common_protos_common_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8358,7 +7442,7 @@ func (x *UserUsage_ProjectUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserUsage_ProjectUsage.ProtoReflect.Descriptor instead.
 func (*UserUsage_ProjectUsage) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{37, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{34, 0}
 }
 
 func (x *UserUsage_ProjectUsage) GetOwner() string {
@@ -8392,7 +7476,7 @@ type CoinID_AddressIdentifier struct {
 
 func (x *CoinID_AddressIdentifier) Reset() {
 	*x = CoinID_AddressIdentifier{}
-	mi := &file_service_common_protos_common_proto_msgTypes[96]
+	mi := &file_service_common_protos_common_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8404,7 +7488,7 @@ func (x *CoinID_AddressIdentifier) String() string {
 func (*CoinID_AddressIdentifier) ProtoMessage() {}
 
 func (x *CoinID_AddressIdentifier) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[96]
+	mi := &file_service_common_protos_common_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8417,7 +7501,7 @@ func (x *CoinID_AddressIdentifier) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CoinID_AddressIdentifier.ProtoReflect.Descriptor instead.
 func (*CoinID_AddressIdentifier) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{38, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{35, 0}
 }
 
 func (x *CoinID_AddressIdentifier) GetAddress() string {
@@ -8434,290 +7518,6 @@ func (x *CoinID_AddressIdentifier) GetChain() string {
 	return ""
 }
 
-type RetentionQuery_Filter struct {
-	state          protoimpl.MessageState            `protogen:"open.v1"`
-	PropertyFilter *SelectorExpr                     `protobuf:"bytes,1,opt,name=property_filter,json=propertyFilter,proto3" json:"property_filter,omitempty"`
-	TimeFilter     *RetentionQuery_Filter_TimeFilter `protobuf:"bytes,2,opt,name=time_filter,json=timeFilter,proto3" json:"time_filter,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *RetentionQuery_Filter) Reset() {
-	*x = RetentionQuery_Filter{}
-	mi := &file_service_common_protos_common_proto_msgTypes[98]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionQuery_Filter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionQuery_Filter) ProtoMessage() {}
-
-func (x *RetentionQuery_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[98]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionQuery_Filter.ProtoReflect.Descriptor instead.
-func (*RetentionQuery_Filter) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 0}
-}
-
-func (x *RetentionQuery_Filter) GetPropertyFilter() *SelectorExpr {
-	if x != nil {
-		return x.PropertyFilter
-	}
-	return nil
-}
-
-func (x *RetentionQuery_Filter) GetTimeFilter() *RetentionQuery_Filter_TimeFilter {
-	if x != nil {
-		return x.TimeFilter
-	}
-	return nil
-}
-
-type RetentionQuery_Resource struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EventNames    []string               `protobuf:"bytes,1,rep,name=event_names,json=eventNames,proto3" json:"event_names,omitempty"`
-	Filter        *RetentionQuery_Filter `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetentionQuery_Resource) Reset() {
-	*x = RetentionQuery_Resource{}
-	mi := &file_service_common_protos_common_proto_msgTypes[99]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionQuery_Resource) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionQuery_Resource) ProtoMessage() {}
-
-func (x *RetentionQuery_Resource) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[99]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionQuery_Resource.ProtoReflect.Descriptor instead.
-func (*RetentionQuery_Resource) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 1}
-}
-
-func (x *RetentionQuery_Resource) GetEventNames() []string {
-	if x != nil {
-		return x.EventNames
-	}
-	return nil
-}
-
-func (x *RetentionQuery_Resource) GetFilter() *RetentionQuery_Filter {
-	if x != nil {
-		return x.Filter
-	}
-	return nil
-}
-
-type RetentionQuery_Interval struct {
-	state         protoimpl.MessageState       `protogen:"open.v1"`
-	Value         int32                        `protobuf:"varint,1,opt,name=value,proto3" json:"value,omitempty"`
-	Unit          RetentionQuery_Interval_Unit `protobuf:"varint,2,opt,name=unit,proto3,enum=common.RetentionQuery_Interval_Unit" json:"unit,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetentionQuery_Interval) Reset() {
-	*x = RetentionQuery_Interval{}
-	mi := &file_service_common_protos_common_proto_msgTypes[100]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionQuery_Interval) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionQuery_Interval) ProtoMessage() {}
-
-func (x *RetentionQuery_Interval) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[100]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionQuery_Interval.ProtoReflect.Descriptor instead.
-func (*RetentionQuery_Interval) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 2}
-}
-
-func (x *RetentionQuery_Interval) GetValue() int32 {
-	if x != nil {
-		return x.Value
-	}
-	return 0
-}
-
-func (x *RetentionQuery_Interval) GetUnit() RetentionQuery_Interval_Unit {
-	if x != nil {
-		return x.Unit
-	}
-	return RetentionQuery_Interval_Day
-}
-
-type RetentionQuery_Filter_TimeFilter struct {
-	state         protoimpl.MessageState                `protogen:"open.v1"`
-	Type          RetentionQuery_Filter_TimeFilter_Type `protobuf:"varint,1,opt,name=type,proto3,enum=common.RetentionQuery_Filter_TimeFilter_Type" json:"type,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *RetentionQuery_Filter_TimeFilter) Reset() {
-	*x = RetentionQuery_Filter_TimeFilter{}
-	mi := &file_service_common_protos_common_proto_msgTypes[101]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionQuery_Filter_TimeFilter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionQuery_Filter_TimeFilter) ProtoMessage() {}
-
-func (x *RetentionQuery_Filter_TimeFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[101]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionQuery_Filter_TimeFilter.ProtoReflect.Descriptor instead.
-func (*RetentionQuery_Filter_TimeFilter) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{45, 0, 0}
-}
-
-func (x *RetentionQuery_Filter_TimeFilter) GetType() RetentionQuery_Filter_TimeFilter_Type {
-	if x != nil {
-		return x.Type
-	}
-	return RetentionQuery_Filter_TimeFilter_Disable
-}
-
-type RetentionMatrix_Sample struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Time             *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=time,proto3" json:"time,omitempty"`
-	SegmentParameter *SegmentParameter      `protobuf:"bytes,2,opt,name=segment_parameter,json=segmentParameter,proto3" json:"segment_parameter,omitempty"`
-	Labels           map[string]string      `protobuf:"bytes,3,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	TotalCount       int32                  `protobuf:"varint,4,opt,name=total_count,json=totalCount,proto3" json:"total_count,omitempty"`
-	Counts           []int32                `protobuf:"varint,5,rep,packed,name=counts,proto3" json:"counts,omitempty"`
-	Rates            []float64              `protobuf:"fixed64,6,rep,packed,name=rates,proto3" json:"rates,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
-}
-
-func (x *RetentionMatrix_Sample) Reset() {
-	*x = RetentionMatrix_Sample{}
-	mi := &file_service_common_protos_common_proto_msgTypes[102]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *RetentionMatrix_Sample) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*RetentionMatrix_Sample) ProtoMessage() {}
-
-func (x *RetentionMatrix_Sample) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[102]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use RetentionMatrix_Sample.ProtoReflect.Descriptor instead.
-func (*RetentionMatrix_Sample) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{46, 0}
-}
-
-func (x *RetentionMatrix_Sample) GetTime() *timestamppb.Timestamp {
-	if x != nil {
-		return x.Time
-	}
-	return nil
-}
-
-func (x *RetentionMatrix_Sample) GetSegmentParameter() *SegmentParameter {
-	if x != nil {
-		return x.SegmentParameter
-	}
-	return nil
-}
-
-func (x *RetentionMatrix_Sample) GetLabels() map[string]string {
-	if x != nil {
-		return x.Labels
-	}
-	return nil
-}
-
-func (x *RetentionMatrix_Sample) GetTotalCount() int32 {
-	if x != nil {
-		return x.TotalCount
-	}
-	return 0
-}
-
-func (x *RetentionMatrix_Sample) GetCounts() []int32 {
-	if x != nil {
-		return x.Counts
-	}
-	return nil
-}
-
-func (x *RetentionMatrix_Sample) GetRates() []float64 {
-	if x != nil {
-		return x.Rates
-	}
-	return nil
-}
-
 type ComputeStats_ClickhouseStats struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ReadRows        uint64                 `protobuf:"varint,1,opt,name=read_rows,json=readRows,proto3" json:"read_rows,omitempty"`
@@ -8732,7 +7532,7 @@ type ComputeStats_ClickhouseStats struct {
 
 func (x *ComputeStats_ClickhouseStats) Reset() {
 	*x = ComputeStats_ClickhouseStats{}
-	mi := &file_service_common_protos_common_proto_msgTypes[104]
+	mi := &file_service_common_protos_common_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8744,7 +7544,7 @@ func (x *ComputeStats_ClickhouseStats) String() string {
 func (*ComputeStats_ClickhouseStats) ProtoMessage() {}
 
 func (x *ComputeStats_ClickhouseStats) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[104]
+	mi := &file_service_common_protos_common_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8757,7 +7557,7 @@ func (x *ComputeStats_ClickhouseStats) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComputeStats_ClickhouseStats.ProtoReflect.Descriptor instead.
 func (*ComputeStats_ClickhouseStats) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{47, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{41, 0}
 }
 
 func (x *ComputeStats_ClickhouseStats) GetReadRows() uint64 {
@@ -8811,7 +7611,7 @@ type ClickhouseStatus_Mutation struct {
 
 func (x *ClickhouseStatus_Mutation) Reset() {
 	*x = ClickhouseStatus_Mutation{}
-	mi := &file_service_common_protos_common_proto_msgTypes[105]
+	mi := &file_service_common_protos_common_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8823,7 +7623,7 @@ func (x *ClickhouseStatus_Mutation) String() string {
 func (*ClickhouseStatus_Mutation) ProtoMessage() {}
 
 func (x *ClickhouseStatus_Mutation) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[105]
+	mi := &file_service_common_protos_common_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8836,7 +7636,7 @@ func (x *ClickhouseStatus_Mutation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClickhouseStatus_Mutation.ProtoReflect.Descriptor instead.
 func (*ClickhouseStatus_Mutation) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{48, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{42, 0}
 }
 
 func (x *ClickhouseStatus_Mutation) GetUndoneCnt() int32 {
@@ -8857,7 +7657,7 @@ type ClickhouseStatus_Process struct {
 
 func (x *ClickhouseStatus_Process) Reset() {
 	*x = ClickhouseStatus_Process{}
-	mi := &file_service_common_protos_common_proto_msgTypes[106]
+	mi := &file_service_common_protos_common_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8869,7 +7669,7 @@ func (x *ClickhouseStatus_Process) String() string {
 func (*ClickhouseStatus_Process) ProtoMessage() {}
 
 func (x *ClickhouseStatus_Process) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[106]
+	mi := &file_service_common_protos_common_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8882,7 +7682,7 @@ func (x *ClickhouseStatus_Process) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClickhouseStatus_Process.ProtoReflect.Descriptor instead.
 func (*ClickhouseStatus_Process) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{48, 1}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{42, 1}
 }
 
 func (x *ClickhouseStatus_Process) GetQuery() string {
@@ -8915,7 +7715,7 @@ type ClickhouseStatus_Processes struct {
 
 func (x *ClickhouseStatus_Processes) Reset() {
 	*x = ClickhouseStatus_Processes{}
-	mi := &file_service_common_protos_common_proto_msgTypes[107]
+	mi := &file_service_common_protos_common_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8927,7 +7727,7 @@ func (x *ClickhouseStatus_Processes) String() string {
 func (*ClickhouseStatus_Processes) ProtoMessage() {}
 
 func (x *ClickhouseStatus_Processes) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[107]
+	mi := &file_service_common_protos_common_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8940,7 +7740,7 @@ func (x *ClickhouseStatus_Processes) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClickhouseStatus_Processes.ProtoReflect.Descriptor instead.
 func (*ClickhouseStatus_Processes) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{48, 2}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{42, 2}
 }
 
 func (x *ClickhouseStatus_Processes) GetProcesses() []*ClickhouseStatus_Process {
@@ -8962,7 +7762,7 @@ type ProjectVariables_Variable struct {
 
 func (x *ProjectVariables_Variable) Reset() {
 	*x = ProjectVariables_Variable{}
-	mi := &file_service_common_protos_common_proto_msgTypes[110]
+	mi := &file_service_common_protos_common_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8974,7 +7774,7 @@ func (x *ProjectVariables_Variable) String() string {
 func (*ProjectVariables_Variable) ProtoMessage() {}
 
 func (x *ProjectVariables_Variable) ProtoReflect() protoreflect.Message {
-	mi := &file_service_common_protos_common_proto_msgTypes[110]
+	mi := &file_service_common_protos_common_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8987,7 +7787,7 @@ func (x *ProjectVariables_Variable) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectVariables_Variable.ProtoReflect.Descriptor instead.
 func (*ProjectVariables_Variable) Descriptor() ([]byte, []int) {
-	return file_service_common_protos_common_proto_rawDescGZIP(), []int{49, 0}
+	return file_service_common_protos_common_proto_rawDescGZIP(), []int{43, 0}
 }
 
 func (x *ProjectVariables_Variable) GetKey() string {
@@ -9371,11 +8171,11 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"\x03SUM\x10\x01\x12\a\n" +
 	"\x03MIN\x10\x02\x12\a\n" +
 	"\x03MAX\x10\x03\x12\t\n" +
-	"\x05COUNT\x10\x04\"\xd0\x02\n" +
+	"\x05COUNT\x10\x04\"\xd8\x02\n" +
 	"\bSelector\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
 	"\boperator\x18\x02 \x01(\x0e2\x1d.common.Selector.OperatorTypeR\boperator\x12!\n" +
-	"\x05value\x18\x03 \x03(\v2\v.common.AnyR\x05value\"\xd3\x01\n" +
+	"\x05value\x18\x03 \x03(\v2\v.common.AnyR\x05value\"\xdb\x01\n" +
 	"\fOperatorType\x12\x06\n" +
 	"\x02EQ\x10\x00\x12\a\n" +
 	"\x03NEQ\x10\x01\x12\n" +
@@ -9394,10 +8194,10 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"\fNOT_CONTAINS\x10\f\x12\x06\n" +
 	"\x02IN\x10\x0f\x12\n" +
 	"\n" +
-	"\x06NOT_IN\x10\x10\x12\x0e\n" +
+	"\x06NOT_IN\x10\x10\x12\x12\n" +
 	"\n" +
-	"IN_COHORTS\x10\r\x12\x12\n" +
-	"\x0eNOT_IN_COHORTS\x10\x0e\"\xfe\x01\n" +
+	"IN_COHORTS\x10\r\x1a\x02\b\x01\x12\x16\n" +
+	"\x0eNOT_IN_COHORTS\x10\x0e\x1a\x02\b\x01\"\xfe\x01\n" +
 	"\fSelectorExpr\x12.\n" +
 	"\bselector\x18\x01 \x01(\v2\x10.common.SelectorH\x00R\bselector\x12?\n" +
 	"\n" +
@@ -9405,15 +8205,7 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"\tLogicExpr\x126\n" +
 	"\vexpressions\x18\x01 \x03(\v2\x14.common.SelectorExprR\vexpressions\x120\n" +
 	"\boperator\x18\x02 \x01(\x0e2\x14.common.JoinOperatorR\boperatorB\x06\n" +
-	"\x04expr\"z\n" +
-	"\fCohortsGroup\x129\n" +
-	"\rjoin_operator\x18\x01 \x01(\x0e2\x14.common.JoinOperatorR\fjoinOperator\x12/\n" +
-	"\afilters\x18\x02 \x03(\v2\x15.common.CohortsFilterR\afilters\"\x9b\x01\n" +
-	"\fCohortsQuery\x129\n" +
-	"\rjoin_operator\x18\x01 \x01(\x0e2\x14.common.JoinOperatorR\fjoinOperator\x12,\n" +
-	"\x06groups\x18\x02 \x03(\v2\x14.common.CohortsGroupR\x06groups\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x0e\n" +
-	"\x02id\x18\x04 \x01(\tR\x02id\"\x8c\x0f\n" +
+	"\x04expr\"\xc4\x0e\n" +
 	"\x11SegmentationQuery\x12>\n" +
 	"\bresource\x18\x01 \x01(\v2\".common.SegmentationQuery.ResourceR\bresource\x12\x14\n" +
 	"\x05alias\x18\x02 \x01(\tR\x05alias\x12\x0e\n" +
@@ -9425,15 +8217,12 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"\tfunctions\x18\t \x03(\v2\x10.common.FunctionR\tfunctions\x12\x14\n" +
 	"\x05color\x18\n" +
 	" \x01(\tR\x05color\x12\x1a\n" +
-	"\bdisabled\x18\a \x01(\bR\bdisabled\x1a\xf0\x01\n" +
+	"\bdisabled\x18\a \x01(\bR\bdisabled\x1a\xa8\x01\n" +
 	"\bResource\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12:\n" +
-	"\x04type\x18\x02 \x01(\x0e2&.common.SegmentationQuery.ResourceTypeR\x04type\x12\x1f\n" +
-	"\n" +
-	"cohorts_id\x18\x03 \x01(\tH\x00R\tcohortsId\x12;\n" +
-	"\rcohorts_query\x18\x04 \x01(\v2\x14.common.CohortsQueryH\x00R\fcohortsQuery\x12%\n" +
-	"\x0emultiple_names\x18\x05 \x03(\tR\rmultipleNamesB\x0f\n" +
-	"\rcohorts_value\x1a\xa1\a\n" +
+	"\x04type\x18\x02 \x01(\x0e2&.common.SegmentationQuery.ResourceTypeR\x04type\x12%\n" +
+	"\x0emultiple_names\x18\x05 \x03(\tR\rmultipleNamesJ\x04\b\x03\x10\x04J\x04\b\x04\x10\x05R\n" +
+	"cohorts_idR\rcohorts_query\x1a\xa1\a\n" +
 	"\vAggregation\x12C\n" +
 	"\x05total\x18\x01 \x01(\v2+.common.SegmentationQuery.Aggregation.TotalH\x00R\x05total\x12F\n" +
 	"\x06unique\x18\x02 \x01(\v2,.common.SegmentationQuery.Aggregation.UniqueH\x00R\x06unique\x12V\n" +
@@ -9479,43 +8268,7 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"\fResourceType\x12\n" +
 	"\n" +
 	"\x06EVENTS\x10\x00\x12\x0f\n" +
-	"\aCOHORTS\x10\x01\x1a\x02\b\x01\"\x92\a\n" +
-	"\rCohortsFilter\x12\x16\n" +
-	"\x06symbol\x18\x01 \x01(\bR\x06symbol\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12C\n" +
-	"\vaggregation\x18\x03 \x01(\v2!.common.CohortsFilter.AggregationR\vaggregation\x129\n" +
-	"\rselector_expr\x18\x04 \x01(\v2\x14.common.SelectorExprR\fselectorExpr\x124\n" +
-	"\n" +
-	"time_range\x18\x05 \x01(\v2\x15.common.TimeRangeLiteR\ttimeRange\x1a\x9e\x05\n" +
-	"\vAggregation\x12?\n" +
-	"\x05total\x18\x01 \x01(\v2'.common.CohortsFilter.Aggregation.TotalH\x00R\x05total\x12j\n" +
-	"\x14aggregate_properties\x18\x02 \x01(\v25.common.CohortsFilter.Aggregation.AggregatePropertiesH\x00R\x13aggregateProperties\x12J\n" +
-	"\boperator\x18\x05 \x01(\x0e2..common.CohortsFilter.Aggregation.OperatorTypeR\boperator\x12!\n" +
-	"\x05value\x18\x06 \x03(\v2\v.common.AnyR\x05value\x1a\a\n" +
-	"\x05Total\x1a\x81\x02\n" +
-	"\x13AggregateProperties\x12Y\n" +
-	"\x04type\x18\x01 \x01(\x0e2E.common.CohortsFilter.Aggregation.AggregateProperties.AggregationTypeR\x04type\x12#\n" +
-	"\rproperty_name\x18\x02 \x01(\tR\fpropertyName\"j\n" +
-	"\x0fAggregationType\x12\a\n" +
-	"\x03SUM\x10\x00\x12\a\n" +
-	"\x03AVG\x10\x01\x12\n" +
-	"\n" +
-	"\x06MEDIAN\x10\x02\x12\a\n" +
-	"\x03MIN\x10\x03\x12\a\n" +
-	"\x03MAX\x10\x04\x12\x12\n" +
-	"\x0eDISTINCT_COUNT\x10\x05\x12\b\n" +
-	"\x04LAST\x10\x06\x12\t\n" +
-	"\x05FIRST\x10\a\"_\n" +
-	"\fOperatorType\x12\x06\n" +
-	"\x02EQ\x10\x00\x12\a\n" +
-	"\x03NEQ\x10\x01\x12\x06\n" +
-	"\x02GT\x10\x02\x12\a\n" +
-	"\x03GTE\x10\x03\x12\x06\n" +
-	"\x02LT\x10\x04\x12\a\n" +
-	"\x03LTE\x10\x05\x12\v\n" +
-	"\aBETWEEN\x10\a\x12\x0f\n" +
-	"\vNOT_BETWEEN\x10\bB\x05\n" +
-	"\x03key\"\xb5\x01\n" +
+	"\aCOHORTS\x10\x01\x1a\x02\b\x01\"\xb5\x01\n" +
 	"\bContract\x12\x18\n" +
 	"\aaddress\x18\x01 \x01(\tR\aaddress\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
@@ -9695,59 +8448,7 @@ const file_service_common_protos_common_proto_rawDesc = "" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x129\n" +
 	"\n" +
 	"created_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x123\n" +
-	"\async_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x06syncAt\"]\n" +
-	"\x10SegmentParameter\x12\x1d\n" +
-	"\tcohort_id\x18\x01 \x01(\tH\x00R\bcohortId\x12\x1d\n" +
-	"\tall_users\x18\x02 \x01(\bH\x00R\ballUsersB\v\n" +
-	"\tparameter\"\xa8\a\n" +
-	"\x0eRetentionQuery\x12=\n" +
-	"\tresources\x18\x01 \x03(\v2\x1f.common.RetentionQuery.ResourceR\tresources\x12;\n" +
-	"\bcriteria\x18\x02 \x01(\x0e2\x1f.common.RetentionQuery.CriteriaR\bcriteria\x12;\n" +
-	"\binterval\x18\x03 \x01(\v2\x1f.common.RetentionQuery.IntervalR\binterval\x129\n" +
-	"\rselector_expr\x18\x04 \x01(\v2\x14.common.SelectorExprR\fselectorExpr\x12\x19\n" +
-	"\bgroup_by\x18\x05 \x03(\tR\agroupBy\x127\n" +
-	"\n" +
-	"segment_by\x18\x06 \x03(\v2\x18.common.SegmentParameterR\tsegmentBy\x12\x1f\n" +
-	"\vwindow_size\x18\a \x01(\x05R\n" +
-	"windowSize\x1a\xa2\x02\n" +
-	"\x06Filter\x12=\n" +
-	"\x0fproperty_filter\x18\x01 \x01(\v2\x14.common.SelectorExprR\x0epropertyFilter\x12I\n" +
-	"\vtime_filter\x18\x02 \x01(\v2(.common.RetentionQuery.Filter.TimeFilterR\n" +
-	"timeFilter\x1a\x8d\x01\n" +
-	"\n" +
-	"TimeFilter\x12A\n" +
-	"\x04type\x18\x01 \x01(\x0e2-.common.RetentionQuery.Filter.TimeFilter.TypeR\x04type\"<\n" +
-	"\x04Type\x12\v\n" +
-	"\aDisable\x10\x00\x12\x14\n" +
-	"\x10FirstInTimeRange\x10\x01\x12\x11\n" +
-	"\rFirstInGlobal\x10\x02\x1ab\n" +
-	"\bResource\x12\x1f\n" +
-	"\vevent_names\x18\x01 \x03(\tR\n" +
-	"eventNames\x125\n" +
-	"\x06filter\x18\x02 \x01(\v2\x1d.common.RetentionQuery.FilterR\x06filter\x1a\x80\x01\n" +
-	"\bInterval\x12\x14\n" +
-	"\x05value\x18\x01 \x01(\x05R\x05value\x128\n" +
-	"\x04unit\x18\x02 \x01(\x0e2$.common.RetentionQuery.Interval.UnitR\x04unit\"$\n" +
-	"\x04Unit\x12\a\n" +
-	"\x03Day\x10\x00\x12\b\n" +
-	"\x04Week\x10\x01\x12\t\n" +
-	"\x05Month\x10\x02\"!\n" +
-	"\bCriteria\x12\r\n" +
-	"\tOnOrAfter\x10\x00\x12\x06\n" +
-	"\x02On\x10\x01\"\x9b\x03\n" +
-	"\x0fRetentionMatrix\x128\n" +
-	"\asamples\x18\x01 \x03(\v2\x1e.common.RetentionMatrix.SampleR\asamples\x1a\xcd\x02\n" +
-	"\x06Sample\x12.\n" +
-	"\x04time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x04time\x12E\n" +
-	"\x11segment_parameter\x18\x02 \x01(\v2\x18.common.SegmentParameterR\x10segmentParameter\x12B\n" +
-	"\x06labels\x18\x03 \x03(\v2*.common.RetentionMatrix.Sample.LabelsEntryR\x06labels\x12\x1f\n" +
-	"\vtotal_count\x18\x04 \x01(\x05R\n" +
-	"totalCount\x12\x16\n" +
-	"\x06counts\x18\x05 \x03(\x05R\x06counts\x12\x14\n" +
-	"\x05rates\x18\x06 \x03(\x01R\x05rates\x1a9\n" +
-	"\vLabelsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xba\x04\n" +
+	"\async_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\x06syncAt\"\xba\x04\n" +
 	"\fComputeStats\x12;\n" +
 	"\vcomputed_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"computedAt\x12&\n" +
@@ -9977,8 +8678,8 @@ func file_service_common_protos_common_proto_rawDescGZIP() []byte {
 	return file_service_common_protos_common_proto_rawDescData
 }
 
-var file_service_common_protos_common_proto_enumTypes = make([]protoimpl.EnumInfo, 24)
-var file_service_common_protos_common_proto_msgTypes = make([]protoimpl.MessageInfo, 113)
+var file_service_common_protos_common_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
+var file_service_common_protos_common_proto_msgTypes = make([]protoimpl.MessageInfo, 98)
 var file_service_common_protos_common_proto_goTypes = []any{
 	(Tier)(0),                           // 0: common.Tier
 	(OrganizationRole)(0),               // 1: common.OrganizationRole
@@ -9995,313 +8696,266 @@ var file_service_common_protos_common_proto_goTypes = []any{
 	(Selector_OperatorType)(0),          // 12: common.Selector.OperatorType
 	(SegmentationQuery_ResourceType)(0), // 13: common.SegmentationQuery.ResourceType
 	(SegmentationQuery_Aggregation_AggregateProperties_AggregationType)(0), // 14: common.SegmentationQuery.Aggregation.AggregateProperties.AggregationType
-	(CohortsFilter_Aggregation_OperatorType)(0),                            // 15: common.CohortsFilter.Aggregation.OperatorType
-	(CohortsFilter_Aggregation_AggregateProperties_AggregationType)(0),     // 16: common.CohortsFilter.Aggregation.AggregateProperties.AggregationType
-	(Contract_Source)(0),                         // 17: common.Contract.Source
-	(Channel_Type)(0),                            // 18: common.Channel.Type
-	(TabularData_ColumnType)(0),                  // 19: common.TabularData.ColumnType
-	(RetentionQuery_Criteria)(0),                 // 20: common.RetentionQuery.Criteria
-	(RetentionQuery_Filter_TimeFilter_Type)(0),   // 21: common.RetentionQuery.Filter.TimeFilter.Type
-	(RetentionQuery_Interval_Unit)(0),            // 22: common.RetentionQuery.Interval.Unit
-	(RichValue_NullValue)(0),                     // 23: common.RichValue.NullValue
-	(*UsageTracker)(nil),                         // 24: common.UsageTracker
-	(*Auth)(nil),                                 // 25: common.Auth
-	(*AccessMeta)(nil),                           // 26: common.AccessMeta
-	(*User)(nil),                                 // 27: common.User
-	(*UserInfo)(nil),                             // 28: common.UserInfo
-	(*Owner)(nil),                                // 29: common.Owner
-	(*Project)(nil),                              // 30: common.Project
-	(*CommunityProject)(nil),                     // 31: common.CommunityProject
-	(*ProjectInfo)(nil),                          // 32: common.ProjectInfo
-	(*EventLogColumn)(nil),                       // 33: common.EventLogColumn
-	(*ColumnState)(nil),                          // 34: common.ColumnState
-	(*EventLogConfig)(nil),                       // 35: common.EventLogConfig
-	(*ProjectView)(nil),                          // 36: common.ProjectView
-	(*Organization)(nil),                         // 37: common.Organization
-	(*ApiKey)(nil),                               // 38: common.ApiKey
-	(*TimeRangeLite)(nil),                        // 39: common.TimeRangeLite
-	(*TimeRange)(nil),                            // 40: common.TimeRange
-	(*Duration)(nil),                             // 41: common.Duration
-	(*Formula)(nil),                              // 42: common.Formula
-	(*Argument)(nil),                             // 43: common.Argument
-	(*Function)(nil),                             // 44: common.Function
-	(*Query)(nil),                                // 45: common.Query
-	(*Aggregate)(nil),                            // 46: common.Aggregate
-	(*Selector)(nil),                             // 47: common.Selector
-	(*SelectorExpr)(nil),                         // 48: common.SelectorExpr
-	(*CohortsGroup)(nil),                         // 49: common.CohortsGroup
-	(*CohortsQuery)(nil),                         // 50: common.CohortsQuery
-	(*SegmentationQuery)(nil),                    // 51: common.SegmentationQuery
-	(*CohortsFilter)(nil),                        // 52: common.CohortsFilter
-	(*Contract)(nil),                             // 53: common.Contract
-	(*ErrorRecord)(nil),                          // 54: common.ErrorRecord
-	(*StringList)(nil),                           // 55: common.StringList
-	(*Any)(nil),                                  // 56: common.Any
-	(*Channel)(nil),                              // 57: common.Channel
-	(*EventLogEntry)(nil),                        // 58: common.EventLogEntry
-	(*Matrix)(nil),                               // 59: common.Matrix
-	(*DashboardSharingRequest)(nil),              // 60: common.DashboardSharingRequest
-	(*UserUsage)(nil),                            // 61: common.UserUsage
-	(*CoinID)(nil),                               // 62: common.CoinID
-	(*PriceSegmentationQuery)(nil),               // 63: common.PriceSegmentationQuery
-	(*TabularData)(nil),                          // 64: common.TabularData
-	(*Account)(nil),                              // 65: common.Account
-	(*ImportedProject)(nil),                      // 66: common.ImportedProject
-	(*ProjectSuperset)(nil),                      // 67: common.ProjectSuperset
-	(*SegmentParameter)(nil),                     // 68: common.SegmentParameter
-	(*RetentionQuery)(nil),                       // 69: common.RetentionQuery
-	(*RetentionMatrix)(nil),                      // 70: common.RetentionMatrix
-	(*ComputeStats)(nil),                         // 71: common.ComputeStats
-	(*ClickhouseStatus)(nil),                     // 72: common.ClickhouseStatus
-	(*ProjectVariables)(nil),                     // 73: common.ProjectVariables
-	(*CachePolicy)(nil),                          // 74: common.CachePolicy
-	(*Notification)(nil),                         // 75: common.Notification
-	(*RichValue)(nil),                            // 76: common.RichValue
-	(*RichStruct)(nil),                           // 77: common.RichStruct
-	(*RichValueList)(nil),                        // 78: common.RichValueList
-	(*RichStructList)(nil),                       // 79: common.RichStructList
-	(*BigDecimal)(nil),                           // 80: common.BigDecimal
-	(*BigInteger)(nil),                           // 81: common.BigInteger
-	(*TokenAmount)(nil),                          // 82: common.TokenAmount
-	(*RequestLog)(nil),                           // 83: common.RequestLog
-	(*HistoryChat)(nil),                          // 84: common.HistoryChat
-	(*ProjectOwnerAndSlug)(nil),                  // 85: common.ProjectOwnerAndSlug
-	(*UsageTracker_SkuWithFieldValue)(nil),       // 86: common.UsageTracker.SkuWithFieldValue
-	(*UsageTracker_SkusByField)(nil),             // 87: common.UsageTracker.SkusByField
-	(*UsageTracker_CustomSkus)(nil),              // 88: common.UsageTracker.CustomSkus
-	nil,                                          // 89: common.Auth.MetadataEntry
-	(*Project_ProjectMember)(nil),                // 90: common.Project.ProjectMember
-	nil,                                          // 91: common.CommunityProject.ChainEntry
-	nil,                                          // 92: common.ColumnState.ColumnSizingEntry
-	nil,                                          // 93: common.ColumnState.ColumnVisibilityEntry
-	(*ColumnState_Sort)(nil),                     // 94: common.ColumnState.Sort
-	(*ProjectView_ProjectViewConfig)(nil),        // 95: common.ProjectView.ProjectViewConfig
-	(*Organization_Member)(nil),                  // 96: common.Organization.Member
-	nil,                                          // 97: common.ApiKey.ScopeProjectsEntry
-	(*TimeRange_TimeLike)(nil),                   // 98: common.TimeRange.TimeLike
-	(*TimeRange_RelativeTime)(nil),               // 99: common.TimeRange.RelativeTime
-	nil,                                          // 100: common.Query.LabelSelectorEntry
-	(*SelectorExpr_LogicExpr)(nil),               // 101: common.SelectorExpr.LogicExpr
-	(*SegmentationQuery_Resource)(nil),           // 102: common.SegmentationQuery.Resource
-	(*SegmentationQuery_Aggregation)(nil),        // 103: common.SegmentationQuery.Aggregation
-	(*SegmentationQuery_SelectorExpr)(nil),       // 104: common.SegmentationQuery.SelectorExpr
-	(*SegmentationQuery_Aggregation_Total)(nil),  // 105: common.SegmentationQuery.Aggregation.Total
-	(*SegmentationQuery_Aggregation_Unique)(nil), // 106: common.SegmentationQuery.Aggregation.Unique
-	(*SegmentationQuery_Aggregation_CountUnique)(nil),         // 107: common.SegmentationQuery.Aggregation.CountUnique
-	(*SegmentationQuery_Aggregation_AggregateProperties)(nil), // 108: common.SegmentationQuery.Aggregation.AggregateProperties
-	(*SegmentationQuery_SelectorExpr_LogicExpr)(nil),          // 109: common.SegmentationQuery.SelectorExpr.LogicExpr
-	(*CohortsFilter_Aggregation)(nil),                         // 110: common.CohortsFilter.Aggregation
-	(*CohortsFilter_Aggregation_Total)(nil),                   // 111: common.CohortsFilter.Aggregation.Total
-	(*CohortsFilter_Aggregation_AggregateProperties)(nil),     // 112: common.CohortsFilter.Aggregation.AggregateProperties
-	nil,                                      // 113: common.Channel.CustomHeadersEntry
-	(*Matrix_Sample)(nil),                    // 114: common.Matrix.Sample
-	(*Matrix_Metric)(nil),                    // 115: common.Matrix.Metric
-	(*Matrix_Value)(nil),                     // 116: common.Matrix.Value
-	nil,                                      // 117: common.Matrix.Metric.LabelsEntry
-	(*UserUsage_ProjectUsage)(nil),           // 118: common.UserUsage.ProjectUsage
-	nil,                                      // 119: common.UserUsage.UsageByProjectsEntry
-	(*CoinID_AddressIdentifier)(nil),         // 120: common.CoinID.AddressIdentifier
-	nil,                                      // 121: common.TabularData.ColumnTypesEntry
-	(*RetentionQuery_Filter)(nil),            // 122: common.RetentionQuery.Filter
-	(*RetentionQuery_Resource)(nil),          // 123: common.RetentionQuery.Resource
-	(*RetentionQuery_Interval)(nil),          // 124: common.RetentionQuery.Interval
-	(*RetentionQuery_Filter_TimeFilter)(nil), // 125: common.RetentionQuery.Filter.TimeFilter
-	(*RetentionMatrix_Sample)(nil),           // 126: common.RetentionMatrix.Sample
-	nil,                                      // 127: common.RetentionMatrix.Sample.LabelsEntry
-	(*ComputeStats_ClickhouseStats)(nil),     // 128: common.ComputeStats.ClickhouseStats
-	(*ClickhouseStatus_Mutation)(nil),        // 129: common.ClickhouseStatus.Mutation
-	(*ClickhouseStatus_Process)(nil),         // 130: common.ClickhouseStatus.Process
-	(*ClickhouseStatus_Processes)(nil),       // 131: common.ClickhouseStatus.Processes
-	nil,                                      // 132: common.ClickhouseStatus.MutationsEntry
-	nil,                                      // 133: common.ClickhouseStatus.ProcessesEntry
-	(*ProjectVariables_Variable)(nil),        // 134: common.ProjectVariables.Variable
-	nil,                                      // 135: common.Notification.AttributesEntry
-	nil,                                      // 136: common.RichStruct.FieldsEntry
-	(*timestamppb.Timestamp)(nil),            // 137: google.protobuf.Timestamp
-	(*structpb.Struct)(nil),                  // 138: google.protobuf.Struct
-	(*money.Money)(nil),                      // 139: google.type.Money
-	(*structpb.ListValue)(nil),               // 140: google.protobuf.ListValue
-	(*descriptorpb.MethodOptions)(nil),       // 141: google.protobuf.MethodOptions
+	(Contract_Source)(0),                         // 15: common.Contract.Source
+	(Channel_Type)(0),                            // 16: common.Channel.Type
+	(TabularData_ColumnType)(0),                  // 17: common.TabularData.ColumnType
+	(RichValue_NullValue)(0),                     // 18: common.RichValue.NullValue
+	(*UsageTracker)(nil),                         // 19: common.UsageTracker
+	(*Auth)(nil),                                 // 20: common.Auth
+	(*AccessMeta)(nil),                           // 21: common.AccessMeta
+	(*User)(nil),                                 // 22: common.User
+	(*UserInfo)(nil),                             // 23: common.UserInfo
+	(*Owner)(nil),                                // 24: common.Owner
+	(*Project)(nil),                              // 25: common.Project
+	(*CommunityProject)(nil),                     // 26: common.CommunityProject
+	(*ProjectInfo)(nil),                          // 27: common.ProjectInfo
+	(*EventLogColumn)(nil),                       // 28: common.EventLogColumn
+	(*ColumnState)(nil),                          // 29: common.ColumnState
+	(*EventLogConfig)(nil),                       // 30: common.EventLogConfig
+	(*ProjectView)(nil),                          // 31: common.ProjectView
+	(*Organization)(nil),                         // 32: common.Organization
+	(*ApiKey)(nil),                               // 33: common.ApiKey
+	(*TimeRangeLite)(nil),                        // 34: common.TimeRangeLite
+	(*TimeRange)(nil),                            // 35: common.TimeRange
+	(*Duration)(nil),                             // 36: common.Duration
+	(*Formula)(nil),                              // 37: common.Formula
+	(*Argument)(nil),                             // 38: common.Argument
+	(*Function)(nil),                             // 39: common.Function
+	(*Query)(nil),                                // 40: common.Query
+	(*Aggregate)(nil),                            // 41: common.Aggregate
+	(*Selector)(nil),                             // 42: common.Selector
+	(*SelectorExpr)(nil),                         // 43: common.SelectorExpr
+	(*SegmentationQuery)(nil),                    // 44: common.SegmentationQuery
+	(*Contract)(nil),                             // 45: common.Contract
+	(*ErrorRecord)(nil),                          // 46: common.ErrorRecord
+	(*StringList)(nil),                           // 47: common.StringList
+	(*Any)(nil),                                  // 48: common.Any
+	(*Channel)(nil),                              // 49: common.Channel
+	(*EventLogEntry)(nil),                        // 50: common.EventLogEntry
+	(*Matrix)(nil),                               // 51: common.Matrix
+	(*DashboardSharingRequest)(nil),              // 52: common.DashboardSharingRequest
+	(*UserUsage)(nil),                            // 53: common.UserUsage
+	(*CoinID)(nil),                               // 54: common.CoinID
+	(*PriceSegmentationQuery)(nil),               // 55: common.PriceSegmentationQuery
+	(*TabularData)(nil),                          // 56: common.TabularData
+	(*Account)(nil),                              // 57: common.Account
+	(*ImportedProject)(nil),                      // 58: common.ImportedProject
+	(*ProjectSuperset)(nil),                      // 59: common.ProjectSuperset
+	(*ComputeStats)(nil),                         // 60: common.ComputeStats
+	(*ClickhouseStatus)(nil),                     // 61: common.ClickhouseStatus
+	(*ProjectVariables)(nil),                     // 62: common.ProjectVariables
+	(*CachePolicy)(nil),                          // 63: common.CachePolicy
+	(*Notification)(nil),                         // 64: common.Notification
+	(*RichValue)(nil),                            // 65: common.RichValue
+	(*RichStruct)(nil),                           // 66: common.RichStruct
+	(*RichValueList)(nil),                        // 67: common.RichValueList
+	(*RichStructList)(nil),                       // 68: common.RichStructList
+	(*BigDecimal)(nil),                           // 69: common.BigDecimal
+	(*BigInteger)(nil),                           // 70: common.BigInteger
+	(*TokenAmount)(nil),                          // 71: common.TokenAmount
+	(*RequestLog)(nil),                           // 72: common.RequestLog
+	(*HistoryChat)(nil),                          // 73: common.HistoryChat
+	(*ProjectOwnerAndSlug)(nil),                  // 74: common.ProjectOwnerAndSlug
+	(*UsageTracker_SkuWithFieldValue)(nil),       // 75: common.UsageTracker.SkuWithFieldValue
+	(*UsageTracker_SkusByField)(nil),             // 76: common.UsageTracker.SkusByField
+	(*UsageTracker_CustomSkus)(nil),              // 77: common.UsageTracker.CustomSkus
+	nil,                                          // 78: common.Auth.MetadataEntry
+	(*Project_ProjectMember)(nil),                // 79: common.Project.ProjectMember
+	nil,                                          // 80: common.CommunityProject.ChainEntry
+	nil,                                          // 81: common.ColumnState.ColumnSizingEntry
+	nil,                                          // 82: common.ColumnState.ColumnVisibilityEntry
+	(*ColumnState_Sort)(nil),                     // 83: common.ColumnState.Sort
+	(*ProjectView_ProjectViewConfig)(nil),        // 84: common.ProjectView.ProjectViewConfig
+	(*Organization_Member)(nil),                  // 85: common.Organization.Member
+	nil,                                          // 86: common.ApiKey.ScopeProjectsEntry
+	(*TimeRange_TimeLike)(nil),                   // 87: common.TimeRange.TimeLike
+	(*TimeRange_RelativeTime)(nil),               // 88: common.TimeRange.RelativeTime
+	nil,                                          // 89: common.Query.LabelSelectorEntry
+	(*SelectorExpr_LogicExpr)(nil),               // 90: common.SelectorExpr.LogicExpr
+	(*SegmentationQuery_Resource)(nil),           // 91: common.SegmentationQuery.Resource
+	(*SegmentationQuery_Aggregation)(nil),        // 92: common.SegmentationQuery.Aggregation
+	(*SegmentationQuery_SelectorExpr)(nil),       // 93: common.SegmentationQuery.SelectorExpr
+	(*SegmentationQuery_Aggregation_Total)(nil),  // 94: common.SegmentationQuery.Aggregation.Total
+	(*SegmentationQuery_Aggregation_Unique)(nil), // 95: common.SegmentationQuery.Aggregation.Unique
+	(*SegmentationQuery_Aggregation_CountUnique)(nil),         // 96: common.SegmentationQuery.Aggregation.CountUnique
+	(*SegmentationQuery_Aggregation_AggregateProperties)(nil), // 97: common.SegmentationQuery.Aggregation.AggregateProperties
+	(*SegmentationQuery_SelectorExpr_LogicExpr)(nil),          // 98: common.SegmentationQuery.SelectorExpr.LogicExpr
+	nil,                                  // 99: common.Channel.CustomHeadersEntry
+	(*Matrix_Sample)(nil),                // 100: common.Matrix.Sample
+	(*Matrix_Metric)(nil),                // 101: common.Matrix.Metric
+	(*Matrix_Value)(nil),                 // 102: common.Matrix.Value
+	nil,                                  // 103: common.Matrix.Metric.LabelsEntry
+	(*UserUsage_ProjectUsage)(nil),       // 104: common.UserUsage.ProjectUsage
+	nil,                                  // 105: common.UserUsage.UsageByProjectsEntry
+	(*CoinID_AddressIdentifier)(nil),     // 106: common.CoinID.AddressIdentifier
+	nil,                                  // 107: common.TabularData.ColumnTypesEntry
+	(*ComputeStats_ClickhouseStats)(nil), // 108: common.ComputeStats.ClickhouseStats
+	(*ClickhouseStatus_Mutation)(nil),    // 109: common.ClickhouseStatus.Mutation
+	(*ClickhouseStatus_Process)(nil),     // 110: common.ClickhouseStatus.Process
+	(*ClickhouseStatus_Processes)(nil),   // 111: common.ClickhouseStatus.Processes
+	nil,                                  // 112: common.ClickhouseStatus.MutationsEntry
+	nil,                                  // 113: common.ClickhouseStatus.ProcessesEntry
+	(*ProjectVariables_Variable)(nil),    // 114: common.ProjectVariables.Variable
+	nil,                                  // 115: common.Notification.AttributesEntry
+	nil,                                  // 116: common.RichStruct.FieldsEntry
+	(*timestamppb.Timestamp)(nil),        // 117: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),              // 118: google.protobuf.Struct
+	(*money.Money)(nil),                  // 119: google.type.Money
+	(*structpb.ListValue)(nil),           // 120: google.protobuf.ListValue
+	(*descriptorpb.MethodOptions)(nil),   // 121: google.protobuf.MethodOptions
 }
 var file_service_common_protos_common_proto_depIdxs = []int32{
-	88,  // 0: common.UsageTracker.custom_skus:type_name -> common.UsageTracker.CustomSkus
-	89,  // 1: common.Auth.metadata:type_name -> common.Auth.MetadataEntry
+	77,  // 0: common.UsageTracker.custom_skus:type_name -> common.UsageTracker.CustomSkus
+	78,  // 1: common.Auth.metadata:type_name -> common.Auth.MetadataEntry
 	8,   // 2: common.User.account_status:type_name -> common.User.AccountStatus
 	0,   // 3: common.User.tier:type_name -> common.Tier
-	27,  // 4: common.Owner.user:type_name -> common.User
-	37,  // 5: common.Owner.organization:type_name -> common.Organization
+	22,  // 4: common.Owner.user:type_name -> common.User
+	32,  // 5: common.Owner.organization:type_name -> common.Organization
 	0,   // 6: common.Owner.tier:type_name -> common.Tier
-	29,  // 7: common.Project.owner:type_name -> common.Owner
+	24,  // 7: common.Project.owner:type_name -> common.Owner
 	9,   // 8: common.Project.visibility:type_name -> common.Project.Visibility
 	10,  // 9: common.Project.type:type_name -> common.Project.Type
-	90,  // 10: common.Project.members:type_name -> common.Project.ProjectMember
-	57,  // 11: common.Project.notification_channels:type_name -> common.Channel
-	36,  // 12: common.Project.views:type_name -> common.ProjectView
-	67,  // 13: common.Project.superset:type_name -> common.ProjectSuperset
-	39,  // 14: common.Project.default_timerange:type_name -> common.TimeRangeLite
-	31,  // 15: common.Project.community_project:type_name -> common.CommunityProject
-	91,  // 16: common.CommunityProject.chain:type_name -> common.CommunityProject.ChainEntry
+	79,  // 10: common.Project.members:type_name -> common.Project.ProjectMember
+	49,  // 11: common.Project.notification_channels:type_name -> common.Channel
+	31,  // 12: common.Project.views:type_name -> common.ProjectView
+	59,  // 13: common.Project.superset:type_name -> common.ProjectSuperset
+	34,  // 14: common.Project.default_timerange:type_name -> common.TimeRangeLite
+	26,  // 15: common.Project.community_project:type_name -> common.CommunityProject
+	80,  // 16: common.CommunityProject.chain:type_name -> common.CommunityProject.ChainEntry
 	9,   // 17: common.ProjectInfo.visibility:type_name -> common.Project.Visibility
 	10,  // 18: common.ProjectInfo.type:type_name -> common.Project.Type
-	67,  // 19: common.ProjectInfo.superset:type_name -> common.ProjectSuperset
-	39,  // 20: common.ProjectInfo.default_timerange:type_name -> common.TimeRangeLite
-	92,  // 21: common.ColumnState.columnSizing:type_name -> common.ColumnState.ColumnSizingEntry
-	93,  // 22: common.ColumnState.columnVisibility:type_name -> common.ColumnState.ColumnVisibilityEntry
-	94,  // 23: common.ColumnState.sorting:type_name -> common.ColumnState.Sort
-	33,  // 24: common.EventLogConfig.columns:type_name -> common.EventLogColumn
-	34,  // 25: common.EventLogConfig.state:type_name -> common.ColumnState
-	95,  // 26: common.ProjectView.config:type_name -> common.ProjectView.ProjectViewConfig
-	96,  // 27: common.Organization.members:type_name -> common.Organization.Member
-	32,  // 28: common.Organization.projects:type_name -> common.ProjectInfo
+	59,  // 19: common.ProjectInfo.superset:type_name -> common.ProjectSuperset
+	34,  // 20: common.ProjectInfo.default_timerange:type_name -> common.TimeRangeLite
+	81,  // 21: common.ColumnState.columnSizing:type_name -> common.ColumnState.ColumnSizingEntry
+	82,  // 22: common.ColumnState.columnVisibility:type_name -> common.ColumnState.ColumnVisibilityEntry
+	83,  // 23: common.ColumnState.sorting:type_name -> common.ColumnState.Sort
+	28,  // 24: common.EventLogConfig.columns:type_name -> common.EventLogColumn
+	29,  // 25: common.EventLogConfig.state:type_name -> common.ColumnState
+	84,  // 26: common.ProjectView.config:type_name -> common.ProjectView.ProjectViewConfig
+	85,  // 27: common.Organization.members:type_name -> common.Organization.Member
+	27,  // 28: common.Organization.projects:type_name -> common.ProjectInfo
 	0,   // 29: common.Organization.tier:type_name -> common.Tier
-	97,  // 30: common.ApiKey.scope_projects:type_name -> common.ApiKey.ScopeProjectsEntry
-	98,  // 31: common.TimeRange.start:type_name -> common.TimeRange.TimeLike
-	98,  // 32: common.TimeRange.end:type_name -> common.TimeRange.TimeLike
-	41,  // 33: common.TimeRange.interval:type_name -> common.Duration
-	44,  // 34: common.Formula.functions:type_name -> common.Function
-	41,  // 35: common.Argument.duration_value:type_name -> common.Duration
-	43,  // 36: common.Function.arguments:type_name -> common.Argument
-	100, // 37: common.Query.label_selector:type_name -> common.Query.LabelSelectorEntry
-	46,  // 38: common.Query.aggregate:type_name -> common.Aggregate
-	44,  // 39: common.Query.functions:type_name -> common.Function
+	86,  // 30: common.ApiKey.scope_projects:type_name -> common.ApiKey.ScopeProjectsEntry
+	87,  // 31: common.TimeRange.start:type_name -> common.TimeRange.TimeLike
+	87,  // 32: common.TimeRange.end:type_name -> common.TimeRange.TimeLike
+	36,  // 33: common.TimeRange.interval:type_name -> common.Duration
+	39,  // 34: common.Formula.functions:type_name -> common.Function
+	36,  // 35: common.Argument.duration_value:type_name -> common.Duration
+	38,  // 36: common.Function.arguments:type_name -> common.Argument
+	89,  // 37: common.Query.label_selector:type_name -> common.Query.LabelSelectorEntry
+	41,  // 38: common.Query.aggregate:type_name -> common.Aggregate
+	39,  // 39: common.Query.functions:type_name -> common.Function
 	11,  // 40: common.Aggregate.op:type_name -> common.Aggregate.AggregateOps
 	12,  // 41: common.Selector.operator:type_name -> common.Selector.OperatorType
-	56,  // 42: common.Selector.value:type_name -> common.Any
-	47,  // 43: common.SelectorExpr.selector:type_name -> common.Selector
-	101, // 44: common.SelectorExpr.logic_expr:type_name -> common.SelectorExpr.LogicExpr
-	2,   // 45: common.CohortsGroup.join_operator:type_name -> common.JoinOperator
-	52,  // 46: common.CohortsGroup.filters:type_name -> common.CohortsFilter
-	2,   // 47: common.CohortsQuery.join_operator:type_name -> common.JoinOperator
-	49,  // 48: common.CohortsQuery.groups:type_name -> common.CohortsGroup
-	102, // 49: common.SegmentationQuery.resource:type_name -> common.SegmentationQuery.Resource
-	103, // 50: common.SegmentationQuery.aggregation:type_name -> common.SegmentationQuery.Aggregation
-	104, // 51: common.SegmentationQuery.selector_expr:type_name -> common.SegmentationQuery.SelectorExpr
-	44,  // 52: common.SegmentationQuery.functions:type_name -> common.Function
-	110, // 53: common.CohortsFilter.aggregation:type_name -> common.CohortsFilter.Aggregation
-	48,  // 54: common.CohortsFilter.selector_expr:type_name -> common.SelectorExpr
-	39,  // 55: common.CohortsFilter.time_range:type_name -> common.TimeRangeLite
-	17,  // 56: common.Contract.source:type_name -> common.Contract.Source
-	137, // 57: common.ErrorRecord.created_at:type_name -> google.protobuf.Timestamp
-	137, // 58: common.Any.date_value:type_name -> google.protobuf.Timestamp
-	55,  // 59: common.Any.list_value:type_name -> common.StringList
-	18,  // 60: common.Channel.type:type_name -> common.Channel.Type
-	113, // 61: common.Channel.custom_headers:type_name -> common.Channel.CustomHeadersEntry
-	138, // 62: common.Channel.pagerduty_config:type_name -> google.protobuf.Struct
-	138, // 63: common.EventLogEntry.attributes:type_name -> google.protobuf.Struct
-	114, // 64: common.Matrix.samples:type_name -> common.Matrix.Sample
-	39,  // 65: common.DashboardSharingRequest.time_range:type_name -> common.TimeRangeLite
-	138, // 66: common.DashboardSharingRequest.variables:type_name -> google.protobuf.Struct
-	0,   // 67: common.UserUsage.tier:type_name -> common.Tier
-	119, // 68: common.UserUsage.usage_by_projects:type_name -> common.UserUsage.UsageByProjectsEntry
-	120, // 69: common.CoinID.address:type_name -> common.CoinID.AddressIdentifier
-	62,  // 70: common.PriceSegmentationQuery.coin_id:type_name -> common.CoinID
-	121, // 71: common.TabularData.column_types:type_name -> common.TabularData.ColumnTypesEntry
-	138, // 72: common.TabularData.rows:type_name -> google.protobuf.Struct
-	137, // 73: common.TabularData.generated_at:type_name -> google.protobuf.Timestamp
-	138, // 74: common.Account.payment_info:type_name -> google.protobuf.Struct
-	29,  // 75: common.Account.owner:type_name -> common.Owner
-	4,   // 76: common.Account.payment_method:type_name -> common.PayMethod
-	139, // 77: common.Account.prepaid_balance:type_name -> google.type.Money
-	30,  // 78: common.ImportedProject.project:type_name -> common.Project
-	30,  // 79: common.ImportedProject.imported:type_name -> common.Project
-	137, // 80: common.ProjectSuperset.created_at:type_name -> google.protobuf.Timestamp
-	137, // 81: common.ProjectSuperset.sync_at:type_name -> google.protobuf.Timestamp
-	123, // 82: common.RetentionQuery.resources:type_name -> common.RetentionQuery.Resource
-	20,  // 83: common.RetentionQuery.criteria:type_name -> common.RetentionQuery.Criteria
-	124, // 84: common.RetentionQuery.interval:type_name -> common.RetentionQuery.Interval
-	48,  // 85: common.RetentionQuery.selector_expr:type_name -> common.SelectorExpr
-	68,  // 86: common.RetentionQuery.segment_by:type_name -> common.SegmentParameter
-	126, // 87: common.RetentionMatrix.samples:type_name -> common.RetentionMatrix.Sample
-	137, // 88: common.ComputeStats.computed_at:type_name -> google.protobuf.Timestamp
-	128, // 89: common.ComputeStats.clickhouse_stats:type_name -> common.ComputeStats.ClickhouseStats
-	132, // 90: common.ClickhouseStatus.mutations:type_name -> common.ClickhouseStatus.MutationsEntry
-	133, // 91: common.ClickhouseStatus.processes:type_name -> common.ClickhouseStatus.ProcessesEntry
-	134, // 92: common.ProjectVariables.variables:type_name -> common.ProjectVariables.Variable
-	137, // 93: common.Notification.created_at:type_name -> google.protobuf.Timestamp
-	5,   // 94: common.Notification.type:type_name -> common.NotificationType
-	29,  // 95: common.Notification.owner:type_name -> common.Owner
-	30,  // 96: common.Notification.project:type_name -> common.Project
-	135, // 97: common.Notification.attributes:type_name -> common.Notification.AttributesEntry
-	23,  // 98: common.RichValue.null_value:type_name -> common.RichValue.NullValue
-	137, // 99: common.RichValue.timestamp_value:type_name -> google.protobuf.Timestamp
-	81,  // 100: common.RichValue.bigint_value:type_name -> common.BigInteger
-	80,  // 101: common.RichValue.bigdecimal_value:type_name -> common.BigDecimal
-	78,  // 102: common.RichValue.list_value:type_name -> common.RichValueList
-	77,  // 103: common.RichValue.struct_value:type_name -> common.RichStruct
-	82,  // 104: common.RichValue.token_value:type_name -> common.TokenAmount
-	136, // 105: common.RichStruct.fields:type_name -> common.RichStruct.FieldsEntry
-	76,  // 106: common.RichValueList.values:type_name -> common.RichValue
-	77,  // 107: common.RichStructList.entities:type_name -> common.RichStruct
-	81,  // 108: common.BigDecimal.value:type_name -> common.BigInteger
-	62,  // 109: common.TokenAmount.token:type_name -> common.CoinID
-	80,  // 110: common.TokenAmount.amount:type_name -> common.BigDecimal
-	137, // 111: common.TokenAmount.specified_at:type_name -> google.protobuf.Timestamp
-	138, // 112: common.RequestLog.request_header:type_name -> google.protobuf.Struct
-	138, // 113: common.RequestLog.response_header:type_name -> google.protobuf.Struct
-	137, // 114: common.RequestLog.created_at:type_name -> google.protobuf.Timestamp
-	140, // 115: common.HistoryChat.messages:type_name -> google.protobuf.ListValue
-	6,   // 116: common.HistoryChat.type:type_name -> common.ChatType
-	138, // 117: common.HistoryChat.meta:type_name -> google.protobuf.Struct
-	137, // 118: common.HistoryChat.created_at:type_name -> google.protobuf.Timestamp
-	137, // 119: common.HistoryChat.updated_at:type_name -> google.protobuf.Timestamp
-	86,  // 120: common.UsageTracker.SkusByField.skus:type_name -> common.UsageTracker.SkuWithFieldValue
-	87,  // 121: common.UsageTracker.CustomSkus.skus_by_field:type_name -> common.UsageTracker.SkusByField
-	7,   // 122: common.UsageTracker.CustomSkus.multiple_field_skus_op:type_name -> common.UsageTracker.CustomSkus.SkuOp
-	28,  // 123: common.Project.ProjectMember.user:type_name -> common.UserInfo
-	55,  // 124: common.CommunityProject.ChainEntry.value:type_name -> common.StringList
-	35,  // 125: common.ProjectView.ProjectViewConfig.event_log:type_name -> common.EventLogConfig
-	28,  // 126: common.Organization.Member.user:type_name -> common.UserInfo
-	1,   // 127: common.Organization.Member.role:type_name -> common.OrganizationRole
-	32,  // 128: common.ApiKey.ScopeProjectsEntry.value:type_name -> common.ProjectInfo
-	99,  // 129: common.TimeRange.TimeLike.relative_time:type_name -> common.TimeRange.RelativeTime
-	48,  // 130: common.SelectorExpr.LogicExpr.expressions:type_name -> common.SelectorExpr
-	2,   // 131: common.SelectorExpr.LogicExpr.operator:type_name -> common.JoinOperator
-	13,  // 132: common.SegmentationQuery.Resource.type:type_name -> common.SegmentationQuery.ResourceType
-	50,  // 133: common.SegmentationQuery.Resource.cohorts_query:type_name -> common.CohortsQuery
-	105, // 134: common.SegmentationQuery.Aggregation.total:type_name -> common.SegmentationQuery.Aggregation.Total
-	106, // 135: common.SegmentationQuery.Aggregation.unique:type_name -> common.SegmentationQuery.Aggregation.Unique
-	107, // 136: common.SegmentationQuery.Aggregation.count_unique:type_name -> common.SegmentationQuery.Aggregation.CountUnique
-	108, // 137: common.SegmentationQuery.Aggregation.aggregate_properties:type_name -> common.SegmentationQuery.Aggregation.AggregateProperties
-	47,  // 138: common.SegmentationQuery.SelectorExpr.selector:type_name -> common.Selector
-	109, // 139: common.SegmentationQuery.SelectorExpr.logic_expr:type_name -> common.SegmentationQuery.SelectorExpr.LogicExpr
-	41,  // 140: common.SegmentationQuery.Aggregation.CountUnique.duration:type_name -> common.Duration
-	14,  // 141: common.SegmentationQuery.Aggregation.AggregateProperties.type:type_name -> common.SegmentationQuery.Aggregation.AggregateProperties.AggregationType
-	104, // 142: common.SegmentationQuery.SelectorExpr.LogicExpr.expressions:type_name -> common.SegmentationQuery.SelectorExpr
-	2,   // 143: common.SegmentationQuery.SelectorExpr.LogicExpr.operator:type_name -> common.JoinOperator
-	111, // 144: common.CohortsFilter.Aggregation.total:type_name -> common.CohortsFilter.Aggregation.Total
-	112, // 145: common.CohortsFilter.Aggregation.aggregate_properties:type_name -> common.CohortsFilter.Aggregation.AggregateProperties
-	15,  // 146: common.CohortsFilter.Aggregation.operator:type_name -> common.CohortsFilter.Aggregation.OperatorType
-	56,  // 147: common.CohortsFilter.Aggregation.value:type_name -> common.Any
-	16,  // 148: common.CohortsFilter.Aggregation.AggregateProperties.type:type_name -> common.CohortsFilter.Aggregation.AggregateProperties.AggregationType
-	115, // 149: common.Matrix.Sample.metric:type_name -> common.Matrix.Metric
-	116, // 150: common.Matrix.Sample.values:type_name -> common.Matrix.Value
-	117, // 151: common.Matrix.Metric.labels:type_name -> common.Matrix.Metric.LabelsEntry
-	118, // 152: common.UserUsage.UsageByProjectsEntry.value:type_name -> common.UserUsage.ProjectUsage
-	19,  // 153: common.TabularData.ColumnTypesEntry.value:type_name -> common.TabularData.ColumnType
-	48,  // 154: common.RetentionQuery.Filter.property_filter:type_name -> common.SelectorExpr
-	125, // 155: common.RetentionQuery.Filter.time_filter:type_name -> common.RetentionQuery.Filter.TimeFilter
-	122, // 156: common.RetentionQuery.Resource.filter:type_name -> common.RetentionQuery.Filter
-	22,  // 157: common.RetentionQuery.Interval.unit:type_name -> common.RetentionQuery.Interval.Unit
-	21,  // 158: common.RetentionQuery.Filter.TimeFilter.type:type_name -> common.RetentionQuery.Filter.TimeFilter.Type
-	137, // 159: common.RetentionMatrix.Sample.time:type_name -> google.protobuf.Timestamp
-	68,  // 160: common.RetentionMatrix.Sample.segment_parameter:type_name -> common.SegmentParameter
-	127, // 161: common.RetentionMatrix.Sample.labels:type_name -> common.RetentionMatrix.Sample.LabelsEntry
-	130, // 162: common.ClickhouseStatus.Processes.processes:type_name -> common.ClickhouseStatus.Process
-	129, // 163: common.ClickhouseStatus.MutationsEntry.value:type_name -> common.ClickhouseStatus.Mutation
-	131, // 164: common.ClickhouseStatus.ProcessesEntry.value:type_name -> common.ClickhouseStatus.Processes
-	137, // 165: common.ProjectVariables.Variable.updated_at:type_name -> google.protobuf.Timestamp
-	76,  // 166: common.RichStruct.FieldsEntry.value:type_name -> common.RichValue
-	141, // 167: common.track_usage:extendee -> google.protobuf.MethodOptions
-	141, // 168: common.auth:extendee -> google.protobuf.MethodOptions
-	141, // 169: common.access_metric:extendee -> google.protobuf.MethodOptions
-	24,  // 170: common.track_usage:type_name -> common.UsageTracker
-	25,  // 171: common.auth:type_name -> common.Auth
-	26,  // 172: common.access_metric:type_name -> common.AccessMeta
-	173, // [173:173] is the sub-list for method output_type
-	173, // [173:173] is the sub-list for method input_type
-	170, // [170:173] is the sub-list for extension type_name
-	167, // [167:170] is the sub-list for extension extendee
-	0,   // [0:167] is the sub-list for field type_name
+	48,  // 42: common.Selector.value:type_name -> common.Any
+	42,  // 43: common.SelectorExpr.selector:type_name -> common.Selector
+	90,  // 44: common.SelectorExpr.logic_expr:type_name -> common.SelectorExpr.LogicExpr
+	91,  // 45: common.SegmentationQuery.resource:type_name -> common.SegmentationQuery.Resource
+	92,  // 46: common.SegmentationQuery.aggregation:type_name -> common.SegmentationQuery.Aggregation
+	93,  // 47: common.SegmentationQuery.selector_expr:type_name -> common.SegmentationQuery.SelectorExpr
+	39,  // 48: common.SegmentationQuery.functions:type_name -> common.Function
+	15,  // 49: common.Contract.source:type_name -> common.Contract.Source
+	117, // 50: common.ErrorRecord.created_at:type_name -> google.protobuf.Timestamp
+	117, // 51: common.Any.date_value:type_name -> google.protobuf.Timestamp
+	47,  // 52: common.Any.list_value:type_name -> common.StringList
+	16,  // 53: common.Channel.type:type_name -> common.Channel.Type
+	99,  // 54: common.Channel.custom_headers:type_name -> common.Channel.CustomHeadersEntry
+	118, // 55: common.Channel.pagerduty_config:type_name -> google.protobuf.Struct
+	118, // 56: common.EventLogEntry.attributes:type_name -> google.protobuf.Struct
+	100, // 57: common.Matrix.samples:type_name -> common.Matrix.Sample
+	34,  // 58: common.DashboardSharingRequest.time_range:type_name -> common.TimeRangeLite
+	118, // 59: common.DashboardSharingRequest.variables:type_name -> google.protobuf.Struct
+	0,   // 60: common.UserUsage.tier:type_name -> common.Tier
+	105, // 61: common.UserUsage.usage_by_projects:type_name -> common.UserUsage.UsageByProjectsEntry
+	106, // 62: common.CoinID.address:type_name -> common.CoinID.AddressIdentifier
+	54,  // 63: common.PriceSegmentationQuery.coin_id:type_name -> common.CoinID
+	107, // 64: common.TabularData.column_types:type_name -> common.TabularData.ColumnTypesEntry
+	118, // 65: common.TabularData.rows:type_name -> google.protobuf.Struct
+	117, // 66: common.TabularData.generated_at:type_name -> google.protobuf.Timestamp
+	118, // 67: common.Account.payment_info:type_name -> google.protobuf.Struct
+	24,  // 68: common.Account.owner:type_name -> common.Owner
+	4,   // 69: common.Account.payment_method:type_name -> common.PayMethod
+	119, // 70: common.Account.prepaid_balance:type_name -> google.type.Money
+	25,  // 71: common.ImportedProject.project:type_name -> common.Project
+	25,  // 72: common.ImportedProject.imported:type_name -> common.Project
+	117, // 73: common.ProjectSuperset.created_at:type_name -> google.protobuf.Timestamp
+	117, // 74: common.ProjectSuperset.sync_at:type_name -> google.protobuf.Timestamp
+	117, // 75: common.ComputeStats.computed_at:type_name -> google.protobuf.Timestamp
+	108, // 76: common.ComputeStats.clickhouse_stats:type_name -> common.ComputeStats.ClickhouseStats
+	112, // 77: common.ClickhouseStatus.mutations:type_name -> common.ClickhouseStatus.MutationsEntry
+	113, // 78: common.ClickhouseStatus.processes:type_name -> common.ClickhouseStatus.ProcessesEntry
+	114, // 79: common.ProjectVariables.variables:type_name -> common.ProjectVariables.Variable
+	117, // 80: common.Notification.created_at:type_name -> google.protobuf.Timestamp
+	5,   // 81: common.Notification.type:type_name -> common.NotificationType
+	24,  // 82: common.Notification.owner:type_name -> common.Owner
+	25,  // 83: common.Notification.project:type_name -> common.Project
+	115, // 84: common.Notification.attributes:type_name -> common.Notification.AttributesEntry
+	18,  // 85: common.RichValue.null_value:type_name -> common.RichValue.NullValue
+	117, // 86: common.RichValue.timestamp_value:type_name -> google.protobuf.Timestamp
+	70,  // 87: common.RichValue.bigint_value:type_name -> common.BigInteger
+	69,  // 88: common.RichValue.bigdecimal_value:type_name -> common.BigDecimal
+	67,  // 89: common.RichValue.list_value:type_name -> common.RichValueList
+	66,  // 90: common.RichValue.struct_value:type_name -> common.RichStruct
+	71,  // 91: common.RichValue.token_value:type_name -> common.TokenAmount
+	116, // 92: common.RichStruct.fields:type_name -> common.RichStruct.FieldsEntry
+	65,  // 93: common.RichValueList.values:type_name -> common.RichValue
+	66,  // 94: common.RichStructList.entities:type_name -> common.RichStruct
+	70,  // 95: common.BigDecimal.value:type_name -> common.BigInteger
+	54,  // 96: common.TokenAmount.token:type_name -> common.CoinID
+	69,  // 97: common.TokenAmount.amount:type_name -> common.BigDecimal
+	117, // 98: common.TokenAmount.specified_at:type_name -> google.protobuf.Timestamp
+	118, // 99: common.RequestLog.request_header:type_name -> google.protobuf.Struct
+	118, // 100: common.RequestLog.response_header:type_name -> google.protobuf.Struct
+	117, // 101: common.RequestLog.created_at:type_name -> google.protobuf.Timestamp
+	120, // 102: common.HistoryChat.messages:type_name -> google.protobuf.ListValue
+	6,   // 103: common.HistoryChat.type:type_name -> common.ChatType
+	118, // 104: common.HistoryChat.meta:type_name -> google.protobuf.Struct
+	117, // 105: common.HistoryChat.created_at:type_name -> google.protobuf.Timestamp
+	117, // 106: common.HistoryChat.updated_at:type_name -> google.protobuf.Timestamp
+	75,  // 107: common.UsageTracker.SkusByField.skus:type_name -> common.UsageTracker.SkuWithFieldValue
+	76,  // 108: common.UsageTracker.CustomSkus.skus_by_field:type_name -> common.UsageTracker.SkusByField
+	7,   // 109: common.UsageTracker.CustomSkus.multiple_field_skus_op:type_name -> common.UsageTracker.CustomSkus.SkuOp
+	23,  // 110: common.Project.ProjectMember.user:type_name -> common.UserInfo
+	47,  // 111: common.CommunityProject.ChainEntry.value:type_name -> common.StringList
+	30,  // 112: common.ProjectView.ProjectViewConfig.event_log:type_name -> common.EventLogConfig
+	23,  // 113: common.Organization.Member.user:type_name -> common.UserInfo
+	1,   // 114: common.Organization.Member.role:type_name -> common.OrganizationRole
+	27,  // 115: common.ApiKey.ScopeProjectsEntry.value:type_name -> common.ProjectInfo
+	88,  // 116: common.TimeRange.TimeLike.relative_time:type_name -> common.TimeRange.RelativeTime
+	43,  // 117: common.SelectorExpr.LogicExpr.expressions:type_name -> common.SelectorExpr
+	2,   // 118: common.SelectorExpr.LogicExpr.operator:type_name -> common.JoinOperator
+	13,  // 119: common.SegmentationQuery.Resource.type:type_name -> common.SegmentationQuery.ResourceType
+	94,  // 120: common.SegmentationQuery.Aggregation.total:type_name -> common.SegmentationQuery.Aggregation.Total
+	95,  // 121: common.SegmentationQuery.Aggregation.unique:type_name -> common.SegmentationQuery.Aggregation.Unique
+	96,  // 122: common.SegmentationQuery.Aggregation.count_unique:type_name -> common.SegmentationQuery.Aggregation.CountUnique
+	97,  // 123: common.SegmentationQuery.Aggregation.aggregate_properties:type_name -> common.SegmentationQuery.Aggregation.AggregateProperties
+	42,  // 124: common.SegmentationQuery.SelectorExpr.selector:type_name -> common.Selector
+	98,  // 125: common.SegmentationQuery.SelectorExpr.logic_expr:type_name -> common.SegmentationQuery.SelectorExpr.LogicExpr
+	36,  // 126: common.SegmentationQuery.Aggregation.CountUnique.duration:type_name -> common.Duration
+	14,  // 127: common.SegmentationQuery.Aggregation.AggregateProperties.type:type_name -> common.SegmentationQuery.Aggregation.AggregateProperties.AggregationType
+	93,  // 128: common.SegmentationQuery.SelectorExpr.LogicExpr.expressions:type_name -> common.SegmentationQuery.SelectorExpr
+	2,   // 129: common.SegmentationQuery.SelectorExpr.LogicExpr.operator:type_name -> common.JoinOperator
+	101, // 130: common.Matrix.Sample.metric:type_name -> common.Matrix.Metric
+	102, // 131: common.Matrix.Sample.values:type_name -> common.Matrix.Value
+	103, // 132: common.Matrix.Metric.labels:type_name -> common.Matrix.Metric.LabelsEntry
+	104, // 133: common.UserUsage.UsageByProjectsEntry.value:type_name -> common.UserUsage.ProjectUsage
+	17,  // 134: common.TabularData.ColumnTypesEntry.value:type_name -> common.TabularData.ColumnType
+	110, // 135: common.ClickhouseStatus.Processes.processes:type_name -> common.ClickhouseStatus.Process
+	109, // 136: common.ClickhouseStatus.MutationsEntry.value:type_name -> common.ClickhouseStatus.Mutation
+	111, // 137: common.ClickhouseStatus.ProcessesEntry.value:type_name -> common.ClickhouseStatus.Processes
+	117, // 138: common.ProjectVariables.Variable.updated_at:type_name -> google.protobuf.Timestamp
+	65,  // 139: common.RichStruct.FieldsEntry.value:type_name -> common.RichValue
+	121, // 140: common.track_usage:extendee -> google.protobuf.MethodOptions
+	121, // 141: common.auth:extendee -> google.protobuf.MethodOptions
+	121, // 142: common.access_metric:extendee -> google.protobuf.MethodOptions
+	19,  // 143: common.track_usage:type_name -> common.UsageTracker
+	20,  // 144: common.auth:type_name -> common.Auth
+	21,  // 145: common.access_metric:type_name -> common.AccessMeta
+	146, // [146:146] is the sub-list for method output_type
+	146, // [146:146] is the sub-list for method input_type
+	143, // [143:146] is the sub-list for extension type_name
+	140, // [140:143] is the sub-list for extension extendee
+	0,   // [0:140] is the sub-list for field type_name
 }
 
 func init() { file_service_common_protos_common_proto_init() }
@@ -10326,7 +8980,7 @@ func file_service_common_protos_common_proto_init() {
 		(*SelectorExpr_Selector)(nil),
 		(*SelectorExpr_LogicExpr_)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[32].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[29].OneofWrappers = []any{
 		(*Any_IntValue)(nil),
 		(*Any_LongValue)(nil),
 		(*Any_DoubleValue)(nil),
@@ -10335,15 +8989,11 @@ func file_service_common_protos_common_proto_init() {
 		(*Any_DateValue)(nil),
 		(*Any_ListValue)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[38].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[35].OneofWrappers = []any{
 		(*CoinID_Symbol)(nil),
 		(*CoinID_Address)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[44].OneofWrappers = []any{
-		(*SegmentParameter_CohortId)(nil),
-		(*SegmentParameter_AllUsers)(nil),
-	}
-	file_service_common_protos_common_proto_msgTypes[52].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[46].OneofWrappers = []any{
 		(*RichValue_NullValue_)(nil),
 		(*RichValue_IntValue)(nil),
 		(*RichValue_Int64Value)(nil),
@@ -10358,36 +9008,28 @@ func file_service_common_protos_common_proto_init() {
 		(*RichValue_StructValue)(nil),
 		(*RichValue_TokenValue)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[60].OneofWrappers = []any{}
-	file_service_common_protos_common_proto_msgTypes[74].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[54].OneofWrappers = []any{}
+	file_service_common_protos_common_proto_msgTypes[68].OneofWrappers = []any{
 		(*TimeRange_TimeLike_RelativeTime)(nil),
 		(*TimeRange_TimeLike_AbsoluteTime)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[78].OneofWrappers = []any{
-		(*SegmentationQuery_Resource_CohortsId)(nil),
-		(*SegmentationQuery_Resource_CohortsQuery)(nil),
-	}
-	file_service_common_protos_common_proto_msgTypes[79].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[73].OneofWrappers = []any{
 		(*SegmentationQuery_Aggregation_Total_)(nil),
 		(*SegmentationQuery_Aggregation_Unique_)(nil),
 		(*SegmentationQuery_Aggregation_CountUnique_)(nil),
 		(*SegmentationQuery_Aggregation_AggregateProperties_)(nil),
 	}
-	file_service_common_protos_common_proto_msgTypes[80].OneofWrappers = []any{
+	file_service_common_protos_common_proto_msgTypes[74].OneofWrappers = []any{
 		(*SegmentationQuery_SelectorExpr_Selector)(nil),
 		(*SegmentationQuery_SelectorExpr_LogicExpr_)(nil),
-	}
-	file_service_common_protos_common_proto_msgTypes[86].OneofWrappers = []any{
-		(*CohortsFilter_Aggregation_Total_)(nil),
-		(*CohortsFilter_Aggregation_AggregateProperties_)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_service_common_protos_common_proto_rawDesc), len(file_service_common_protos_common_proto_rawDesc)),
-			NumEnums:      24,
-			NumMessages:   113,
+			NumEnums:      19,
+			NumMessages:   98,
 			NumExtensions: 3,
 			NumServices:   0,
 		},

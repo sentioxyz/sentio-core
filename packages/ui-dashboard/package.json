@@ -1,7 +1,7 @@
 {
   "private": false,
   "name": "@sentio/ui-dashboard",
-  "version": "0.3.17",
+  "version": "0.3.18",
   "description": "Dashboard UI components for the Sentio platform, decoupled from backend services.",
   "repository": {
     "type": "git",

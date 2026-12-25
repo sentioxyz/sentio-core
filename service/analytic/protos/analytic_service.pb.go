@@ -477,7 +477,7 @@ func (x Table_TableType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Table_TableType.Descriptor instead.
 func (Table_TableType) EnumDescriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{41, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{38, 0}
 }
 
 type Table_Column_ColumnType int32
@@ -538,7 +538,7 @@ func (x Table_Column_ColumnType) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Table_Column_ColumnType.Descriptor instead.
 func (Table_Column_ColumnType) EnumDescriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{41, 0, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{38, 0, 0}
 }
 
 type ViewRefreshSettings_RefreshStrategy int32
@@ -584,7 +584,7 @@ func (x ViewRefreshSettings_RefreshStrategy) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ViewRefreshSettings_RefreshStrategy.Descriptor instead.
 func (ViewRefreshSettings_RefreshStrategy) EnumDescriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{51, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{45, 0}
 }
 
 type GetEventsRequest struct {
@@ -1207,256 +1207,6 @@ func (x *QuerySegmentationResponse) GetResults() []*QuerySegmentationResponse_Re
 	return nil
 }
 
-type CohortsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProjectOwner  string                 `protobuf:"bytes,1,opt,name=project_owner,json=projectOwner,proto3" json:"project_owner,omitempty"`
-	ProjectSlug   string                 `protobuf:"bytes,2,opt,name=project_slug,json=projectSlug,proto3" json:"project_slug,omitempty"`
-	ProjectId     string                 `protobuf:"bytes,3,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	Version       int32                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
-	Query         *protos.CohortsQuery   `protobuf:"bytes,9,opt,name=query,proto3" json:"query,omitempty"`
-	Offset        int32                  `protobuf:"varint,11,opt,name=offset,proto3" json:"offset,omitempty"`
-	Limit         int32                  `protobuf:"varint,12,opt,name=limit,proto3" json:"limit,omitempty"`
-	Sorting       *CohortsRequest_Sort   `protobuf:"bytes,13,opt,name=sorting,proto3" json:"sorting,omitempty"`
-	SearchQuery   string                 `protobuf:"bytes,14,opt,name=search_query,json=searchQuery,proto3" json:"search_query,omitempty"`
-	Debug         bool                   `protobuf:"varint,10,opt,name=debug,proto3" json:"debug,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsRequest) Reset() {
-	*x = CohortsRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsRequest) ProtoMessage() {}
-
-func (x *CohortsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsRequest.ProtoReflect.Descriptor instead.
-func (*CohortsRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *CohortsRequest) GetProjectOwner() string {
-	if x != nil {
-		return x.ProjectOwner
-	}
-	return ""
-}
-
-func (x *CohortsRequest) GetProjectSlug() string {
-	if x != nil {
-		return x.ProjectSlug
-	}
-	return ""
-}
-
-func (x *CohortsRequest) GetProjectId() string {
-	if x != nil {
-		return x.ProjectId
-	}
-	return ""
-}
-
-func (x *CohortsRequest) GetVersion() int32 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *CohortsRequest) GetQuery() *protos.CohortsQuery {
-	if x != nil {
-		return x.Query
-	}
-	return nil
-}
-
-func (x *CohortsRequest) GetOffset() int32 {
-	if x != nil {
-		return x.Offset
-	}
-	return 0
-}
-
-func (x *CohortsRequest) GetLimit() int32 {
-	if x != nil {
-		return x.Limit
-	}
-	return 0
-}
-
-func (x *CohortsRequest) GetSorting() *CohortsRequest_Sort {
-	if x != nil {
-		return x.Sorting
-	}
-	return nil
-}
-
-func (x *CohortsRequest) GetSearchQuery() string {
-	if x != nil {
-		return x.SearchQuery
-	}
-	return ""
-}
-
-func (x *CohortsRequest) GetDebug() bool {
-	if x != nil {
-		return x.Debug
-	}
-	return false
-}
-
-type QueryCohortsResponse struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Types that are valid to be assigned to AnalyticQueryResponseType:
-	//
-	//	*QueryCohortsResponse_Result_
-	//	*QueryCohortsResponse_Error
-	AnalyticQueryResponseType isQueryCohortsResponse_AnalyticQueryResponseType `protobuf_oneof:"analytic_query_response_type"`
-	ComputeStats              *protos.ComputeStats                             `protobuf:"bytes,3,opt,name=compute_stats,json=computeStats,proto3" json:"compute_stats,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
-}
-
-func (x *QueryCohortsResponse) Reset() {
-	*x = QueryCohortsResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryCohortsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryCohortsResponse) ProtoMessage() {}
-
-func (x *QueryCohortsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryCohortsResponse.ProtoReflect.Descriptor instead.
-func (*QueryCohortsResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *QueryCohortsResponse) GetAnalyticQueryResponseType() isQueryCohortsResponse_AnalyticQueryResponseType {
-	if x != nil {
-		return x.AnalyticQueryResponseType
-	}
-	return nil
-}
-
-func (x *QueryCohortsResponse) GetResult() *QueryCohortsResponse_Result {
-	if x != nil {
-		if x, ok := x.AnalyticQueryResponseType.(*QueryCohortsResponse_Result_); ok {
-			return x.Result
-		}
-	}
-	return nil
-}
-
-func (x *QueryCohortsResponse) GetError() string {
-	if x != nil {
-		if x, ok := x.AnalyticQueryResponseType.(*QueryCohortsResponse_Error); ok {
-			return x.Error
-		}
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse) GetComputeStats() *protos.ComputeStats {
-	if x != nil {
-		return x.ComputeStats
-	}
-	return nil
-}
-
-type isQueryCohortsResponse_AnalyticQueryResponseType interface {
-	isQueryCohortsResponse_AnalyticQueryResponseType()
-}
-
-type QueryCohortsResponse_Result_ struct {
-	Result *QueryCohortsResponse_Result `protobuf:"bytes,1,opt,name=result,proto3,oneof"`
-}
-
-type QueryCohortsResponse_Error struct {
-	Error string `protobuf:"bytes,2,opt,name=error,proto3,oneof"`
-}
-
-func (*QueryCohortsResponse_Result_) isQueryCohortsResponse_AnalyticQueryResponseType() {}
-
-func (*QueryCohortsResponse_Error) isQueryCohortsResponse_AnalyticQueryResponseType() {}
-
-type SaveCohortsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Cohort        *Cohort                `protobuf:"bytes,1,opt,name=cohort,proto3" json:"cohort,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SaveCohortsResponse) Reset() {
-	*x = SaveCohortsResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SaveCohortsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SaveCohortsResponse) ProtoMessage() {}
-
-func (x *SaveCohortsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SaveCohortsResponse.ProtoReflect.Descriptor instead.
-func (*SaveCohortsResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *SaveCohortsResponse) GetCohort() *Cohort {
-	if x != nil {
-		return x.Cohort
-	}
-	return nil
-}
-
 type ListFacetsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ProjectId     string                 `protobuf:"bytes,1,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
@@ -1469,7 +1219,7 @@ type ListFacetsRequest struct {
 
 func (x *ListFacetsRequest) Reset() {
 	*x = ListFacetsRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[12]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1481,7 +1231,7 @@ func (x *ListFacetsRequest) String() string {
 func (*ListFacetsRequest) ProtoMessage() {}
 
 func (x *ListFacetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[12]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1494,7 +1244,7 @@ func (x *ListFacetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFacetsRequest.ProtoReflect.Descriptor instead.
 func (*ListFacetsRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{12}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ListFacetsRequest) GetProjectId() string {
@@ -1540,7 +1290,7 @@ type LogFacet struct {
 
 func (x *LogFacet) Reset() {
 	*x = LogFacet{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[13]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1552,7 +1302,7 @@ func (x *LogFacet) String() string {
 func (*LogFacet) ProtoMessage() {}
 
 func (x *LogFacet) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[13]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1565,7 +1315,7 @@ func (x *LogFacet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogFacet.ProtoReflect.Descriptor instead.
 func (*LogFacet) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{13}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *LogFacet) GetName() string {
@@ -1627,7 +1377,7 @@ type ValueBucket struct {
 
 func (x *ValueBucket) Reset() {
 	*x = ValueBucket{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[14]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1639,7 +1389,7 @@ func (x *ValueBucket) String() string {
 func (*ValueBucket) ProtoMessage() {}
 
 func (x *ValueBucket) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[14]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1652,7 +1402,7 @@ func (x *ValueBucket) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValueBucket.ProtoReflect.Descriptor instead.
 func (*ValueBucket) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{14}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ValueBucket) GetBuckets() map[string]int32 {
@@ -1678,7 +1428,7 @@ type ListFacetsResponse struct {
 
 func (x *ListFacetsResponse) Reset() {
 	*x = ListFacetsResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[15]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1690,7 +1440,7 @@ func (x *ListFacetsResponse) String() string {
 func (*ListFacetsResponse) ProtoMessage() {}
 
 func (x *ListFacetsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[15]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1703,7 +1453,7 @@ func (x *ListFacetsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFacetsResponse.ProtoReflect.Descriptor instead.
 func (*ListFacetsResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{15}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ListFacetsResponse) GetFacets() []*LogFacet {
@@ -1729,7 +1479,7 @@ type GetFacetRequest struct {
 
 func (x *GetFacetRequest) Reset() {
 	*x = GetFacetRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[16]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1741,7 +1491,7 @@ func (x *GetFacetRequest) String() string {
 func (*GetFacetRequest) ProtoMessage() {}
 
 func (x *GetFacetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[16]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1754,7 +1504,7 @@ func (x *GetFacetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFacetRequest.ProtoReflect.Descriptor instead.
 func (*GetFacetRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{16}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetFacetRequest) GetProjectId() string {
@@ -1825,7 +1575,7 @@ type GetFacetResponse struct {
 
 func (x *GetFacetResponse) Reset() {
 	*x = GetFacetResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[17]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1837,7 +1587,7 @@ func (x *GetFacetResponse) String() string {
 func (*GetFacetResponse) ProtoMessage() {}
 
 func (x *GetFacetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[17]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1850,7 +1600,7 @@ func (x *GetFacetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetFacetResponse.ProtoReflect.Descriptor instead.
 func (*GetFacetResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{17}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetFacetResponse) GetFacet() *LogFacet {
@@ -1902,7 +1652,7 @@ type LogQueryRequest struct {
 
 func (x *LogQueryRequest) Reset() {
 	*x = LogQueryRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[18]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1914,7 +1664,7 @@ func (x *LogQueryRequest) String() string {
 func (*LogQueryRequest) ProtoMessage() {}
 
 func (x *LogQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[18]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1927,7 +1677,7 @@ func (x *LogQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogQueryRequest.ProtoReflect.Descriptor instead.
 func (*LogQueryRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{18}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *LogQueryRequest) GetProjectOwner() string {
@@ -2033,7 +1783,7 @@ type LogQueryResponse struct {
 
 func (x *LogQueryResponse) Reset() {
 	*x = LogQueryResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[19]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2045,7 +1795,7 @@ func (x *LogQueryResponse) String() string {
 func (*LogQueryResponse) ProtoMessage() {}
 
 func (x *LogQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[19]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2058,7 +1808,7 @@ func (x *LogQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogQueryResponse.ProtoReflect.Descriptor instead.
 func (*LogQueryResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{19}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *LogQueryResponse) GetEntries() []*protos.EventLogEntry {
@@ -2098,7 +1848,7 @@ type QueryLogMetricsResponse struct {
 
 func (x *QueryLogMetricsResponse) Reset() {
 	*x = QueryLogMetricsResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[20]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2110,7 +1860,7 @@ func (x *QueryLogMetricsResponse) String() string {
 func (*QueryLogMetricsResponse) ProtoMessage() {}
 
 func (x *QueryLogMetricsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[20]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2123,7 +1873,7 @@ func (x *QueryLogMetricsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryLogMetricsResponse.ProtoReflect.Descriptor instead.
 func (*QueryLogMetricsResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{20}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *QueryLogMetricsResponse) GetResults() []*QuerySegmentationResponse_Result {
@@ -2148,7 +1898,7 @@ type SQLQuery struct {
 
 func (x *SQLQuery) Reset() {
 	*x = SQLQuery{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[21]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2160,7 +1910,7 @@ func (x *SQLQuery) String() string {
 func (*SQLQuery) ProtoMessage() {}
 
 func (x *SQLQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[21]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2173,7 +1923,7 @@ func (x *SQLQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SQLQuery.ProtoReflect.Descriptor instead.
 func (*SQLQuery) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{21}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SQLQuery) GetSql() string {
@@ -2248,7 +1998,7 @@ type SQLRequest struct {
 
 func (x *SQLRequest) Reset() {
 	*x = SQLRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[22]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2260,7 +2010,7 @@ func (x *SQLRequest) String() string {
 func (*SQLRequest) ProtoMessage() {}
 
 func (x *SQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[22]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2273,7 +2023,7 @@ func (x *SQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SQLRequest.ProtoReflect.Descriptor instead.
 func (*SQLRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{22}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SQLRequest) GetProjectOwner() string {
@@ -2396,7 +2146,7 @@ type SyncExecuteSQLResponse struct {
 
 func (x *SyncExecuteSQLResponse) Reset() {
 	*x = SyncExecuteSQLResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[23]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2408,7 +2158,7 @@ func (x *SyncExecuteSQLResponse) String() string {
 func (*SyncExecuteSQLResponse) ProtoMessage() {}
 
 func (x *SyncExecuteSQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[23]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2421,7 +2171,7 @@ func (x *SyncExecuteSQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncExecuteSQLResponse.ProtoReflect.Descriptor instead.
 func (*SyncExecuteSQLResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{23}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SyncExecuteSQLResponse) GetRuntimeCost() int64 {
@@ -2491,7 +2241,7 @@ type AsyncExecuteSQLResponse struct {
 
 func (x *AsyncExecuteSQLResponse) Reset() {
 	*x = AsyncExecuteSQLResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[24]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2503,7 +2253,7 @@ func (x *AsyncExecuteSQLResponse) String() string {
 func (*AsyncExecuteSQLResponse) ProtoMessage() {}
 
 func (x *AsyncExecuteSQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[24]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2516,7 +2266,7 @@ func (x *AsyncExecuteSQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AsyncExecuteSQLResponse.ProtoReflect.Descriptor instead.
 func (*AsyncExecuteSQLResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{24}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AsyncExecuteSQLResponse) GetQueryId() string {
@@ -2565,7 +2315,7 @@ type SaveSQLRequest struct {
 
 func (x *SaveSQLRequest) Reset() {
 	*x = SaveSQLRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[25]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2577,7 +2327,7 @@ func (x *SaveSQLRequest) String() string {
 func (*SaveSQLRequest) ProtoMessage() {}
 
 func (x *SaveSQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[25]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2590,7 +2340,7 @@ func (x *SaveSQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSQLRequest.ProtoReflect.Descriptor instead.
 func (*SaveSQLRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{25}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *SaveSQLRequest) GetProjectOwner() string {
@@ -2672,7 +2422,7 @@ type ExecutionInfo struct {
 
 func (x *ExecutionInfo) Reset() {
 	*x = ExecutionInfo{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[26]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2684,7 +2434,7 @@ func (x *ExecutionInfo) String() string {
 func (*ExecutionInfo) ProtoMessage() {}
 
 func (x *ExecutionInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[26]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2697,7 +2447,7 @@ func (x *ExecutionInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExecutionInfo.ProtoReflect.Descriptor instead.
 func (*ExecutionInfo) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{26}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ExecutionInfo) GetQueryId() string {
@@ -2810,7 +2560,7 @@ type SaveSQLResponse struct {
 
 func (x *SaveSQLResponse) Reset() {
 	*x = SaveSQLResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[27]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2822,7 +2572,7 @@ func (x *SaveSQLResponse) String() string {
 func (*SaveSQLResponse) ProtoMessage() {}
 
 func (x *SaveSQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[27]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2835,7 +2585,7 @@ func (x *SaveSQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSQLResponse.ProtoReflect.Descriptor instead.
 func (*SaveSQLResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{27}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *SaveSQLResponse) GetQueryId() string {
@@ -2882,7 +2632,7 @@ type ListSQLQueriesRequest struct {
 
 func (x *ListSQLQueriesRequest) Reset() {
 	*x = ListSQLQueriesRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[28]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2894,7 +2644,7 @@ func (x *ListSQLQueriesRequest) String() string {
 func (*ListSQLQueriesRequest) ProtoMessage() {}
 
 func (x *ListSQLQueriesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[28]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2907,7 +2657,7 @@ func (x *ListSQLQueriesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSQLQueriesRequest.ProtoReflect.Descriptor instead.
 func (*ListSQLQueriesRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{28}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *ListSQLQueriesRequest) GetProjectOwner() string {
@@ -2993,7 +2743,7 @@ type ListSQLQueriesResponse struct {
 
 func (x *ListSQLQueriesResponse) Reset() {
 	*x = ListSQLQueriesResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[29]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3005,7 +2755,7 @@ func (x *ListSQLQueriesResponse) String() string {
 func (*ListSQLQueriesResponse) ProtoMessage() {}
 
 func (x *ListSQLQueriesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[29]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3018,7 +2768,7 @@ func (x *ListSQLQueriesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSQLQueriesResponse.ProtoReflect.Descriptor instead.
 func (*ListSQLQueriesResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{29}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *ListSQLQueriesResponse) GetTotal() int32 {
@@ -3050,7 +2800,7 @@ type RerunSQLQueryRequest struct {
 
 func (x *RerunSQLQueryRequest) Reset() {
 	*x = RerunSQLQueryRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[30]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3062,7 +2812,7 @@ func (x *RerunSQLQueryRequest) String() string {
 func (*RerunSQLQueryRequest) ProtoMessage() {}
 
 func (x *RerunSQLQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[30]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3075,7 +2825,7 @@ func (x *RerunSQLQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RerunSQLQueryRequest.ProtoReflect.Descriptor instead.
 func (*RerunSQLQueryRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{30}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RerunSQLQueryRequest) GetProjectOwner() string {
@@ -3137,7 +2887,7 @@ type RerunSQLQueryResponse struct {
 
 func (x *RerunSQLQueryResponse) Reset() {
 	*x = RerunSQLQueryResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[31]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3149,7 +2899,7 @@ func (x *RerunSQLQueryResponse) String() string {
 func (*RerunSQLQueryResponse) ProtoMessage() {}
 
 func (x *RerunSQLQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[31]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3162,7 +2912,7 @@ func (x *RerunSQLQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RerunSQLQueryResponse.ProtoReflect.Descriptor instead.
 func (*RerunSQLQueryResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{31}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *RerunSQLQueryResponse) GetQueueLength() int32 {
@@ -3192,7 +2942,7 @@ type DeleteSQLQueryRequest struct {
 
 func (x *DeleteSQLQueryRequest) Reset() {
 	*x = DeleteSQLQueryRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[32]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3204,7 +2954,7 @@ func (x *DeleteSQLQueryRequest) String() string {
 func (*DeleteSQLQueryRequest) ProtoMessage() {}
 
 func (x *DeleteSQLQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[32]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3217,7 +2967,7 @@ func (x *DeleteSQLQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSQLQueryRequest.ProtoReflect.Descriptor instead.
 func (*DeleteSQLQueryRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{32}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteSQLQueryRequest) GetProjectOwner() string {
@@ -3264,7 +3014,7 @@ type DeleteSQLQueryResponse struct {
 
 func (x *DeleteSQLQueryResponse) Reset() {
 	*x = DeleteSQLQueryResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[33]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3276,7 +3026,7 @@ func (x *DeleteSQLQueryResponse) String() string {
 func (*DeleteSQLQueryResponse) ProtoMessage() {}
 
 func (x *DeleteSQLQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[33]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3289,7 +3039,7 @@ func (x *DeleteSQLQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteSQLQueryResponse.ProtoReflect.Descriptor instead.
 func (*DeleteSQLQueryResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{33}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DeleteSQLQueryResponse) GetEmpty() *emptypb.Empty {
@@ -3312,7 +3062,7 @@ type QuerySQLResultRequest struct {
 
 func (x *QuerySQLResultRequest) Reset() {
 	*x = QuerySQLResultRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[34]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3324,7 +3074,7 @@ func (x *QuerySQLResultRequest) String() string {
 func (*QuerySQLResultRequest) ProtoMessage() {}
 
 func (x *QuerySQLResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[34]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3337,7 +3087,7 @@ func (x *QuerySQLResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySQLResultRequest.ProtoReflect.Descriptor instead.
 func (*QuerySQLResultRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{34}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *QuerySQLResultRequest) GetProjectOwner() string {
@@ -3384,7 +3134,7 @@ type QuerySQLResultResponse struct {
 
 func (x *QuerySQLResultResponse) Reset() {
 	*x = QuerySQLResultResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[35]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3396,7 +3146,7 @@ func (x *QuerySQLResultResponse) String() string {
 func (*QuerySQLResultResponse) ProtoMessage() {}
 
 func (x *QuerySQLResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[35]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3409,7 +3159,7 @@ func (x *QuerySQLResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySQLResultResponse.ProtoReflect.Descriptor instead.
 func (*QuerySQLResultResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{35}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *QuerySQLResultResponse) GetExecutionInfo() *ExecutionInfo {
@@ -3432,7 +3182,7 @@ type GetSQLQueryRequest struct {
 
 func (x *GetSQLQueryRequest) Reset() {
 	*x = GetSQLQueryRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[36]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3444,7 +3194,7 @@ func (x *GetSQLQueryRequest) String() string {
 func (*GetSQLQueryRequest) ProtoMessage() {}
 
 func (x *GetSQLQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[36]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3457,7 +3207,7 @@ func (x *GetSQLQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSQLQueryRequest.ProtoReflect.Descriptor instead.
 func (*GetSQLQueryRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{36}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetSQLQueryRequest) GetProjectOwner() string {
@@ -3508,7 +3258,7 @@ type CancelSQLQueryRequest struct {
 
 func (x *CancelSQLQueryRequest) Reset() {
 	*x = CancelSQLQueryRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[37]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3520,7 +3270,7 @@ func (x *CancelSQLQueryRequest) String() string {
 func (*CancelSQLQueryRequest) ProtoMessage() {}
 
 func (x *CancelSQLQueryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[37]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3533,7 +3283,7 @@ func (x *CancelSQLQueryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelSQLQueryRequest.ProtoReflect.Descriptor instead.
 func (*CancelSQLQueryRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{37}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CancelSQLQueryRequest) GetProjectOwner() string {
@@ -3583,7 +3333,7 @@ type GetSQLQueryResponse struct {
 
 func (x *GetSQLQueryResponse) Reset() {
 	*x = GetSQLQueryResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[38]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3595,7 +3345,7 @@ func (x *GetSQLQueryResponse) String() string {
 func (*GetSQLQueryResponse) ProtoMessage() {}
 
 func (x *GetSQLQueryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[38]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3608,7 +3358,7 @@ func (x *GetSQLQueryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSQLQueryResponse.ProtoReflect.Descriptor instead.
 func (*GetSQLQueryResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{38}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{35}
 }
 
 // Deprecated: Marked as deprecated in service/analytic/protos/analytic_service.proto.
@@ -3649,7 +3399,7 @@ type QueryTablesRequest struct {
 
 func (x *QueryTablesRequest) Reset() {
 	*x = QueryTablesRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[39]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3661,7 +3411,7 @@ func (x *QueryTablesRequest) String() string {
 func (*QueryTablesRequest) ProtoMessage() {}
 
 func (x *QueryTablesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[39]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3674,7 +3424,7 @@ func (x *QueryTablesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTablesRequest.ProtoReflect.Descriptor instead.
 func (*QueryTablesRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{39}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *QueryTablesRequest) GetProjectOwner() string {
@@ -3746,7 +3496,7 @@ type QueryTableRequest struct {
 
 func (x *QueryTableRequest) Reset() {
 	*x = QueryTableRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[40]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3758,7 +3508,7 @@ func (x *QueryTableRequest) String() string {
 func (*QueryTableRequest) ProtoMessage() {}
 
 func (x *QueryTableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[40]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3771,7 +3521,7 @@ func (x *QueryTableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTableRequest.ProtoReflect.Descriptor instead.
 func (*QueryTableRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{40}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *QueryTableRequest) GetProjectOwner() string {
@@ -3821,7 +3571,7 @@ type Table struct {
 
 func (x *Table) Reset() {
 	*x = Table{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[41]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3833,7 +3583,7 @@ func (x *Table) String() string {
 func (*Table) ProtoMessage() {}
 
 func (x *Table) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[41]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3846,7 +3596,7 @@ func (x *Table) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Table.ProtoReflect.Descriptor instead.
 func (*Table) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{41}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Table) GetName() string {
@@ -3887,7 +3637,7 @@ type QueryTablesResponse struct {
 
 func (x *QueryTablesResponse) Reset() {
 	*x = QueryTablesResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[42]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3899,7 +3649,7 @@ func (x *QueryTablesResponse) String() string {
 func (*QueryTablesResponse) ProtoMessage() {}
 
 func (x *QueryTablesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[42]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3912,7 +3662,7 @@ func (x *QueryTablesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTablesResponse.ProtoReflect.Descriptor instead.
 func (*QueryTablesResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{42}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *QueryTablesResponse) GetTables() map[string]*Table {
@@ -3939,7 +3689,7 @@ type QueryTableResponse struct {
 
 func (x *QueryTableResponse) Reset() {
 	*x = QueryTableResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[43]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3951,7 +3701,7 @@ func (x *QueryTableResponse) String() string {
 func (*QueryTableResponse) ProtoMessage() {}
 
 func (x *QueryTableResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[43]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3964,7 +3714,7 @@ func (x *QueryTableResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QueryTableResponse.ProtoReflect.Descriptor instead.
 func (*QueryTableResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{43}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *QueryTableResponse) GetTable() *Table {
@@ -3993,7 +3743,7 @@ type ListTablesRequest struct {
 
 func (x *ListTablesRequest) Reset() {
 	*x = ListTablesRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[44]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4005,7 +3755,7 @@ func (x *ListTablesRequest) String() string {
 func (*ListTablesRequest) ProtoMessage() {}
 
 func (x *ListTablesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[44]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4018,7 +3768,7 @@ func (x *ListTablesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTablesRequest.ProtoReflect.Descriptor instead.
 func (*ListTablesRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{44}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ListTablesRequest) GetProjectOwner() string {
@@ -4059,7 +3809,7 @@ type ListTablesResponse struct {
 
 func (x *ListTablesResponse) Reset() {
 	*x = ListTablesResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[45]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4071,7 +3821,7 @@ func (x *ListTablesResponse) String() string {
 func (*ListTablesResponse) ProtoMessage() {}
 
 func (x *ListTablesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[45]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4084,7 +3834,7 @@ func (x *ListTablesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListTablesResponse.ProtoReflect.Descriptor instead.
 func (*ListTablesResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{45}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ListTablesResponse) GetNames() []string {
@@ -4097,202 +3847,6 @@ func (x *ListTablesResponse) GetNames() []string {
 func (x *ListTablesResponse) GetComputeStats() *protos.ComputeStats {
 	if x != nil {
 		return x.ComputeStats
-	}
-	return nil
-}
-
-type Cohort struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Query         *protos.CohortsQuery   `protobuf:"bytes,3,opt,name=query,proto3" json:"query,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Cohort) Reset() {
-	*x = Cohort{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[46]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Cohort) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Cohort) ProtoMessage() {}
-
-func (x *Cohort) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[46]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Cohort.ProtoReflect.Descriptor instead.
-func (*Cohort) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{46}
-}
-
-func (x *Cohort) GetQuery() *protos.CohortsQuery {
-	if x != nil {
-		return x.Query
-	}
-	return nil
-}
-
-func (x *Cohort) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *Cohort) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
-}
-
-type ListCohortsRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ProjectOwner  string                 `protobuf:"bytes,1,opt,name=project_owner,json=projectOwner,proto3" json:"project_owner,omitempty"`
-	ProjectSlug   string                 `protobuf:"bytes,2,opt,name=project_slug,json=projectSlug,proto3" json:"project_slug,omitempty"`
-	ProjectId     string                 `protobuf:"bytes,3,opt,name=project_id,json=projectId,proto3" json:"project_id,omitempty"`
-	Version       int32                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
-	Limit         int32                  `protobuf:"varint,5,opt,name=limit,proto3" json:"limit,omitempty"`
-	Offset        int32                  `protobuf:"varint,6,opt,name=offset,proto3" json:"offset,omitempty"`
-	SearchQuery   string                 `protobuf:"bytes,7,opt,name=search_query,json=searchQuery,proto3" json:"search_query,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListCohortsRequest) Reset() {
-	*x = ListCohortsRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[47]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListCohortsRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListCohortsRequest) ProtoMessage() {}
-
-func (x *ListCohortsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[47]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListCohortsRequest.ProtoReflect.Descriptor instead.
-func (*ListCohortsRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{47}
-}
-
-func (x *ListCohortsRequest) GetProjectOwner() string {
-	if x != nil {
-		return x.ProjectOwner
-	}
-	return ""
-}
-
-func (x *ListCohortsRequest) GetProjectSlug() string {
-	if x != nil {
-		return x.ProjectSlug
-	}
-	return ""
-}
-
-func (x *ListCohortsRequest) GetProjectId() string {
-	if x != nil {
-		return x.ProjectId
-	}
-	return ""
-}
-
-func (x *ListCohortsRequest) GetVersion() int32 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *ListCohortsRequest) GetLimit() int32 {
-	if x != nil {
-		return x.Limit
-	}
-	return 0
-}
-
-func (x *ListCohortsRequest) GetOffset() int32 {
-	if x != nil {
-		return x.Offset
-	}
-	return 0
-}
-
-func (x *ListCohortsRequest) GetSearchQuery() string {
-	if x != nil {
-		return x.SearchQuery
-	}
-	return ""
-}
-
-type ListCohortsResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Cohorts       []*Cohort              `protobuf:"bytes,1,rep,name=cohorts,proto3" json:"cohorts,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ListCohortsResponse) Reset() {
-	*x = ListCohortsResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[48]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ListCohortsResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ListCohortsResponse) ProtoMessage() {}
-
-func (x *ListCohortsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[48]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ListCohortsResponse.ProtoReflect.Descriptor instead.
-func (*ListCohortsResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{48}
-}
-
-func (x *ListCohortsResponse) GetCohorts() []*Cohort {
-	if x != nil {
-		return x.Cohorts
 	}
 	return nil
 }
@@ -4310,7 +3864,7 @@ type QuerySQLExecutionDetailRequest struct {
 
 func (x *QuerySQLExecutionDetailRequest) Reset() {
 	*x = QuerySQLExecutionDetailRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[49]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4322,7 +3876,7 @@ func (x *QuerySQLExecutionDetailRequest) String() string {
 func (*QuerySQLExecutionDetailRequest) ProtoMessage() {}
 
 func (x *QuerySQLExecutionDetailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[49]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4335,7 +3889,7 @@ func (x *QuerySQLExecutionDetailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySQLExecutionDetailRequest.ProtoReflect.Descriptor instead.
 func (*QuerySQLExecutionDetailRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{49}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *QuerySQLExecutionDetailRequest) GetProjectOwner() string {
@@ -4382,7 +3936,7 @@ type QuerySQLExecutionDetailResponse struct {
 
 func (x *QuerySQLExecutionDetailResponse) Reset() {
 	*x = QuerySQLExecutionDetailResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[50]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4394,7 +3948,7 @@ func (x *QuerySQLExecutionDetailResponse) String() string {
 func (*QuerySQLExecutionDetailResponse) ProtoMessage() {}
 
 func (x *QuerySQLExecutionDetailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[50]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4407,7 +3961,7 @@ func (x *QuerySQLExecutionDetailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuerySQLExecutionDetailResponse.ProtoReflect.Descriptor instead.
 func (*QuerySQLExecutionDetailResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{50}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *QuerySQLExecutionDetailResponse) GetComputeStats() *protos.ComputeStats {
@@ -4430,7 +3984,7 @@ type ViewRefreshSettings struct {
 
 func (x *ViewRefreshSettings) Reset() {
 	*x = ViewRefreshSettings{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[51]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4442,7 +3996,7 @@ func (x *ViewRefreshSettings) String() string {
 func (*ViewRefreshSettings) ProtoMessage() {}
 
 func (x *ViewRefreshSettings) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[51]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4455,7 +4009,7 @@ func (x *ViewRefreshSettings) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ViewRefreshSettings.ProtoReflect.Descriptor instead.
 func (*ViewRefreshSettings) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{51}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *ViewRefreshSettings) GetRefreshInterval() string {
@@ -4507,7 +4061,7 @@ type SaveRefreshableMaterializedViewRequest struct {
 
 func (x *SaveRefreshableMaterializedViewRequest) Reset() {
 	*x = SaveRefreshableMaterializedViewRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[52]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4519,7 +4073,7 @@ func (x *SaveRefreshableMaterializedViewRequest) String() string {
 func (*SaveRefreshableMaterializedViewRequest) ProtoMessage() {}
 
 func (x *SaveRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[52]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4532,7 +4086,7 @@ func (x *SaveRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SaveRefreshableMaterializedViewRequest.ProtoReflect.Descriptor instead.
 func (*SaveRefreshableMaterializedViewRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{52}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *SaveRefreshableMaterializedViewRequest) GetProjectOwner() string {
@@ -4587,7 +4141,7 @@ type SaveRefreshableMaterializedViewResponse struct {
 
 func (x *SaveRefreshableMaterializedViewResponse) Reset() {
 	*x = SaveRefreshableMaterializedViewResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[53]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4599,7 +4153,7 @@ func (x *SaveRefreshableMaterializedViewResponse) String() string {
 func (*SaveRefreshableMaterializedViewResponse) ProtoMessage() {}
 
 func (x *SaveRefreshableMaterializedViewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[53]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4612,7 +4166,7 @@ func (x *SaveRefreshableMaterializedViewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SaveRefreshableMaterializedViewResponse.ProtoReflect.Descriptor instead.
 func (*SaveRefreshableMaterializedViewResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{53}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *SaveRefreshableMaterializedViewResponse) GetName() string {
@@ -4640,7 +4194,7 @@ type ListRefreshableMaterializedViewRequest struct {
 
 func (x *ListRefreshableMaterializedViewRequest) Reset() {
 	*x = ListRefreshableMaterializedViewRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[54]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4652,7 +4206,7 @@ func (x *ListRefreshableMaterializedViewRequest) String() string {
 func (*ListRefreshableMaterializedViewRequest) ProtoMessage() {}
 
 func (x *ListRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[54]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4665,7 +4219,7 @@ func (x *ListRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListRefreshableMaterializedViewRequest.ProtoReflect.Descriptor instead.
 func (*ListRefreshableMaterializedViewRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{54}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ListRefreshableMaterializedViewRequest) GetProjectOwner() string {
@@ -4699,7 +4253,7 @@ type ListRefreshableMaterializedViewResponse struct {
 
 func (x *ListRefreshableMaterializedViewResponse) Reset() {
 	*x = ListRefreshableMaterializedViewResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[55]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4711,7 +4265,7 @@ func (x *ListRefreshableMaterializedViewResponse) String() string {
 func (*ListRefreshableMaterializedViewResponse) ProtoMessage() {}
 
 func (x *ListRefreshableMaterializedViewResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[55]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4724,7 +4278,7 @@ func (x *ListRefreshableMaterializedViewResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListRefreshableMaterializedViewResponse.ProtoReflect.Descriptor instead.
 func (*ListRefreshableMaterializedViewResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{55}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListRefreshableMaterializedViewResponse) GetTotal() int64 {
@@ -4753,7 +4307,7 @@ type GetRefreshableMaterializedViewStatusRequest struct {
 
 func (x *GetRefreshableMaterializedViewStatusRequest) Reset() {
 	*x = GetRefreshableMaterializedViewStatusRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[56]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4765,7 +4319,7 @@ func (x *GetRefreshableMaterializedViewStatusRequest) String() string {
 func (*GetRefreshableMaterializedViewStatusRequest) ProtoMessage() {}
 
 func (x *GetRefreshableMaterializedViewStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[56]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4778,7 +4332,7 @@ func (x *GetRefreshableMaterializedViewStatusRequest) ProtoReflect() protoreflec
 
 // Deprecated: Use GetRefreshableMaterializedViewStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetRefreshableMaterializedViewStatusRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{56}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetRefreshableMaterializedViewStatusRequest) GetProjectOwner() string {
@@ -4832,7 +4386,7 @@ type GetRefreshableMaterializedViewStatusResponse struct {
 
 func (x *GetRefreshableMaterializedViewStatusResponse) Reset() {
 	*x = GetRefreshableMaterializedViewStatusResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[57]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4844,7 +4398,7 @@ func (x *GetRefreshableMaterializedViewStatusResponse) String() string {
 func (*GetRefreshableMaterializedViewStatusResponse) ProtoMessage() {}
 
 func (x *GetRefreshableMaterializedViewStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[57]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4857,7 +4411,7 @@ func (x *GetRefreshableMaterializedViewStatusResponse) ProtoReflect() protorefle
 
 // Deprecated: Use GetRefreshableMaterializedViewStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetRefreshableMaterializedViewStatusResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{57}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetRefreshableMaterializedViewStatusResponse) GetName() string {
@@ -4977,7 +4531,7 @@ type DeleteRefreshableMaterializedViewRequest struct {
 
 func (x *DeleteRefreshableMaterializedViewRequest) Reset() {
 	*x = DeleteRefreshableMaterializedViewRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[58]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4989,7 +4543,7 @@ func (x *DeleteRefreshableMaterializedViewRequest) String() string {
 func (*DeleteRefreshableMaterializedViewRequest) ProtoMessage() {}
 
 func (x *DeleteRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[58]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5002,7 +4556,7 @@ func (x *DeleteRefreshableMaterializedViewRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use DeleteRefreshableMaterializedViewRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRefreshableMaterializedViewRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{58}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *DeleteRefreshableMaterializedViewRequest) GetProjectOwner() string {
@@ -5043,7 +4597,7 @@ type SaveSharingSQLRequest struct {
 
 func (x *SaveSharingSQLRequest) Reset() {
 	*x = SaveSharingSQLRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[59]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5055,7 +4609,7 @@ func (x *SaveSharingSQLRequest) String() string {
 func (*SaveSharingSQLRequest) ProtoMessage() {}
 
 func (x *SaveSharingSQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[59]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5068,7 +4622,7 @@ func (x *SaveSharingSQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSharingSQLRequest.ProtoReflect.Descriptor instead.
 func (*SaveSharingSQLRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{59}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SaveSharingSQLRequest) GetQueryId() string {
@@ -5098,7 +4652,7 @@ type SaveSharingSQLResponse struct {
 
 func (x *SaveSharingSQLResponse) Reset() {
 	*x = SaveSharingSQLResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[60]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5110,7 +4664,7 @@ func (x *SaveSharingSQLResponse) String() string {
 func (*SaveSharingSQLResponse) ProtoMessage() {}
 
 func (x *SaveSharingSQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[60]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5123,7 +4677,7 @@ func (x *SaveSharingSQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveSharingSQLResponse.ProtoReflect.Descriptor instead.
 func (*SaveSharingSQLResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{60}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *SaveSharingSQLResponse) GetSharingId() string {
@@ -5170,7 +4724,7 @@ type GetSharingSQLRequest struct {
 
 func (x *GetSharingSQLRequest) Reset() {
 	*x = GetSharingSQLRequest{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[61]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5182,7 +4736,7 @@ func (x *GetSharingSQLRequest) String() string {
 func (*GetSharingSQLRequest) ProtoMessage() {}
 
 func (x *GetSharingSQLRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[61]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5195,7 +4749,7 @@ func (x *GetSharingSQLRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharingSQLRequest.ProtoReflect.Descriptor instead.
 func (*GetSharingSQLRequest) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{61}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetSharingSQLRequest) GetId() string {
@@ -5215,7 +4769,7 @@ type GetSharingSQLResponse struct {
 
 func (x *GetSharingSQLResponse) Reset() {
 	*x = GetSharingSQLResponse{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[62]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5227,7 +4781,7 @@ func (x *GetSharingSQLResponse) String() string {
 func (*GetSharingSQLResponse) ProtoMessage() {}
 
 func (x *GetSharingSQLResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[62]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5240,7 +4794,7 @@ func (x *GetSharingSQLResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharingSQLResponse.ProtoReflect.Descriptor instead.
 func (*GetSharingSQLResponse) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{62}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetSharingSQLResponse) GetQuery() *GetSharingSQLResponse_Query {
@@ -5268,7 +4822,7 @@ type GetEventPropertyValuesResponse_EventPropertyValue struct {
 
 func (x *GetEventPropertyValuesResponse_EventPropertyValue) Reset() {
 	*x = GetEventPropertyValuesResponse_EventPropertyValue{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[63]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5280,7 +4834,7 @@ func (x *GetEventPropertyValuesResponse_EventPropertyValue) String() string {
 func (*GetEventPropertyValuesResponse_EventPropertyValue) ProtoMessage() {}
 
 func (x *GetEventPropertyValuesResponse_EventPropertyValue) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[63]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5334,7 +4888,7 @@ type QuerySegmentationResponse_Result struct {
 
 func (x *QuerySegmentationResponse_Result) Reset() {
 	*x = QuerySegmentationResponse_Result{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[64]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5346,7 +4900,7 @@ func (x *QuerySegmentationResponse_Result) String() string {
 func (*QuerySegmentationResponse_Result) ProtoMessage() {}
 
 func (x *QuerySegmentationResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[64]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5433,210 +4987,6 @@ func (*QuerySegmentationResponse_Result_Matrix) isQuerySegmentationResponse_Resu
 func (*QuerySegmentationResponse_Result_Error) isQuerySegmentationResponse_Result_AnalyticQueryResponseType() {
 }
 
-type CohortsRequest_Sort struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Field         string                 `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
-	Desc          bool                   `protobuf:"varint,2,opt,name=desc,proto3" json:"desc,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CohortsRequest_Sort) Reset() {
-	*x = CohortsRequest_Sort{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[65]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CohortsRequest_Sort) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CohortsRequest_Sort) ProtoMessage() {}
-
-func (x *CohortsRequest_Sort) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[65]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CohortsRequest_Sort.ProtoReflect.Descriptor instead.
-func (*CohortsRequest_Sort) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{9, 0}
-}
-
-func (x *CohortsRequest_Sort) GetField() string {
-	if x != nil {
-		return x.Field
-	}
-	return ""
-}
-
-func (x *CohortsRequest_Sort) GetDesc() bool {
-	if x != nil {
-		return x.Desc
-	}
-	return false
-}
-
-type QueryCohortsResponse_User struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DistinctId    string                 `protobuf:"bytes,1,opt,name=distinct_id,json=distinctId,proto3" json:"distinct_id,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	Chain         string                 `protobuf:"bytes,3,opt,name=chain,proto3" json:"chain,omitempty"`
-	Total         int32                  `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *QueryCohortsResponse_User) Reset() {
-	*x = QueryCohortsResponse_User{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[66]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryCohortsResponse_User) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryCohortsResponse_User) ProtoMessage() {}
-
-func (x *QueryCohortsResponse_User) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[66]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryCohortsResponse_User.ProtoReflect.Descriptor instead.
-func (*QueryCohortsResponse_User) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{10, 0}
-}
-
-func (x *QueryCohortsResponse_User) GetDistinctId() string {
-	if x != nil {
-		return x.DistinctId
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse_User) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
-}
-
-func (x *QueryCohortsResponse_User) GetChain() string {
-	if x != nil {
-		return x.Chain
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse_User) GetTotal() int32 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-type QueryCohortsResponse_Result struct {
-	state          protoimpl.MessageState                `protogen:"open.v1"`
-	Name           string                                `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
-	DisplayName    string                                `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	Total          int32                                 `protobuf:"varint,4,opt,name=total,proto3" json:"total,omitempty"`
-	Values         []string                              `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty"`
-	ExecuteCommand string                                `protobuf:"bytes,5,opt,name=execute_command,json=executeCommand,proto3" json:"execute_command,omitempty"`
-	Users          map[string]*QueryCohortsResponse_User `protobuf:"bytes,6,rep,name=users,proto3" json:"users,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *QueryCohortsResponse_Result) Reset() {
-	*x = QueryCohortsResponse_Result{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[67]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *QueryCohortsResponse_Result) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*QueryCohortsResponse_Result) ProtoMessage() {}
-
-func (x *QueryCohortsResponse_Result) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[67]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use QueryCohortsResponse_Result.ProtoReflect.Descriptor instead.
-func (*QueryCohortsResponse_Result) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{10, 1}
-}
-
-func (x *QueryCohortsResponse_Result) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse_Result) GetDisplayName() string {
-	if x != nil {
-		return x.DisplayName
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse_Result) GetTotal() int32 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *QueryCohortsResponse_Result) GetValues() []string {
-	if x != nil {
-		return x.Values
-	}
-	return nil
-}
-
-func (x *QueryCohortsResponse_Result) GetExecuteCommand() string {
-	if x != nil {
-		return x.ExecuteCommand
-	}
-	return ""
-}
-
-func (x *QueryCohortsResponse_Result) GetUsers() map[string]*QueryCohortsResponse_User {
-	if x != nil {
-		return x.Users
-	}
-	return nil
-}
-
 type LogQueryRequest_Sort struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Field         string                 `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
@@ -5647,7 +4997,7 @@ type LogQueryRequest_Sort struct {
 
 func (x *LogQueryRequest_Sort) Reset() {
 	*x = LogQueryRequest_Sort{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[70]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5659,7 +5009,7 @@ func (x *LogQueryRequest_Sort) String() string {
 func (*LogQueryRequest_Sort) ProtoMessage() {}
 
 func (x *LogQueryRequest_Sort) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[70]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5672,7 +5022,7 @@ func (x *LogQueryRequest_Sort) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogQueryRequest_Sort.ProtoReflect.Descriptor instead.
 func (*LogQueryRequest_Sort) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{18, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{15, 0}
 }
 
 func (x *LogQueryRequest_Sort) GetField() string {
@@ -5700,7 +5050,7 @@ type LogQueryRequest_Filter struct {
 
 func (x *LogQueryRequest_Filter) Reset() {
 	*x = LogQueryRequest_Filter{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[71]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5712,7 +5062,7 @@ func (x *LogQueryRequest_Filter) String() string {
 func (*LogQueryRequest_Filter) ProtoMessage() {}
 
 func (x *LogQueryRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[71]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5725,7 +5075,7 @@ func (x *LogQueryRequest_Filter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LogQueryRequest_Filter.ProtoReflect.Descriptor instead.
 func (*LogQueryRequest_Filter) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{18, 1}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{15, 1}
 }
 
 func (x *LogQueryRequest_Filter) GetField() string {
@@ -5762,7 +5112,7 @@ type ListSQLQueriesRequest_Option struct {
 
 func (x *ListSQLQueriesRequest_Option) Reset() {
 	*x = ListSQLQueriesRequest_Option{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[72]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5774,7 +5124,7 @@ func (x *ListSQLQueriesRequest_Option) String() string {
 func (*ListSQLQueriesRequest_Option) ProtoMessage() {}
 
 func (x *ListSQLQueriesRequest_Option) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[72]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5787,7 +5137,7 @@ func (x *ListSQLQueriesRequest_Option) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSQLQueriesRequest_Option.ProtoReflect.Descriptor instead.
 func (*ListSQLQueriesRequest_Option) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{28, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{25, 0}
 }
 
 func (x *ListSQLQueriesRequest_Option) GetIncludeExecutionResult() bool {
@@ -5839,7 +5189,7 @@ type ListSQLQueriesResponse_Query struct {
 
 func (x *ListSQLQueriesResponse_Query) Reset() {
 	*x = ListSQLQueriesResponse_Query{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[73]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5851,7 +5201,7 @@ func (x *ListSQLQueriesResponse_Query) String() string {
 func (*ListSQLQueriesResponse_Query) ProtoMessage() {}
 
 func (x *ListSQLQueriesResponse_Query) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[73]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5864,7 +5214,7 @@ func (x *ListSQLQueriesResponse_Query) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSQLQueriesResponse_Query.ProtoReflect.Descriptor instead.
 func (*ListSQLQueriesResponse_Query) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{29, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{26, 0}
 }
 
 // Deprecated: Marked as deprecated in service/analytic/protos/analytic_service.proto.
@@ -5915,7 +5265,7 @@ type Table_Column struct {
 
 func (x *Table_Column) Reset() {
 	*x = Table_Column{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[74]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5927,7 +5277,7 @@ func (x *Table_Column) String() string {
 func (*Table_Column) ProtoMessage() {}
 
 func (x *Table_Column) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[74]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5940,7 +5290,7 @@ func (x *Table_Column) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Table_Column.ProtoReflect.Descriptor instead.
 func (*Table_Column) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{41, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{38, 0}
 }
 
 func (x *Table_Column) GetName() string {
@@ -5981,7 +5331,7 @@ type ListRefreshableMaterializedViewResponse_RefreshableMaterializedView struct 
 
 func (x *ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) Reset() {
 	*x = ListRefreshableMaterializedViewResponse_RefreshableMaterializedView{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[77]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5993,7 +5343,7 @@ func (x *ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) St
 func (*ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) ProtoMessage() {}
 
 func (x *ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[77]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6006,7 +5356,7 @@ func (x *ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) Pr
 
 // Deprecated: Use ListRefreshableMaterializedViewResponse_RefreshableMaterializedView.ProtoReflect.Descriptor instead.
 func (*ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{55, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{49, 0}
 }
 
 func (x *ListRefreshableMaterializedViewResponse_RefreshableMaterializedView) GetName() string {
@@ -6034,7 +5384,7 @@ type GetSharingSQLResponse_Query struct {
 
 func (x *GetSharingSQLResponse_Query) Reset() {
 	*x = GetSharingSQLResponse_Query{}
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[78]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6046,7 +5396,7 @@ func (x *GetSharingSQLResponse_Query) String() string {
 func (*GetSharingSQLResponse_Query) ProtoMessage() {}
 
 func (x *GetSharingSQLResponse_Query) ProtoReflect() protoreflect.Message {
-	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[78]
+	mi := &file_service_analytic_protos_analytic_service_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6059,7 +5409,7 @@ func (x *GetSharingSQLResponse_Query) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetSharingSQLResponse_Query.ProtoReflect.Descriptor instead.
 func (*GetSharingSQLResponse_Query) Descriptor() ([]byte, []int) {
-	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{62, 0}
+	return file_service_analytic_protos_analytic_service_proto_rawDescGZIP(), []int{56, 0}
 }
 
 func (x *GetSharingSQLResponse_Query) GetSqlQuery() *SQLQuery {
@@ -6163,49 +5513,7 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\x02id\x18\x04 \x01(\tR\x02id\x129\n" +
 	"\rcompute_stats\x18\x05 \x01(\v2\x14.common.ComputeStatsR\fcomputeStats\x12\x14\n" +
 	"\x05color\x18\x06 \x01(\tR\x05colorB\x1e\n" +
-	"\x1canalytic_query_response_type\"\xb6\x03\n" +
-	"\x0eCohortsRequest\x123\n" +
-	"\rproject_owner\x18\x01 \x01(\tB\x0e\x92A\v\xca>\b\xfa\x02\x05ownerR\fprojectOwner\x120\n" +
-	"\fproject_slug\x18\x02 \x01(\tB\r\x92A\n" +
-	"\xca>\a\xfa\x02\x04slugR\vprojectSlug\x12\x1d\n" +
-	"\n" +
-	"project_id\x18\x03 \x01(\tR\tprojectId\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x05R\aversion\x12*\n" +
-	"\x05query\x18\t \x01(\v2\x14.common.CohortsQueryR\x05query\x12\x16\n" +
-	"\x06offset\x18\v \x01(\x05R\x06offset\x12\x14\n" +
-	"\x05limit\x18\f \x01(\x05R\x05limit\x12?\n" +
-	"\asorting\x18\r \x01(\v2%.analytic_service.CohortsRequest.SortR\asorting\x12!\n" +
-	"\fsearch_query\x18\x0e \x01(\tR\vsearchQuery\x12\x14\n" +
-	"\x05debug\x18\n" +
-	" \x01(\bR\x05debug\x1a0\n" +
-	"\x04Sort\x12\x14\n" +
-	"\x05field\x18\x01 \x01(\tR\x05field\x12\x12\n" +
-	"\x04desc\x18\x02 \x01(\bR\x04desc\"\xb3\x05\n" +
-	"\x14QueryCohortsResponse\x12G\n" +
-	"\x06result\x18\x01 \x01(\v2-.analytic_service.QueryCohortsResponse.ResultH\x00R\x06result\x12\x16\n" +
-	"\x05error\x18\x02 \x01(\tH\x00R\x05error\x129\n" +
-	"\rcompute_stats\x18\x03 \x01(\v2\x14.common.ComputeStatsR\fcomputeStats\x1a\x8e\x01\n" +
-	"\x04User\x12\x1f\n" +
-	"\vdistinct_id\x18\x01 \x01(\tR\n" +
-	"distinctId\x129\n" +
-	"\n" +
-	"updated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x14\n" +
-	"\x05chain\x18\x03 \x01(\tR\x05chain\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x05R\x05total\x1a\xcd\x02\n" +
-	"\x06Result\x12\x12\n" +
-	"\x04name\x18\x01 \x01(\tR\x04name\x12!\n" +
-	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x14\n" +
-	"\x05total\x18\x04 \x01(\x05R\x05total\x12\x16\n" +
-	"\x06values\x18\x03 \x03(\tR\x06values\x12'\n" +
-	"\x0fexecute_command\x18\x05 \x01(\tR\x0eexecuteCommand\x12N\n" +
-	"\x05users\x18\x06 \x03(\v28.analytic_service.QueryCohortsResponse.Result.UsersEntryR\x05users\x1ae\n" +
-	"\n" +
-	"UsersEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12A\n" +
-	"\x05value\x18\x02 \x01(\v2+.analytic_service.QueryCohortsResponse.UserR\x05value:\x028\x01B\x1e\n" +
-	"\x1canalytic_query_response_type\"G\n" +
-	"\x13SaveCohortsResponse\x120\n" +
-	"\x06cohort\x18\x01 \x01(\v2\x18.analytic_service.CohortR\x06cohort\"\xb3\x01\n" +
+	"\x1canalytic_query_response_type\"\xb3\x01\n" +
 	"\x11ListFacetsRequest\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tR\tprojectId\x12\x18\n" +
@@ -6537,25 +5845,7 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\aversion\x18\x04 \x01(\x05R\aversion\"e\n" +
 	"\x12ListTablesResponse\x12\x14\n" +
 	"\x05names\x18\x01 \x03(\tR\x05names\x129\n" +
-	"\rcompute_stats\x18\x02 \x01(\v2\x14.common.ComputeStatsR\fcomputeStats\"\xaa\x01\n" +
-	"\x06Cohort\x12*\n" +
-	"\x05query\x18\x03 \x01(\v2\x14.common.CohortsQueryR\x05query\x129\n" +
-	"\n" +
-	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
-	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x85\x02\n" +
-	"\x12ListCohortsRequest\x123\n" +
-	"\rproject_owner\x18\x01 \x01(\tB\x0e\x92A\v\xca>\b\xfa\x02\x05ownerR\fprojectOwner\x120\n" +
-	"\fproject_slug\x18\x02 \x01(\tB\r\x92A\n" +
-	"\xca>\a\xfa\x02\x04slugR\vprojectSlug\x12\x1d\n" +
-	"\n" +
-	"project_id\x18\x03 \x01(\tR\tprojectId\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x05R\aversion\x12\x14\n" +
-	"\x05limit\x18\x05 \x01(\x05R\x05limit\x12\x16\n" +
-	"\x06offset\x18\x06 \x01(\x05R\x06offset\x12!\n" +
-	"\fsearch_query\x18\a \x01(\tR\vsearchQuery\"I\n" +
-	"\x13ListCohortsResponse\x122\n" +
-	"\acohorts\x18\x01 \x03(\v2\x18.analytic_service.CohortR\acohorts\"\xe3\x01\n" +
+	"\rcompute_stats\x18\x02 \x01(\v2\x14.common.ComputeStatsR\fcomputeStats\"\xe3\x01\n" +
 	"\x1eQuerySQLExecutionDetailRequest\x123\n" +
 	"\rproject_owner\x18\x01 \x01(\tB\x0e\x92A\v\xca>\b\xfa\x02\x05ownerR\fprojectOwner\x120\n" +
 	"\fproject_slug\x18\x02 \x01(\tB\r\x92A\n" +
@@ -6698,7 +5988,7 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\aRUNNING\x10\x01\x12\f\n" +
 	"\bFINISHED\x10\x02\x12\n" +
 	"\n" +
-	"\x06KILLED\x10\x032\xa95\n" +
+	"\x06KILLED\x10\x032\xea-\n" +
 	"\x0fAnalyticService\x12\x9e\x02\n" +
 	"\x11QuerySegmentation\x12%.analytic_service.SegmentationRequest\x1a+.analytic_service.QuerySegmentationResponse\"\xb4\x01\x82\xb5\x18 \n" +
 	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
@@ -6707,16 +5997,7 @@ const file_service_analytic_protos_analytic_service_proto_rawDesc = "" +
 	"\tGetEvents\x12\".analytic_service.GetEventsRequest\x1a#.analytic_service.GetEventsResponse\"F\x92A\x00\x92\xb5\x18\x10\n" +
 	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02\x1a\x12\x18/api/v1/analytics/events\x12\xcf\x01\n" +
 	"\x16GetEventPropertyValues\x12/.analytic_service.GetEventPropertyValuesRequest\x1a0.analytic_service.GetEventPropertyValuesResponse\"R\x92\xb5\x18\x10\n" +
-	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02)\x12'/api/v1/analytics/event/property/values\x12\x85\x02\n" +
-	"\fQueryCohorts\x12 .analytic_service.CohortsRequest\x1a&.analytic_service.QueryCohortsResponse\"\xaa\x01\x82\xb5\x18 \n" +
-	"\rapi_eventlogs\x12\x0fwebui_eventlogs\x92\xb5\x18\x10\n" +
-	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02]:\x01*Z=:\x01*\"8/api/v1/analytics/{project_owner}/{project_slug}/cohorts\"\x19/api/v1/analytics/cohorts\x12\xe8\x01\n" +
-	"\vSaveCohorts\x12 .analytic_service.CohortsRequest\x1a%.analytic_service.SaveCohortsResponse\"\x8f\x01\x92\xb5\x18\x0f\n" +
-	"\rproject:write\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02g:\x01*ZB:\x01*\"=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/save\"\x1e/api/v1/analytics/cohorts/save\x12\xe7\x01\n" +
-	"\vListCohorts\x12$.analytic_service.ListCohortsRequest\x1a%.analytic_service.ListCohortsResponse\"\x8a\x01\x92\xb5\x18\x10\n" +
-	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02aZ?\x12=/api/v1/analytics/{project_owner}/{project_slug}/cohorts/list\x12\x1e/api/v1/analytics/cohorts/list\x12\xdf\x01\n" +
-	"\rDeleteCohorts\x12 .analytic_service.CohortsRequest\x1a\x16.google.protobuf.Empty\"\x93\x01\x92\xb5\x18\x0f\n" +
-	"\rproject:write\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02k:\x01*ZD:\x01*\"?/api/v1/analytics/{project_owner}/{project_slug}/cohorts/delete\" /api/v1/analytics/cohorts/delete\x12\xed\x03\n" +
+	"\fproject:read\x18\x01\xfa\xd2\xe4\x93\x02\t\x12\aPREVIEW\x82\xd3\xe4\x93\x02)\x12'/api/v1/analytics/event/property/values\x12\xed\x03\n" +
 	"\n" +
 	"ExecuteSQL\x12\x1c.analytic_service.SQLRequest\x1a(.analytic_service.SyncExecuteSQLResponse\"\x96\x03\x92AN\"L\n" +
 	"\x1afind more information here\x12.https://docs.sentio.xyz/reference/data#sql-api\x82\xb5\x18\xe5\x01\n" +
@@ -6813,7 +6094,7 @@ func file_service_analytic_protos_analytic_service_proto_rawDescGZIP() []byte {
 }
 
 var file_service_analytic_protos_analytic_service_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
-var file_service_analytic_protos_analytic_service_proto_msgTypes = make([]protoimpl.MessageInfo, 79)
+var file_service_analytic_protos_analytic_service_proto_msgTypes = make([]protoimpl.MessageInfo, 69)
 var file_service_analytic_protos_analytic_service_proto_goTypes = []any{
 	(FacetType)(0),                                            // 0: analytic_service.FacetType
 	(SQLGrammarVersion)(0),                                    // 1: analytic_service.SQLGrammarVersion
@@ -6833,265 +6114,234 @@ var file_service_analytic_protos_analytic_service_proto_goTypes = []any{
 	(*SegmentationRequest)(nil),                               // 15: analytic_service.SegmentationRequest
 	(*InternalSegmentationRequest)(nil),                       // 16: analytic_service.InternalSegmentationRequest
 	(*QuerySegmentationResponse)(nil),                         // 17: analytic_service.QuerySegmentationResponse
-	(*CohortsRequest)(nil),                                    // 18: analytic_service.CohortsRequest
-	(*QueryCohortsResponse)(nil),                              // 19: analytic_service.QueryCohortsResponse
-	(*SaveCohortsResponse)(nil),                               // 20: analytic_service.SaveCohortsResponse
-	(*ListFacetsRequest)(nil),                                 // 21: analytic_service.ListFacetsRequest
-	(*LogFacet)(nil),                                          // 22: analytic_service.LogFacet
-	(*ValueBucket)(nil),                                       // 23: analytic_service.ValueBucket
-	(*ListFacetsResponse)(nil),                                // 24: analytic_service.ListFacetsResponse
-	(*GetFacetRequest)(nil),                                   // 25: analytic_service.GetFacetRequest
-	(*GetFacetResponse)(nil),                                  // 26: analytic_service.GetFacetResponse
-	(*LogQueryRequest)(nil),                                   // 27: analytic_service.LogQueryRequest
-	(*LogQueryResponse)(nil),                                  // 28: analytic_service.LogQueryResponse
-	(*QueryLogMetricsResponse)(nil),                           // 29: analytic_service.QueryLogMetricsResponse
-	(*SQLQuery)(nil),                                          // 30: analytic_service.SQLQuery
-	(*SQLRequest)(nil),                                        // 31: analytic_service.SQLRequest
-	(*SyncExecuteSQLResponse)(nil),                            // 32: analytic_service.SyncExecuteSQLResponse
-	(*AsyncExecuteSQLResponse)(nil),                           // 33: analytic_service.AsyncExecuteSQLResponse
-	(*SaveSQLRequest)(nil),                                    // 34: analytic_service.SaveSQLRequest
-	(*ExecutionInfo)(nil),                                     // 35: analytic_service.ExecutionInfo
-	(*SaveSQLResponse)(nil),                                   // 36: analytic_service.SaveSQLResponse
-	(*ListSQLQueriesRequest)(nil),                             // 37: analytic_service.ListSQLQueriesRequest
-	(*ListSQLQueriesResponse)(nil),                            // 38: analytic_service.ListSQLQueriesResponse
-	(*RerunSQLQueryRequest)(nil),                              // 39: analytic_service.RerunSQLQueryRequest
-	(*RerunSQLQueryResponse)(nil),                             // 40: analytic_service.RerunSQLQueryResponse
-	(*DeleteSQLQueryRequest)(nil),                             // 41: analytic_service.DeleteSQLQueryRequest
-	(*DeleteSQLQueryResponse)(nil),                            // 42: analytic_service.DeleteSQLQueryResponse
-	(*QuerySQLResultRequest)(nil),                             // 43: analytic_service.QuerySQLResultRequest
-	(*QuerySQLResultResponse)(nil),                            // 44: analytic_service.QuerySQLResultResponse
-	(*GetSQLQueryRequest)(nil),                                // 45: analytic_service.GetSQLQueryRequest
-	(*CancelSQLQueryRequest)(nil),                             // 46: analytic_service.CancelSQLQueryRequest
-	(*GetSQLQueryResponse)(nil),                               // 47: analytic_service.GetSQLQueryResponse
-	(*QueryTablesRequest)(nil),                                // 48: analytic_service.QueryTablesRequest
-	(*QueryTableRequest)(nil),                                 // 49: analytic_service.QueryTableRequest
-	(*Table)(nil),                                             // 50: analytic_service.Table
-	(*QueryTablesResponse)(nil),                               // 51: analytic_service.QueryTablesResponse
-	(*QueryTableResponse)(nil),                                // 52: analytic_service.QueryTableResponse
-	(*ListTablesRequest)(nil),                                 // 53: analytic_service.ListTablesRequest
-	(*ListTablesResponse)(nil),                                // 54: analytic_service.ListTablesResponse
-	(*Cohort)(nil),                                            // 55: analytic_service.Cohort
-	(*ListCohortsRequest)(nil),                                // 56: analytic_service.ListCohortsRequest
-	(*ListCohortsResponse)(nil),                               // 57: analytic_service.ListCohortsResponse
-	(*QuerySQLExecutionDetailRequest)(nil),                    // 58: analytic_service.QuerySQLExecutionDetailRequest
-	(*QuerySQLExecutionDetailResponse)(nil),                   // 59: analytic_service.QuerySQLExecutionDetailResponse
-	(*ViewRefreshSettings)(nil),                               // 60: analytic_service.ViewRefreshSettings
-	(*SaveRefreshableMaterializedViewRequest)(nil),            // 61: analytic_service.SaveRefreshableMaterializedViewRequest
-	(*SaveRefreshableMaterializedViewResponse)(nil),           // 62: analytic_service.SaveRefreshableMaterializedViewResponse
-	(*ListRefreshableMaterializedViewRequest)(nil),            // 63: analytic_service.ListRefreshableMaterializedViewRequest
-	(*ListRefreshableMaterializedViewResponse)(nil),           // 64: analytic_service.ListRefreshableMaterializedViewResponse
-	(*GetRefreshableMaterializedViewStatusRequest)(nil),       // 65: analytic_service.GetRefreshableMaterializedViewStatusRequest
-	(*GetRefreshableMaterializedViewStatusResponse)(nil),      // 66: analytic_service.GetRefreshableMaterializedViewStatusResponse
-	(*DeleteRefreshableMaterializedViewRequest)(nil),          // 67: analytic_service.DeleteRefreshableMaterializedViewRequest
-	(*SaveSharingSQLRequest)(nil),                             // 68: analytic_service.SaveSharingSQLRequest
-	(*SaveSharingSQLResponse)(nil),                            // 69: analytic_service.SaveSharingSQLResponse
-	(*GetSharingSQLRequest)(nil),                              // 70: analytic_service.GetSharingSQLRequest
-	(*GetSharingSQLResponse)(nil),                             // 71: analytic_service.GetSharingSQLResponse
-	(*GetEventPropertyValuesResponse_EventPropertyValue)(nil), // 72: analytic_service.GetEventPropertyValuesResponse.EventPropertyValue
-	(*QuerySegmentationResponse_Result)(nil),                  // 73: analytic_service.QuerySegmentationResponse.Result
-	(*CohortsRequest_Sort)(nil),                               // 74: analytic_service.CohortsRequest.Sort
-	(*QueryCohortsResponse_User)(nil),                         // 75: analytic_service.QueryCohortsResponse.User
-	(*QueryCohortsResponse_Result)(nil),                       // 76: analytic_service.QueryCohortsResponse.Result
-	nil,                                                       // 77: analytic_service.QueryCohortsResponse.Result.UsersEntry
-	nil,                                                       // 78: analytic_service.ValueBucket.BucketsEntry
-	(*LogQueryRequest_Sort)(nil),                              // 79: analytic_service.LogQueryRequest.Sort
-	(*LogQueryRequest_Filter)(nil),                            // 80: analytic_service.LogQueryRequest.Filter
-	(*ListSQLQueriesRequest_Option)(nil),                      // 81: analytic_service.ListSQLQueriesRequest.Option
-	(*ListSQLQueriesResponse_Query)(nil),                      // 82: analytic_service.ListSQLQueriesResponse.Query
-	(*Table_Column)(nil),                                      // 83: analytic_service.Table.Column
-	nil,                                                       // 84: analytic_service.Table.ColumnsEntry
-	nil,                                                       // 85: analytic_service.QueryTablesResponse.TablesEntry
-	(*ListRefreshableMaterializedViewResponse_RefreshableMaterializedView)(nil), // 86: analytic_service.ListRefreshableMaterializedViewResponse.RefreshableMaterializedView
-	(*GetSharingSQLResponse_Query)(nil),                                         // 87: analytic_service.GetSharingSQLResponse.Query
-	(*protos.ComputeStats)(nil),                                                 // 88: common.ComputeStats
-	(*protos.TimeRangeLite)(nil),                                                // 89: common.TimeRangeLite
-	(*protos.SegmentationQuery)(nil),                                            // 90: common.SegmentationQuery
-	(*protos.Formula)(nil),                                                      // 91: common.Formula
-	(*protos.CohortsQuery)(nil),                                                 // 92: common.CohortsQuery
-	(*protos.TimeRange)(nil),                                                    // 93: common.TimeRange
-	(*protos.Any)(nil),                                                          // 94: common.Any
-	(*protos.CachePolicy)(nil),                                                  // 95: common.CachePolicy
-	(*protos.EventLogEntry)(nil),                                                // 96: common.EventLogEntry
-	(*structpb.Struct)(nil),                                                     // 97: google.protobuf.Struct
-	(*protos.RichStruct)(nil),                                                   // 98: common.RichStruct
-	(*protos.TabularData)(nil),                                                  // 99: common.TabularData
-	(*timestamppb.Timestamp)(nil),                                               // 100: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),                                                       // 101: google.protobuf.Empty
-	(*protos.Project)(nil),                                                      // 102: common.Project
-	(*protos.Matrix)(nil),                                                       // 103: common.Matrix
+	(*ListFacetsRequest)(nil),                                 // 18: analytic_service.ListFacetsRequest
+	(*LogFacet)(nil),                                          // 19: analytic_service.LogFacet
+	(*ValueBucket)(nil),                                       // 20: analytic_service.ValueBucket
+	(*ListFacetsResponse)(nil),                                // 21: analytic_service.ListFacetsResponse
+	(*GetFacetRequest)(nil),                                   // 22: analytic_service.GetFacetRequest
+	(*GetFacetResponse)(nil),                                  // 23: analytic_service.GetFacetResponse
+	(*LogQueryRequest)(nil),                                   // 24: analytic_service.LogQueryRequest
+	(*LogQueryResponse)(nil),                                  // 25: analytic_service.LogQueryResponse
+	(*QueryLogMetricsResponse)(nil),                           // 26: analytic_service.QueryLogMetricsResponse
+	(*SQLQuery)(nil),                                          // 27: analytic_service.SQLQuery
+	(*SQLRequest)(nil),                                        // 28: analytic_service.SQLRequest
+	(*SyncExecuteSQLResponse)(nil),                            // 29: analytic_service.SyncExecuteSQLResponse
+	(*AsyncExecuteSQLResponse)(nil),                           // 30: analytic_service.AsyncExecuteSQLResponse
+	(*SaveSQLRequest)(nil),                                    // 31: analytic_service.SaveSQLRequest
+	(*ExecutionInfo)(nil),                                     // 32: analytic_service.ExecutionInfo
+	(*SaveSQLResponse)(nil),                                   // 33: analytic_service.SaveSQLResponse
+	(*ListSQLQueriesRequest)(nil),                             // 34: analytic_service.ListSQLQueriesRequest
+	(*ListSQLQueriesResponse)(nil),                            // 35: analytic_service.ListSQLQueriesResponse
+	(*RerunSQLQueryRequest)(nil),                              // 36: analytic_service.RerunSQLQueryRequest
+	(*RerunSQLQueryResponse)(nil),                             // 37: analytic_service.RerunSQLQueryResponse
+	(*DeleteSQLQueryRequest)(nil),                             // 38: analytic_service.DeleteSQLQueryRequest
+	(*DeleteSQLQueryResponse)(nil),                            // 39: analytic_service.DeleteSQLQueryResponse
+	(*QuerySQLResultRequest)(nil),                             // 40: analytic_service.QuerySQLResultRequest
+	(*QuerySQLResultResponse)(nil),                            // 41: analytic_service.QuerySQLResultResponse
+	(*GetSQLQueryRequest)(nil),                                // 42: analytic_service.GetSQLQueryRequest
+	(*CancelSQLQueryRequest)(nil),                             // 43: analytic_service.CancelSQLQueryRequest
+	(*GetSQLQueryResponse)(nil),                               // 44: analytic_service.GetSQLQueryResponse
+	(*QueryTablesRequest)(nil),                                // 45: analytic_service.QueryTablesRequest
+	(*QueryTableRequest)(nil),                                 // 46: analytic_service.QueryTableRequest
+	(*Table)(nil),                                             // 47: analytic_service.Table
+	(*QueryTablesResponse)(nil),                               // 48: analytic_service.QueryTablesResponse
+	(*QueryTableResponse)(nil),                                // 49: analytic_service.QueryTableResponse
+	(*ListTablesRequest)(nil),                                 // 50: analytic_service.ListTablesRequest
+	(*ListTablesResponse)(nil),                                // 51: analytic_service.ListTablesResponse
+	(*QuerySQLExecutionDetailRequest)(nil),                    // 52: analytic_service.QuerySQLExecutionDetailRequest
+	(*QuerySQLExecutionDetailResponse)(nil),                   // 53: analytic_service.QuerySQLExecutionDetailResponse
+	(*ViewRefreshSettings)(nil),                               // 54: analytic_service.ViewRefreshSettings
+	(*SaveRefreshableMaterializedViewRequest)(nil),            // 55: analytic_service.SaveRefreshableMaterializedViewRequest
+	(*SaveRefreshableMaterializedViewResponse)(nil),           // 56: analytic_service.SaveRefreshableMaterializedViewResponse
+	(*ListRefreshableMaterializedViewRequest)(nil),            // 57: analytic_service.ListRefreshableMaterializedViewRequest
+	(*ListRefreshableMaterializedViewResponse)(nil),           // 58: analytic_service.ListRefreshableMaterializedViewResponse
+	(*GetRefreshableMaterializedViewStatusRequest)(nil),       // 59: analytic_service.GetRefreshableMaterializedViewStatusRequest
+	(*GetRefreshableMaterializedViewStatusResponse)(nil),      // 60: analytic_service.GetRefreshableMaterializedViewStatusResponse
+	(*DeleteRefreshableMaterializedViewRequest)(nil),          // 61: analytic_service.DeleteRefreshableMaterializedViewRequest
+	(*SaveSharingSQLRequest)(nil),                             // 62: analytic_service.SaveSharingSQLRequest
+	(*SaveSharingSQLResponse)(nil),                            // 63: analytic_service.SaveSharingSQLResponse
+	(*GetSharingSQLRequest)(nil),                              // 64: analytic_service.GetSharingSQLRequest
+	(*GetSharingSQLResponse)(nil),                             // 65: analytic_service.GetSharingSQLResponse
+	(*GetEventPropertyValuesResponse_EventPropertyValue)(nil), // 66: analytic_service.GetEventPropertyValuesResponse.EventPropertyValue
+	(*QuerySegmentationResponse_Result)(nil),                  // 67: analytic_service.QuerySegmentationResponse.Result
+	nil,                                                       // 68: analytic_service.ValueBucket.BucketsEntry
+	(*LogQueryRequest_Sort)(nil),                              // 69: analytic_service.LogQueryRequest.Sort
+	(*LogQueryRequest_Filter)(nil),                            // 70: analytic_service.LogQueryRequest.Filter
+	(*ListSQLQueriesRequest_Option)(nil),                      // 71: analytic_service.ListSQLQueriesRequest.Option
+	(*ListSQLQueriesResponse_Query)(nil),                      // 72: analytic_service.ListSQLQueriesResponse.Query
+	(*Table_Column)(nil),                                      // 73: analytic_service.Table.Column
+	nil,                                                       // 74: analytic_service.Table.ColumnsEntry
+	nil,                                                       // 75: analytic_service.QueryTablesResponse.TablesEntry
+	(*ListRefreshableMaterializedViewResponse_RefreshableMaterializedView)(nil), // 76: analytic_service.ListRefreshableMaterializedViewResponse.RefreshableMaterializedView
+	(*GetSharingSQLResponse_Query)(nil),                                         // 77: analytic_service.GetSharingSQLResponse.Query
+	(*protos.ComputeStats)(nil),                                                 // 78: common.ComputeStats
+	(*protos.TimeRangeLite)(nil),                                                // 79: common.TimeRangeLite
+	(*protos.SegmentationQuery)(nil),                                            // 80: common.SegmentationQuery
+	(*protos.Formula)(nil),                                                      // 81: common.Formula
+	(*protos.TimeRange)(nil),                                                    // 82: common.TimeRange
+	(*protos.Any)(nil),                                                          // 83: common.Any
+	(*protos.CachePolicy)(nil),                                                  // 84: common.CachePolicy
+	(*protos.EventLogEntry)(nil),                                                // 85: common.EventLogEntry
+	(*structpb.Struct)(nil),                                                     // 86: google.protobuf.Struct
+	(*protos.RichStruct)(nil),                                                   // 87: common.RichStruct
+	(*protos.TabularData)(nil),                                                  // 88: common.TabularData
+	(*timestamppb.Timestamp)(nil),                                               // 89: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),                                                       // 90: google.protobuf.Empty
+	(*protos.Project)(nil),                                                      // 91: common.Project
+	(*protos.Matrix)(nil),                                                       // 92: common.Matrix
 }
 var file_service_analytic_protos_analytic_service_proto_depIdxs = []int32{
 	11,  // 0: analytic_service.GetEventsResponse.events:type_name -> analytic_service.Event
-	88,  // 1: analytic_service.GetEventsResponse.compute_stats:type_name -> common.ComputeStats
+	78,  // 1: analytic_service.GetEventsResponse.compute_stats:type_name -> common.ComputeStats
 	12,  // 2: analytic_service.Event.properties:type_name -> analytic_service.EventProperty
 	5,   // 3: analytic_service.EventProperty.type:type_name -> analytic_service.EventProperty.EventPropertyType
-	72,  // 4: analytic_service.GetEventPropertyValuesResponse.values:type_name -> analytic_service.GetEventPropertyValuesResponse.EventPropertyValue
-	88,  // 5: analytic_service.GetEventPropertyValuesResponse.compute_stats:type_name -> common.ComputeStats
-	89,  // 6: analytic_service.SegmentationRequest.time_range:type_name -> common.TimeRangeLite
-	90,  // 7: analytic_service.SegmentationRequest.queries:type_name -> common.SegmentationQuery
-	91,  // 8: analytic_service.SegmentationRequest.formulas:type_name -> common.Formula
+	66,  // 4: analytic_service.GetEventPropertyValuesResponse.values:type_name -> analytic_service.GetEventPropertyValuesResponse.EventPropertyValue
+	78,  // 5: analytic_service.GetEventPropertyValuesResponse.compute_stats:type_name -> common.ComputeStats
+	79,  // 6: analytic_service.SegmentationRequest.time_range:type_name -> common.TimeRangeLite
+	80,  // 7: analytic_service.SegmentationRequest.queries:type_name -> common.SegmentationQuery
+	81,  // 8: analytic_service.SegmentationRequest.formulas:type_name -> common.Formula
 	15,  // 9: analytic_service.InternalSegmentationRequest.request:type_name -> analytic_service.SegmentationRequest
-	73,  // 10: analytic_service.QuerySegmentationResponse.results:type_name -> analytic_service.QuerySegmentationResponse.Result
-	92,  // 11: analytic_service.CohortsRequest.query:type_name -> common.CohortsQuery
-	74,  // 12: analytic_service.CohortsRequest.sorting:type_name -> analytic_service.CohortsRequest.Sort
-	76,  // 13: analytic_service.QueryCohortsResponse.result:type_name -> analytic_service.QueryCohortsResponse.Result
-	88,  // 14: analytic_service.QueryCohortsResponse.compute_stats:type_name -> common.ComputeStats
-	55,  // 15: analytic_service.SaveCohortsResponse.cohort:type_name -> analytic_service.Cohort
-	0,   // 16: analytic_service.LogFacet.facet_type:type_name -> analytic_service.FacetType
-	78,  // 17: analytic_service.ValueBucket.buckets:type_name -> analytic_service.ValueBucket.BucketsEntry
-	22,  // 18: analytic_service.ListFacetsResponse.facets:type_name -> analytic_service.LogFacet
-	93,  // 19: analytic_service.GetFacetRequest.time_range:type_name -> common.TimeRange
-	22,  // 20: analytic_service.GetFacetResponse.facet:type_name -> analytic_service.LogFacet
-	23,  // 21: analytic_service.GetFacetResponse.buckets:type_name -> analytic_service.ValueBucket
-	94,  // 22: analytic_service.GetFacetResponse.max_value:type_name -> common.Any
-	94,  // 23: analytic_service.GetFacetResponse.min_value:type_name -> common.Any
-	93,  // 24: analytic_service.LogQueryRequest.time_range:type_name -> common.TimeRange
-	79,  // 25: analytic_service.LogQueryRequest.sorts:type_name -> analytic_service.LogQueryRequest.Sort
-	94,  // 26: analytic_service.LogQueryRequest.after:type_name -> common.Any
-	80,  // 27: analytic_service.LogQueryRequest.filters:type_name -> analytic_service.LogQueryRequest.Filter
-	95,  // 28: analytic_service.LogQueryRequest.cache_policy:type_name -> common.CachePolicy
-	96,  // 29: analytic_service.LogQueryResponse.entries:type_name -> common.EventLogEntry
-	94,  // 30: analytic_service.LogQueryResponse.after:type_name -> common.Any
-	88,  // 31: analytic_service.LogQueryResponse.compute_stats:type_name -> common.ComputeStats
-	73,  // 32: analytic_service.QueryLogMetricsResponse.results:type_name -> analytic_service.QuerySegmentationResponse.Result
-	97,  // 33: analytic_service.SQLQuery.variables:type_name -> google.protobuf.Struct
-	1,   // 34: analytic_service.SQLQuery.version:type_name -> analytic_service.SQLGrammarVersion
-	98,  // 35: analytic_service.SQLQuery.parameters:type_name -> common.RichStruct
-	30,  // 36: analytic_service.SQLRequest.sql_query:type_name -> analytic_service.SQLQuery
-	2,   // 37: analytic_service.SQLRequest.source:type_name -> analytic_service.Source
-	95,  // 38: analytic_service.SQLRequest.cache_policy:type_name -> common.CachePolicy
-	3,   // 39: analytic_service.SQLRequest.engine:type_name -> analytic_service.ExecuteEngine
-	99,  // 40: analytic_service.SyncExecuteSQLResponse.result:type_name -> common.TabularData
-	88,  // 41: analytic_service.SyncExecuteSQLResponse.compute_stats:type_name -> common.ComputeStats
-	88,  // 42: analytic_service.AsyncExecuteSQLResponse.compute_stats:type_name -> common.ComputeStats
-	30,  // 43: analytic_service.SaveSQLRequest.sql_query:type_name -> analytic_service.SQLQuery
-	2,   // 44: analytic_service.SaveSQLRequest.source:type_name -> analytic_service.Source
-	4,   // 45: analytic_service.ExecutionInfo.status:type_name -> analytic_service.ExecutionStatus
-	100, // 46: analytic_service.ExecutionInfo.scheduled_at:type_name -> google.protobuf.Timestamp
-	100, // 47: analytic_service.ExecutionInfo.started_at:type_name -> google.protobuf.Timestamp
-	100, // 48: analytic_service.ExecutionInfo.finished_at:type_name -> google.protobuf.Timestamp
-	99,  // 49: analytic_service.ExecutionInfo.result:type_name -> common.TabularData
-	88,  // 50: analytic_service.ExecutionInfo.compute_stats:type_name -> common.ComputeStats
-	35,  // 51: analytic_service.SaveSQLResponse.execution_info:type_name -> analytic_service.ExecutionInfo
-	2,   // 52: analytic_service.ListSQLQueriesRequest.sources:type_name -> analytic_service.Source
-	81,  // 53: analytic_service.ListSQLQueriesRequest.option:type_name -> analytic_service.ListSQLQueriesRequest.Option
-	82,  // 54: analytic_service.ListSQLQueriesResponse.queries:type_name -> analytic_service.ListSQLQueriesResponse.Query
-	30,  // 55: analytic_service.RerunSQLQueryRequest.sql_query:type_name -> analytic_service.SQLQuery
-	3,   // 56: analytic_service.RerunSQLQueryRequest.engine:type_name -> analytic_service.ExecuteEngine
-	35,  // 57: analytic_service.RerunSQLQueryResponse.execution_info:type_name -> analytic_service.ExecutionInfo
-	101, // 58: analytic_service.DeleteSQLQueryResponse.empty:type_name -> google.protobuf.Empty
-	35,  // 59: analytic_service.QuerySQLResultResponse.execution_info:type_name -> analytic_service.ExecutionInfo
-	30,  // 60: analytic_service.GetSQLQueryResponse.sql_query:type_name -> analytic_service.SQLQuery
-	84,  // 61: analytic_service.Table.columns:type_name -> analytic_service.Table.ColumnsEntry
-	6,   // 62: analytic_service.Table.table_type:type_name -> analytic_service.Table.TableType
-	85,  // 63: analytic_service.QueryTablesResponse.tables:type_name -> analytic_service.QueryTablesResponse.TablesEntry
-	88,  // 64: analytic_service.QueryTablesResponse.compute_stats:type_name -> common.ComputeStats
-	50,  // 65: analytic_service.QueryTableResponse.table:type_name -> analytic_service.Table
-	88,  // 66: analytic_service.QueryTableResponse.compute_stats:type_name -> common.ComputeStats
-	88,  // 67: analytic_service.ListTablesResponse.compute_stats:type_name -> common.ComputeStats
-	92,  // 68: analytic_service.Cohort.query:type_name -> common.CohortsQuery
-	100, // 69: analytic_service.Cohort.created_at:type_name -> google.protobuf.Timestamp
-	100, // 70: analytic_service.Cohort.updated_at:type_name -> google.protobuf.Timestamp
-	55,  // 71: analytic_service.ListCohortsResponse.cohorts:type_name -> analytic_service.Cohort
-	88,  // 72: analytic_service.QuerySQLExecutionDetailResponse.compute_stats:type_name -> common.ComputeStats
-	8,   // 73: analytic_service.ViewRefreshSettings.strategy:type_name -> analytic_service.ViewRefreshSettings.RefreshStrategy
-	60,  // 74: analytic_service.SaveRefreshableMaterializedViewRequest.refresh_settings:type_name -> analytic_service.ViewRefreshSettings
-	86,  // 75: analytic_service.ListRefreshableMaterializedViewResponse.views:type_name -> analytic_service.ListRefreshableMaterializedViewResponse.RefreshableMaterializedView
-	100, // 76: analytic_service.GetRefreshableMaterializedViewStatusResponse.last_refresh_time:type_name -> google.protobuf.Timestamp
-	100, // 77: analytic_service.GetRefreshableMaterializedViewStatusResponse.last_success_time:type_name -> google.protobuf.Timestamp
-	100, // 78: analytic_service.GetRefreshableMaterializedViewStatusResponse.next_refresh_time:type_name -> google.protobuf.Timestamp
-	60,  // 79: analytic_service.GetRefreshableMaterializedViewStatusResponse.refresh_settings:type_name -> analytic_service.ViewRefreshSettings
-	88,  // 80: analytic_service.GetRefreshableMaterializedViewStatusResponse.compute_stats:type_name -> common.ComputeStats
-	100, // 81: analytic_service.SaveSharingSQLResponse.created_at:type_name -> google.protobuf.Timestamp
-	100, // 82: analytic_service.SaveSharingSQLResponse.updated_at:type_name -> google.protobuf.Timestamp
-	87,  // 83: analytic_service.GetSharingSQLResponse.query:type_name -> analytic_service.GetSharingSQLResponse.Query
-	102, // 84: analytic_service.GetSharingSQLResponse.project:type_name -> common.Project
-	94,  // 85: analytic_service.GetEventPropertyValuesResponse.EventPropertyValue.value:type_name -> common.Any
-	103, // 86: analytic_service.QuerySegmentationResponse.Result.matrix:type_name -> common.Matrix
-	88,  // 87: analytic_service.QuerySegmentationResponse.Result.compute_stats:type_name -> common.ComputeStats
-	100, // 88: analytic_service.QueryCohortsResponse.User.updated_at:type_name -> google.protobuf.Timestamp
-	77,  // 89: analytic_service.QueryCohortsResponse.Result.users:type_name -> analytic_service.QueryCohortsResponse.Result.UsersEntry
-	75,  // 90: analytic_service.QueryCohortsResponse.Result.UsersEntry.value:type_name -> analytic_service.QueryCohortsResponse.User
-	2,   // 91: analytic_service.ListSQLQueriesRequest.Option.sources:type_name -> analytic_service.Source
-	30,  // 92: analytic_service.ListSQLQueriesResponse.Query.sql_query:type_name -> analytic_service.SQLQuery
-	100, // 93: analytic_service.ListSQLQueriesResponse.Query.created_at:type_name -> google.protobuf.Timestamp
-	35,  // 94: analytic_service.ListSQLQueriesResponse.Query.last_execution_info:type_name -> analytic_service.ExecutionInfo
-	2,   // 95: analytic_service.ListSQLQueriesResponse.Query.source:type_name -> analytic_service.Source
-	7,   // 96: analytic_service.Table.Column.column_type:type_name -> analytic_service.Table.Column.ColumnType
-	83,  // 97: analytic_service.Table.ColumnsEntry.value:type_name -> analytic_service.Table.Column
-	50,  // 98: analytic_service.QueryTablesResponse.TablesEntry.value:type_name -> analytic_service.Table
-	30,  // 99: analytic_service.GetSharingSQLResponse.Query.sql_query:type_name -> analytic_service.SQLQuery
-	100, // 100: analytic_service.GetSharingSQLResponse.Query.created_at:type_name -> google.protobuf.Timestamp
-	100, // 101: analytic_service.GetSharingSQLResponse.Query.updated_at:type_name -> google.protobuf.Timestamp
-	15,  // 102: analytic_service.AnalyticService.QuerySegmentation:input_type -> analytic_service.SegmentationRequest
-	16,  // 103: analytic_service.AnalyticService.QuerySegmentationInternal:input_type -> analytic_service.InternalSegmentationRequest
-	9,   // 104: analytic_service.AnalyticService.GetEvents:input_type -> analytic_service.GetEventsRequest
-	13,  // 105: analytic_service.AnalyticService.GetEventPropertyValues:input_type -> analytic_service.GetEventPropertyValuesRequest
-	18,  // 106: analytic_service.AnalyticService.QueryCohorts:input_type -> analytic_service.CohortsRequest
-	18,  // 107: analytic_service.AnalyticService.SaveCohorts:input_type -> analytic_service.CohortsRequest
-	56,  // 108: analytic_service.AnalyticService.ListCohorts:input_type -> analytic_service.ListCohortsRequest
-	18,  // 109: analytic_service.AnalyticService.DeleteCohorts:input_type -> analytic_service.CohortsRequest
-	31,  // 110: analytic_service.AnalyticService.ExecuteSQL:input_type -> analytic_service.SQLRequest
-	31,  // 111: analytic_service.AnalyticService.ExecuteSQLAsync:input_type -> analytic_service.SQLRequest
-	31,  // 112: analytic_service.AnalyticService.TestSQL:input_type -> analytic_service.SQLRequest
-	34,  // 113: analytic_service.AnalyticService.SaveSQL:input_type -> analytic_service.SaveSQLRequest
-	37,  // 114: analytic_service.AnalyticService.ListSQLQueries:input_type -> analytic_service.ListSQLQueriesRequest
-	39,  // 115: analytic_service.AnalyticService.RerunSQLQuery:input_type -> analytic_service.RerunSQLQueryRequest
-	41,  // 116: analytic_service.AnalyticService.DeleteSQLQuery:input_type -> analytic_service.DeleteSQLQueryRequest
-	45,  // 117: analytic_service.AnalyticService.GetSQLQuery:input_type -> analytic_service.GetSQLQueryRequest
-	43,  // 118: analytic_service.AnalyticService.QuerySQLResult:input_type -> analytic_service.QuerySQLResultRequest
-	46,  // 119: analytic_service.AnalyticService.CancelSQLQuery:input_type -> analytic_service.CancelSQLQueryRequest
-	58,  // 120: analytic_service.AnalyticService.QuerySQLExecutionDetail:input_type -> analytic_service.QuerySQLExecutionDetailRequest
-	48,  // 121: analytic_service.AnalyticService.QueryTables:input_type -> analytic_service.QueryTablesRequest
-	49,  // 122: analytic_service.AnalyticService.QueryTable:input_type -> analytic_service.QueryTableRequest
-	53,  // 123: analytic_service.AnalyticService.ListTables:input_type -> analytic_service.ListTablesRequest
-	61,  // 124: analytic_service.AnalyticService.SaveRefreshableMaterializedView:input_type -> analytic_service.SaveRefreshableMaterializedViewRequest
-	65,  // 125: analytic_service.AnalyticService.GetRefreshableMaterializedStatus:input_type -> analytic_service.GetRefreshableMaterializedViewStatusRequest
-	67,  // 126: analytic_service.AnalyticService.DeleteRefreshableMaterializedView:input_type -> analytic_service.DeleteRefreshableMaterializedViewRequest
-	63,  // 127: analytic_service.AnalyticService.ListRefreshableMaterializedViews:input_type -> analytic_service.ListRefreshableMaterializedViewRequest
-	68,  // 128: analytic_service.AnalyticService.SaveSharingSQL:input_type -> analytic_service.SaveSharingSQLRequest
-	70,  // 129: analytic_service.AnalyticService.GetSharingSQL:input_type -> analytic_service.GetSharingSQLRequest
-	21,  // 130: analytic_service.SearchService.ListFacets:input_type -> analytic_service.ListFacetsRequest
-	25,  // 131: analytic_service.SearchService.GetFacet:input_type -> analytic_service.GetFacetRequest
-	27,  // 132: analytic_service.SearchService.QueryLog:input_type -> analytic_service.LogQueryRequest
-	27,  // 133: analytic_service.SearchService.QueryLogMetrics:input_type -> analytic_service.LogQueryRequest
-	17,  // 134: analytic_service.AnalyticService.QuerySegmentation:output_type -> analytic_service.QuerySegmentationResponse
-	17,  // 135: analytic_service.AnalyticService.QuerySegmentationInternal:output_type -> analytic_service.QuerySegmentationResponse
-	10,  // 136: analytic_service.AnalyticService.GetEvents:output_type -> analytic_service.GetEventsResponse
-	14,  // 137: analytic_service.AnalyticService.GetEventPropertyValues:output_type -> analytic_service.GetEventPropertyValuesResponse
-	19,  // 138: analytic_service.AnalyticService.QueryCohorts:output_type -> analytic_service.QueryCohortsResponse
-	20,  // 139: analytic_service.AnalyticService.SaveCohorts:output_type -> analytic_service.SaveCohortsResponse
-	57,  // 140: analytic_service.AnalyticService.ListCohorts:output_type -> analytic_service.ListCohortsResponse
-	101, // 141: analytic_service.AnalyticService.DeleteCohorts:output_type -> google.protobuf.Empty
-	32,  // 142: analytic_service.AnalyticService.ExecuteSQL:output_type -> analytic_service.SyncExecuteSQLResponse
-	33,  // 143: analytic_service.AnalyticService.ExecuteSQLAsync:output_type -> analytic_service.AsyncExecuteSQLResponse
-	32,  // 144: analytic_service.AnalyticService.TestSQL:output_type -> analytic_service.SyncExecuteSQLResponse
-	36,  // 145: analytic_service.AnalyticService.SaveSQL:output_type -> analytic_service.SaveSQLResponse
-	38,  // 146: analytic_service.AnalyticService.ListSQLQueries:output_type -> analytic_service.ListSQLQueriesResponse
-	40,  // 147: analytic_service.AnalyticService.RerunSQLQuery:output_type -> analytic_service.RerunSQLQueryResponse
-	42,  // 148: analytic_service.AnalyticService.DeleteSQLQuery:output_type -> analytic_service.DeleteSQLQueryResponse
-	47,  // 149: analytic_service.AnalyticService.GetSQLQuery:output_type -> analytic_service.GetSQLQueryResponse
-	44,  // 150: analytic_service.AnalyticService.QuerySQLResult:output_type -> analytic_service.QuerySQLResultResponse
-	101, // 151: analytic_service.AnalyticService.CancelSQLQuery:output_type -> google.protobuf.Empty
-	59,  // 152: analytic_service.AnalyticService.QuerySQLExecutionDetail:output_type -> analytic_service.QuerySQLExecutionDetailResponse
-	51,  // 153: analytic_service.AnalyticService.QueryTables:output_type -> analytic_service.QueryTablesResponse
-	52,  // 154: analytic_service.AnalyticService.QueryTable:output_type -> analytic_service.QueryTableResponse
-	54,  // 155: analytic_service.AnalyticService.ListTables:output_type -> analytic_service.ListTablesResponse
-	62,  // 156: analytic_service.AnalyticService.SaveRefreshableMaterializedView:output_type -> analytic_service.SaveRefreshableMaterializedViewResponse
-	66,  // 157: analytic_service.AnalyticService.GetRefreshableMaterializedStatus:output_type -> analytic_service.GetRefreshableMaterializedViewStatusResponse
-	101, // 158: analytic_service.AnalyticService.DeleteRefreshableMaterializedView:output_type -> google.protobuf.Empty
-	64,  // 159: analytic_service.AnalyticService.ListRefreshableMaterializedViews:output_type -> analytic_service.ListRefreshableMaterializedViewResponse
-	69,  // 160: analytic_service.AnalyticService.SaveSharingSQL:output_type -> analytic_service.SaveSharingSQLResponse
-	71,  // 161: analytic_service.AnalyticService.GetSharingSQL:output_type -> analytic_service.GetSharingSQLResponse
-	24,  // 162: analytic_service.SearchService.ListFacets:output_type -> analytic_service.ListFacetsResponse
-	26,  // 163: analytic_service.SearchService.GetFacet:output_type -> analytic_service.GetFacetResponse
-	28,  // 164: analytic_service.SearchService.QueryLog:output_type -> analytic_service.LogQueryResponse
-	29,  // 165: analytic_service.SearchService.QueryLogMetrics:output_type -> analytic_service.QueryLogMetricsResponse
-	134, // [134:166] is the sub-list for method output_type
-	102, // [102:134] is the sub-list for method input_type
-	102, // [102:102] is the sub-list for extension type_name
-	102, // [102:102] is the sub-list for extension extendee
-	0,   // [0:102] is the sub-list for field type_name
+	67,  // 10: analytic_service.QuerySegmentationResponse.results:type_name -> analytic_service.QuerySegmentationResponse.Result
+	0,   // 11: analytic_service.LogFacet.facet_type:type_name -> analytic_service.FacetType
+	68,  // 12: analytic_service.ValueBucket.buckets:type_name -> analytic_service.ValueBucket.BucketsEntry
+	19,  // 13: analytic_service.ListFacetsResponse.facets:type_name -> analytic_service.LogFacet
+	82,  // 14: analytic_service.GetFacetRequest.time_range:type_name -> common.TimeRange
+	19,  // 15: analytic_service.GetFacetResponse.facet:type_name -> analytic_service.LogFacet
+	20,  // 16: analytic_service.GetFacetResponse.buckets:type_name -> analytic_service.ValueBucket
+	83,  // 17: analytic_service.GetFacetResponse.max_value:type_name -> common.Any
+	83,  // 18: analytic_service.GetFacetResponse.min_value:type_name -> common.Any
+	82,  // 19: analytic_service.LogQueryRequest.time_range:type_name -> common.TimeRange
+	69,  // 20: analytic_service.LogQueryRequest.sorts:type_name -> analytic_service.LogQueryRequest.Sort
+	83,  // 21: analytic_service.LogQueryRequest.after:type_name -> common.Any
+	70,  // 22: analytic_service.LogQueryRequest.filters:type_name -> analytic_service.LogQueryRequest.Filter
+	84,  // 23: analytic_service.LogQueryRequest.cache_policy:type_name -> common.CachePolicy
+	85,  // 24: analytic_service.LogQueryResponse.entries:type_name -> common.EventLogEntry
+	83,  // 25: analytic_service.LogQueryResponse.after:type_name -> common.Any
+	78,  // 26: analytic_service.LogQueryResponse.compute_stats:type_name -> common.ComputeStats
+	67,  // 27: analytic_service.QueryLogMetricsResponse.results:type_name -> analytic_service.QuerySegmentationResponse.Result
+	86,  // 28: analytic_service.SQLQuery.variables:type_name -> google.protobuf.Struct
+	1,   // 29: analytic_service.SQLQuery.version:type_name -> analytic_service.SQLGrammarVersion
+	87,  // 30: analytic_service.SQLQuery.parameters:type_name -> common.RichStruct
+	27,  // 31: analytic_service.SQLRequest.sql_query:type_name -> analytic_service.SQLQuery
+	2,   // 32: analytic_service.SQLRequest.source:type_name -> analytic_service.Source
+	84,  // 33: analytic_service.SQLRequest.cache_policy:type_name -> common.CachePolicy
+	3,   // 34: analytic_service.SQLRequest.engine:type_name -> analytic_service.ExecuteEngine
+	88,  // 35: analytic_service.SyncExecuteSQLResponse.result:type_name -> common.TabularData
+	78,  // 36: analytic_service.SyncExecuteSQLResponse.compute_stats:type_name -> common.ComputeStats
+	78,  // 37: analytic_service.AsyncExecuteSQLResponse.compute_stats:type_name -> common.ComputeStats
+	27,  // 38: analytic_service.SaveSQLRequest.sql_query:type_name -> analytic_service.SQLQuery
+	2,   // 39: analytic_service.SaveSQLRequest.source:type_name -> analytic_service.Source
+	4,   // 40: analytic_service.ExecutionInfo.status:type_name -> analytic_service.ExecutionStatus
+	89,  // 41: analytic_service.ExecutionInfo.scheduled_at:type_name -> google.protobuf.Timestamp
+	89,  // 42: analytic_service.ExecutionInfo.started_at:type_name -> google.protobuf.Timestamp
+	89,  // 43: analytic_service.ExecutionInfo.finished_at:type_name -> google.protobuf.Timestamp
+	88,  // 44: analytic_service.ExecutionInfo.result:type_name -> common.TabularData
+	78,  // 45: analytic_service.ExecutionInfo.compute_stats:type_name -> common.ComputeStats
+	32,  // 46: analytic_service.SaveSQLResponse.execution_info:type_name -> analytic_service.ExecutionInfo
+	2,   // 47: analytic_service.ListSQLQueriesRequest.sources:type_name -> analytic_service.Source
+	71,  // 48: analytic_service.ListSQLQueriesRequest.option:type_name -> analytic_service.ListSQLQueriesRequest.Option
+	72,  // 49: analytic_service.ListSQLQueriesResponse.queries:type_name -> analytic_service.ListSQLQueriesResponse.Query
+	27,  // 50: analytic_service.RerunSQLQueryRequest.sql_query:type_name -> analytic_service.SQLQuery
+	3,   // 51: analytic_service.RerunSQLQueryRequest.engine:type_name -> analytic_service.ExecuteEngine
+	32,  // 52: analytic_service.RerunSQLQueryResponse.execution_info:type_name -> analytic_service.ExecutionInfo
+	90,  // 53: analytic_service.DeleteSQLQueryResponse.empty:type_name -> google.protobuf.Empty
+	32,  // 54: analytic_service.QuerySQLResultResponse.execution_info:type_name -> analytic_service.ExecutionInfo
+	27,  // 55: analytic_service.GetSQLQueryResponse.sql_query:type_name -> analytic_service.SQLQuery
+	74,  // 56: analytic_service.Table.columns:type_name -> analytic_service.Table.ColumnsEntry
+	6,   // 57: analytic_service.Table.table_type:type_name -> analytic_service.Table.TableType
+	75,  // 58: analytic_service.QueryTablesResponse.tables:type_name -> analytic_service.QueryTablesResponse.TablesEntry
+	78,  // 59: analytic_service.QueryTablesResponse.compute_stats:type_name -> common.ComputeStats
+	47,  // 60: analytic_service.QueryTableResponse.table:type_name -> analytic_service.Table
+	78,  // 61: analytic_service.QueryTableResponse.compute_stats:type_name -> common.ComputeStats
+	78,  // 62: analytic_service.ListTablesResponse.compute_stats:type_name -> common.ComputeStats
+	78,  // 63: analytic_service.QuerySQLExecutionDetailResponse.compute_stats:type_name -> common.ComputeStats
+	8,   // 64: analytic_service.ViewRefreshSettings.strategy:type_name -> analytic_service.ViewRefreshSettings.RefreshStrategy
+	54,  // 65: analytic_service.SaveRefreshableMaterializedViewRequest.refresh_settings:type_name -> analytic_service.ViewRefreshSettings
+	76,  // 66: analytic_service.ListRefreshableMaterializedViewResponse.views:type_name -> analytic_service.ListRefreshableMaterializedViewResponse.RefreshableMaterializedView
+	89,  // 67: analytic_service.GetRefreshableMaterializedViewStatusResponse.last_refresh_time:type_name -> google.protobuf.Timestamp
+	89,  // 68: analytic_service.GetRefreshableMaterializedViewStatusResponse.last_success_time:type_name -> google.protobuf.Timestamp
+	89,  // 69: analytic_service.GetRefreshableMaterializedViewStatusResponse.next_refresh_time:type_name -> google.protobuf.Timestamp
+	54,  // 70: analytic_service.GetRefreshableMaterializedViewStatusResponse.refresh_settings:type_name -> analytic_service.ViewRefreshSettings
+	78,  // 71: analytic_service.GetRefreshableMaterializedViewStatusResponse.compute_stats:type_name -> common.ComputeStats
+	89,  // 72: analytic_service.SaveSharingSQLResponse.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 73: analytic_service.SaveSharingSQLResponse.updated_at:type_name -> google.protobuf.Timestamp
+	77,  // 74: analytic_service.GetSharingSQLResponse.query:type_name -> analytic_service.GetSharingSQLResponse.Query
+	91,  // 75: analytic_service.GetSharingSQLResponse.project:type_name -> common.Project
+	83,  // 76: analytic_service.GetEventPropertyValuesResponse.EventPropertyValue.value:type_name -> common.Any
+	92,  // 77: analytic_service.QuerySegmentationResponse.Result.matrix:type_name -> common.Matrix
+	78,  // 78: analytic_service.QuerySegmentationResponse.Result.compute_stats:type_name -> common.ComputeStats
+	2,   // 79: analytic_service.ListSQLQueriesRequest.Option.sources:type_name -> analytic_service.Source
+	27,  // 80: analytic_service.ListSQLQueriesResponse.Query.sql_query:type_name -> analytic_service.SQLQuery
+	89,  // 81: analytic_service.ListSQLQueriesResponse.Query.created_at:type_name -> google.protobuf.Timestamp
+	32,  // 82: analytic_service.ListSQLQueriesResponse.Query.last_execution_info:type_name -> analytic_service.ExecutionInfo
+	2,   // 83: analytic_service.ListSQLQueriesResponse.Query.source:type_name -> analytic_service.Source
+	7,   // 84: analytic_service.Table.Column.column_type:type_name -> analytic_service.Table.Column.ColumnType
+	73,  // 85: analytic_service.Table.ColumnsEntry.value:type_name -> analytic_service.Table.Column
+	47,  // 86: analytic_service.QueryTablesResponse.TablesEntry.value:type_name -> analytic_service.Table
+	27,  // 87: analytic_service.GetSharingSQLResponse.Query.sql_query:type_name -> analytic_service.SQLQuery
+	89,  // 88: analytic_service.GetSharingSQLResponse.Query.created_at:type_name -> google.protobuf.Timestamp
+	89,  // 89: analytic_service.GetSharingSQLResponse.Query.updated_at:type_name -> google.protobuf.Timestamp
+	15,  // 90: analytic_service.AnalyticService.QuerySegmentation:input_type -> analytic_service.SegmentationRequest
+	16,  // 91: analytic_service.AnalyticService.QuerySegmentationInternal:input_type -> analytic_service.InternalSegmentationRequest
+	9,   // 92: analytic_service.AnalyticService.GetEvents:input_type -> analytic_service.GetEventsRequest
+	13,  // 93: analytic_service.AnalyticService.GetEventPropertyValues:input_type -> analytic_service.GetEventPropertyValuesRequest
+	28,  // 94: analytic_service.AnalyticService.ExecuteSQL:input_type -> analytic_service.SQLRequest
+	28,  // 95: analytic_service.AnalyticService.ExecuteSQLAsync:input_type -> analytic_service.SQLRequest
+	28,  // 96: analytic_service.AnalyticService.TestSQL:input_type -> analytic_service.SQLRequest
+	31,  // 97: analytic_service.AnalyticService.SaveSQL:input_type -> analytic_service.SaveSQLRequest
+	34,  // 98: analytic_service.AnalyticService.ListSQLQueries:input_type -> analytic_service.ListSQLQueriesRequest
+	36,  // 99: analytic_service.AnalyticService.RerunSQLQuery:input_type -> analytic_service.RerunSQLQueryRequest
+	38,  // 100: analytic_service.AnalyticService.DeleteSQLQuery:input_type -> analytic_service.DeleteSQLQueryRequest
+	42,  // 101: analytic_service.AnalyticService.GetSQLQuery:input_type -> analytic_service.GetSQLQueryRequest
+	40,  // 102: analytic_service.AnalyticService.QuerySQLResult:input_type -> analytic_service.QuerySQLResultRequest
+	43,  // 103: analytic_service.AnalyticService.CancelSQLQuery:input_type -> analytic_service.CancelSQLQueryRequest
+	52,  // 104: analytic_service.AnalyticService.QuerySQLExecutionDetail:input_type -> analytic_service.QuerySQLExecutionDetailRequest
+	45,  // 105: analytic_service.AnalyticService.QueryTables:input_type -> analytic_service.QueryTablesRequest
+	46,  // 106: analytic_service.AnalyticService.QueryTable:input_type -> analytic_service.QueryTableRequest
+	50,  // 107: analytic_service.AnalyticService.ListTables:input_type -> analytic_service.ListTablesRequest
+	55,  // 108: analytic_service.AnalyticService.SaveRefreshableMaterializedView:input_type -> analytic_service.SaveRefreshableMaterializedViewRequest
+	59,  // 109: analytic_service.AnalyticService.GetRefreshableMaterializedStatus:input_type -> analytic_service.GetRefreshableMaterializedViewStatusRequest
+	61,  // 110: analytic_service.AnalyticService.DeleteRefreshableMaterializedView:input_type -> analytic_service.DeleteRefreshableMaterializedViewRequest
+	57,  // 111: analytic_service.AnalyticService.ListRefreshableMaterializedViews:input_type -> analytic_service.ListRefreshableMaterializedViewRequest
+	62,  // 112: analytic_service.AnalyticService.SaveSharingSQL:input_type -> analytic_service.SaveSharingSQLRequest
+	64,  // 113: analytic_service.AnalyticService.GetSharingSQL:input_type -> analytic_service.GetSharingSQLRequest
+	18,  // 114: analytic_service.SearchService.ListFacets:input_type -> analytic_service.ListFacetsRequest
+	22,  // 115: analytic_service.SearchService.GetFacet:input_type -> analytic_service.GetFacetRequest
+	24,  // 116: analytic_service.SearchService.QueryLog:input_type -> analytic_service.LogQueryRequest
+	24,  // 117: analytic_service.SearchService.QueryLogMetrics:input_type -> analytic_service.LogQueryRequest
+	17,  // 118: analytic_service.AnalyticService.QuerySegmentation:output_type -> analytic_service.QuerySegmentationResponse
+	17,  // 119: analytic_service.AnalyticService.QuerySegmentationInternal:output_type -> analytic_service.QuerySegmentationResponse
+	10,  // 120: analytic_service.AnalyticService.GetEvents:output_type -> analytic_service.GetEventsResponse
+	14,  // 121: analytic_service.AnalyticService.GetEventPropertyValues:output_type -> analytic_service.GetEventPropertyValuesResponse
+	29,  // 122: analytic_service.AnalyticService.ExecuteSQL:output_type -> analytic_service.SyncExecuteSQLResponse
+	30,  // 123: analytic_service.AnalyticService.ExecuteSQLAsync:output_type -> analytic_service.AsyncExecuteSQLResponse
+	29,  // 124: analytic_service.AnalyticService.TestSQL:output_type -> analytic_service.SyncExecuteSQLResponse
+	33,  // 125: analytic_service.AnalyticService.SaveSQL:output_type -> analytic_service.SaveSQLResponse
+	35,  // 126: analytic_service.AnalyticService.ListSQLQueries:output_type -> analytic_service.ListSQLQueriesResponse
+	37,  // 127: analytic_service.AnalyticService.RerunSQLQuery:output_type -> analytic_service.RerunSQLQueryResponse
+	39,  // 128: analytic_service.AnalyticService.DeleteSQLQuery:output_type -> analytic_service.DeleteSQLQueryResponse
+	44,  // 129: analytic_service.AnalyticService.GetSQLQuery:output_type -> analytic_service.GetSQLQueryResponse
+	41,  // 130: analytic_service.AnalyticService.QuerySQLResult:output_type -> analytic_service.QuerySQLResultResponse
+	90,  // 131: analytic_service.AnalyticService.CancelSQLQuery:output_type -> google.protobuf.Empty
+	53,  // 132: analytic_service.AnalyticService.QuerySQLExecutionDetail:output_type -> analytic_service.QuerySQLExecutionDetailResponse
+	48,  // 133: analytic_service.AnalyticService.QueryTables:output_type -> analytic_service.QueryTablesResponse
+	49,  // 134: analytic_service.AnalyticService.QueryTable:output_type -> analytic_service.QueryTableResponse
+	51,  // 135: analytic_service.AnalyticService.ListTables:output_type -> analytic_service.ListTablesResponse
+	56,  // 136: analytic_service.AnalyticService.SaveRefreshableMaterializedView:output_type -> analytic_service.SaveRefreshableMaterializedViewResponse
+	60,  // 137: analytic_service.AnalyticService.GetRefreshableMaterializedStatus:output_type -> analytic_service.GetRefreshableMaterializedViewStatusResponse
+	90,  // 138: analytic_service.AnalyticService.DeleteRefreshableMaterializedView:output_type -> google.protobuf.Empty
+	58,  // 139: analytic_service.AnalyticService.ListRefreshableMaterializedViews:output_type -> analytic_service.ListRefreshableMaterializedViewResponse
+	63,  // 140: analytic_service.AnalyticService.SaveSharingSQL:output_type -> analytic_service.SaveSharingSQLResponse
+	65,  // 141: analytic_service.AnalyticService.GetSharingSQL:output_type -> analytic_service.GetSharingSQLResponse
+	21,  // 142: analytic_service.SearchService.ListFacets:output_type -> analytic_service.ListFacetsResponse
+	23,  // 143: analytic_service.SearchService.GetFacet:output_type -> analytic_service.GetFacetResponse
+	25,  // 144: analytic_service.SearchService.QueryLog:output_type -> analytic_service.LogQueryResponse
+	26,  // 145: analytic_service.SearchService.QueryLogMetrics:output_type -> analytic_service.QueryLogMetricsResponse
+	118, // [118:146] is the sub-list for method output_type
+	90,  // [90:118] is the sub-list for method input_type
+	90,  // [90:90] is the sub-list for extension type_name
+	90,  // [90:90] is the sub-list for extension extendee
+	0,   // [0:90] is the sub-list for field type_name
 }
 
 func init() { file_service_analytic_protos_analytic_service_proto_init() }
@@ -7099,25 +6349,21 @@ func file_service_analytic_protos_analytic_service_proto_init() {
 	if File_service_analytic_protos_analytic_service_proto != nil {
 		return
 	}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[10].OneofWrappers = []any{
-		(*QueryCohortsResponse_Result_)(nil),
-		(*QueryCohortsResponse_Error)(nil),
-	}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[22].OneofWrappers = []any{
+	file_service_analytic_protos_analytic_service_proto_msgTypes[19].OneofWrappers = []any{
 		(*SQLRequest_SqlQuery)(nil),
 		(*SQLRequest_Cursor)(nil),
 	}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[23].OneofWrappers = []any{
+	file_service_analytic_protos_analytic_service_proto_msgTypes[20].OneofWrappers = []any{
 		(*SyncExecuteSQLResponse_Result)(nil),
 		(*SyncExecuteSQLResponse_Error)(nil),
 	}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[26].OneofWrappers = []any{
+	file_service_analytic_protos_analytic_service_proto_msgTypes[23].OneofWrappers = []any{
 		(*ExecutionInfo_Result)(nil),
 		(*ExecutionInfo_Error)(nil),
 	}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[30].OneofWrappers = []any{}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[41].OneofWrappers = []any{}
-	file_service_analytic_protos_analytic_service_proto_msgTypes[64].OneofWrappers = []any{
+	file_service_analytic_protos_analytic_service_proto_msgTypes[27].OneofWrappers = []any{}
+	file_service_analytic_protos_analytic_service_proto_msgTypes[38].OneofWrappers = []any{}
+	file_service_analytic_protos_analytic_service_proto_msgTypes[58].OneofWrappers = []any{
 		(*QuerySegmentationResponse_Result_Matrix)(nil),
 		(*QuerySegmentationResponse_Result_Error)(nil),
 	}
@@ -7127,7 +6373,7 @@ func file_service_analytic_protos_analytic_service_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_service_analytic_protos_analytic_service_proto_rawDesc), len(file_service_analytic_protos_analytic_service_proto_rawDesc)),
 			NumEnums:      9,
-			NumMessages:   79,
+			NumMessages:   69,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

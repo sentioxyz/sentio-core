@@ -29,9 +29,6 @@ type Matrix interface {
     TimeSeriesTimeValue(idx int) time.Time
     TimeSeriesAggValue(idx int) any
     TimeSeriesLabelsValue(idx int) map[string]any
-
-    // Cohort Specific
-    CohortValue(idx int, cohortType CohortResultType) any
 }
 ```
 
@@ -40,12 +37,6 @@ type Matrix interface {
 **Standard Column Names:**
 - `TimeFieldName`: "timestamp" - Standard time column for time-series queries
 - `AggFieldName`: "agg" - Standard aggregation result column
-
-**Cohort Column Names:**
-- `CohortUser`: "user" - User identifier
-- `CohortChain`: "chain" - Chain identifier
-- `CohortUpdatedAt`: "updated_at" - Last update timestamp
-- `CohortAgg`: "total" - Aggregation result
 
 ## Creating a Matrix
 
@@ -108,33 +99,6 @@ FROM events
 GROUP BY timestamp, chain, contract
 ```
 
-### Cohort Access
-
-Convenient accessors for cohort query results:
-
-```go
-// Iterate over cohort results
-for i := 0; i < matrix.Len(); i++ {
-    user := matrix.CohortValue(i, matrix.CohortUser)         // string
-    chain := matrix.CohortValue(i, matrix.CohortChain)       // string
-    updatedAt := matrix.CohortValue(i, matrix.CohortUpdatedAt) // time.Time
-    count := matrix.CohortValue(i, matrix.CohortAgg)         // int64
-
-    fmt.Printf("User %s on %s: %v events\n", user, chain, count)
-}
-```
-
-**Expected Schema:**
-```sql
-SELECT
-    user,          -- Required
-    chain,         -- Optional
-    updated_at,    -- Optional
-    count(*) AS total  -- Required
-FROM cohorts
-GROUP BY user, chain, updated_at
-```
-
 ## Type Handling
 
 The Matrix automatically handles ClickHouse type conversions:
@@ -187,32 +151,6 @@ for i := 0; i < matrix.Len(); i++ {
     chain := labels["chain"].(string)
 
     fmt.Printf("%s [%s]: %f\n", ts, chain, amount)
-}
-```
-
-### Cohort Analysis
-
-```go
-sql := `
-    SELECT
-        user,
-        max(timestamp) AS updated_at,
-        chain,
-        count() AS total
-    FROM events
-    GROUP BY user, chain
-    HAVING total > 10
-`
-
-rows, _ := conn.Query(ctx, sql)
-matrix, _ := matrix.NewMatrix(rows)
-
-// Get active users
-for i := 0; i < matrix.Len(); i++ {
-    user := matrix.CohortValue(i, matrix.CohortUser).(string)
-    count := matrix.CohortValue(i, matrix.CohortAgg).(int64)
-
-    fmt.Printf("User %s: %d events\n", user, count)
 }
 ```
 

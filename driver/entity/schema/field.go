@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"github.com/graph-gophers/graphql-go/types"
 	"github.com/pkg/errors"
+	"regexp"
 	"sentioxyz/sentio-core/common/utils"
 	"strings"
 )
@@ -192,5 +193,31 @@ func GetIndex(f *types.FieldDefinition) (string, bool, error) {
 	if !is {
 		return "", true, fmt.Errorf("argument %s value %q is not a string", IndexDirectiveTypeArgName, arg.String())
 	}
+	if strings.TrimSpace(str) == "" {
+		// same as no argument: the index type follows from the field type
+		return "", true, nil
+	}
+	if !indexTypePattern.MatchString(str) {
+		return "", true, fmt.Errorf("argument %s value %q is not an index type: expect a type name, "+
+			"optionally with literal arguments and a granularity, like %q",
+			IndexDirectiveTypeArgName, str, "ngrambf_v1(3, 256, 2, 0) GRANULARITY 4")
+	}
 	return str, true, nil
 }
+
+// indexTypePattern is everything the type argument of @index may be: the name of a data skipping
+// index type, optionally with arguments, optionally followed by GRANULARITY and a number.
+//
+// The value becomes part of the statement that creates the table, as written, so the shape is
+// deliberately narrow. An argument is a number, a single-quoted word or a bare word, possibly
+// named (`tokenizer = 'ngrams'`): no nested call, no expression, no quoted identifier, and
+// nothing after the granularity, so the value cannot hold anything but an index type.
+var indexTypePattern = func() *regexp.Regexp {
+	const (
+		word  = `[A-Za-z_][A-Za-z0-9_]*`
+		value = `(?:[0-9]+(?:\.[0-9]+)?|'[A-Za-z0-9_]*'|` + word + `)`
+		arg   = `(?:` + word + `\s*=\s*)?` + value
+		args  = `\(\s*(?:` + arg + `(?:\s*,\s*` + arg + `)*)?\s*\)`
+	)
+	return regexp.MustCompile(`^\s*` + word + `\s*(?:` + args + `)?(?:\s+(?i:GRANULARITY)\s+[0-9]+)?\s*$`)
+}()

@@ -123,6 +123,59 @@ type EntityA @entity(immutable: true, sparse: true) {
 	assert.NoError(t, err)
 }
 
+func Test_indexType(t *testing.T) {
+	parse := func(indexType string) error {
+		_, err := ParseAndVerifySchema(fmt.Sprintf(`
+type EntityA @entity(immutable: true, sparse: true) {
+  id: Bytes!
+	propertyA: String @index(type: %q)
+}
+`, indexType))
+		return err
+	}
+	for _, indexType := range []string{
+		"minmax",
+		"bloom_filter",
+		"bloom_filter(0.01)",
+		"set(100)",
+		"SET(100) granularity 2",
+		"ngrambf_v1(3, 256, 2, 0) GRANULARITY 4",
+		"tokenbf_v1(256,2,0)",
+		"vector_similarity('hnsw', 'L2Distance', 768)",
+		"text(tokenizer = 'ngrams', ngram_size = 3)",
+		"  minmax  ",
+		"",
+		"  ",
+	} {
+		assert.NoError(t, parse(indexType), indexType)
+	}
+	// The value is written into the statement that creates the table, so anything that could
+	// continue that statement must be refused.
+	for _, indexType := range []string{
+		"minmax GRANULARITY 1, INDEX x (y) TYPE minmax",
+		"minmax GRANULARITY 1 x",
+		"minmax GRANULARITY",
+		"minmax, b UInt8",
+		"set((SELECT 1))",
+		"set(toUInt8('1'))",
+		"set(1 + 1)",
+		"set('a''b')",
+		"set('a\\')",
+		"minmax) ENGINE = Memory --",
+		"minmax; DROP TABLE x",
+		"`minmax`",
+		"minmax -- x",
+		"minmax /* x */",
+		"set(100",
+		"set 100)",
+	} {
+		err := parse(indexType)
+		if assert.Error(t, err, indexType) {
+			assert.Contains(t, err.Error(), "is not an index type", indexType)
+		}
+	}
+}
+
 func Test_duplicated(t *testing.T) {
 	_, err := ParseAndVerifySchema(`
 type Account @entity {

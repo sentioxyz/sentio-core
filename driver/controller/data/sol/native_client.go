@@ -12,8 +12,10 @@ import (
 	"github.com/cenkalti/backoff/v4"
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
+	"github.com/gagliardetto/solana-go/rpc/jsonrpc"
 	"github.com/pkg/errors"
 
+	"sentioxyz/sentio-core/chain/dial"
 	solcore "sentioxyz/sentio-core/chain/sol"
 	"sentioxyz/sentio-core/common/concurrency"
 	"sentioxyz/sentio-core/common/envconf"
@@ -48,10 +50,15 @@ type nativeClient struct {
 
 func newNativeClient(
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
 ) (Client, error) {
+	cli, err := newNativeRPCClient(endpoint, dialer)
+	if err != nil {
+		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
+	}
 	c := &nativeClient{
 		endpoint:            endpoint,
 		firstBlockNumber:    firstBlockNumber,
@@ -59,10 +66,28 @@ func newNativeClient(
 		getLatestTimeout:    30 * time.Second,
 		resMgr:              concurrency.NewResourceManager(maxConcurrency),
 		stat:                data.NewDefaultCallStatistics(),
-		cli:                 rpc.New(endpoint),
+		cli:                 cli,
 	}
 	c.cachedHeaders, _ = data.NewBlockCache[Block](100000)
 	return c, nil
+}
+
+// nativeRestrictedHTTPTimeout is the request timeout of the HTTP client that takes the place of the default one
+// of solana-go when the dialer is restricted. It is the timeout that default client has.
+const nativeRestrictedHTTPTimeout = 5 * time.Minute
+
+// newNativeRPCClient builds the Solana JSON-RPC client for endpoint. The default HTTP client of solana-go
+// connects anywhere, so with a restricted dialer an HTTP client of that dialer takes its place.
+func newNativeRPCClient(endpoint string, dialer *dial.Dialer) (*rpc.Client, error) {
+	if !dialer.Restricted() {
+		return rpc.New(endpoint), nil
+	}
+	if err := dialer.Check(endpoint); err != nil {
+		return nil, err
+	}
+	return rpc.NewWithCustomRPCClient(jsonrpc.NewClientWithOpts(endpoint, &jsonrpc.RPCClientOpts{
+		HTTPClient: dialer.NewHTTPClient(nativeRestrictedHTTPTimeout),
+	})), nil
 }
 
 var slotSkippedErrorMatcher = regexp.MustCompile(`slot.*was skipped`)

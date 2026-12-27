@@ -8,9 +8,9 @@ import (
 	"github.com/pkg/errors"
 	"github.com/sentioxyz/fuel-go/types"
 
+	"sentioxyz/sentio-core/chain/dial"
 	"sentioxyz/sentio-core/chain/fuel"
 	"sentioxyz/sentio-core/common/concurrency"
-	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/utils"
 	"sentioxyz/sentio-core/driver/controller"
@@ -47,9 +47,12 @@ type client struct {
 	cachedHeaders *data.BlockCache[Block]
 }
 
+// NewClient builds the client for endpoint, connecting to it with dialer: dial.Trusted for an endpoint from
+// the platform's own configuration, dial.UserSupplied for one supplied by the owner of the processor.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
@@ -61,7 +64,7 @@ func NewClient(
 		resMgr:              concurrency.NewResourceManager(maxConcurrency),
 		stat:                data.NewDefaultCallStatistics(),
 	}
-	if cli.cli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	if cli.cli, err = dialer.DialRPC(ctx, endpoint); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.cachedHeaders, _ = data.NewBlockCache[Block](100000)

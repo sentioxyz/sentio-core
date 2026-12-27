@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "safehttp",
+    srcs = ["safehttp.go"],
+    importpath = "sentioxyz/sentio-core/common/safehttp",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "safehttp_test",
+    srcs = ["safehttp_test.go"],
+    embed = [":safehttp"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

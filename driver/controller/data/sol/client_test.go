@@ -10,6 +10,7 @@ import (
 	"github.com/gagliardetto/solana-go/rpc"
 	"github.com/stretchr/testify/assert"
 
+	"sentioxyz/sentio-core/chain/dial"
 	"sentioxyz/sentio-core/driver/controller/data"
 )
 
@@ -19,6 +20,7 @@ func Test_getSkippedBlock(t *testing.T) {
 	cli, _ := NewClient(
 		context.Background(),
 		"https://solana-rpc.publicnode.com",
+		dial.Trusted(),
 		1,
 		10000,
 		time.Second,
@@ -40,6 +42,7 @@ func Test_queryInterval(t *testing.T) {
 	cli, _ := NewClient(
 		context.Background(),
 		"https://solana-rpc.publicnode.com",
+		dial.Trusted(),
 		1,
 		0,
 		time.Second,
@@ -89,7 +92,7 @@ func Test_queryInterval(t *testing.T) {
 // the timeout of the client it runs on: a native client fetches whole jsonParsed blocks and needs far
 // longer than the super node does for an already filtered answer.
 func Test_txFetcherUsesClientFindTransactionsTimeout(t *testing.T) {
-	native, err := newNativeClient("http://127.0.0.1:1", 1, 0, time.Second)
+	native, err := newNativeClient("http://127.0.0.1:1", dial.Trusted(), 1, 0, time.Second)
 	assert.NoError(t, err)
 	supernode := &supernodeClient{}
 
@@ -106,5 +109,30 @@ func Test_txFetcherUsesClientFindTransactionsTimeout(t *testing.T) {
 			config := f.Snapshot().(map[string]any)["config"].(map[string]any)
 			assert.Equal(t, client.FindTransactionsTimeout().String(), config["maxQueryTime"])
 		})
+	}
+}
+
+// Test_refusedEndpointIsNotRetried checks that an endpoint the dialer for user-supplied endpoints refuses fails
+// the construction of the client at once, whichever client the driver version selects, instead of being probed
+// again and again like an endpoint that is down for a while.
+func Test_refusedEndpointIsNotRetried(t *testing.T) {
+	dialer := dial.UserSupplied()
+	if !dialer.Restricted() {
+		t.Skipf("%s is set", dial.AllowPrivateEnv)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second*30)
+	defer cancel()
+	for _, endpoint := range []string{"http://127.0.0.1:1", "http://10.0.0.1:8899", "/var/run/node.sock", "stdio://"} {
+		_, err := endpointSupportsSuperNode(ctx, endpoint, dialer)
+		assert.Truef(t, dial.IsRejected(err), "endpoint %q: %v", endpoint, err)
+		assert.Falsef(t, data.IsNewClientRetryable(err), "endpoint %q: %v", endpoint, err)
+
+		for _, driverVersion := range []int32{1, 2} {
+			cli, err := NewClient(ctx, endpoint, dialer, 1, 0, time.Second, driverVersion)
+			assert.Nilf(t, cli, "endpoint %q, driver version %d", endpoint, driverVersion)
+			assert.Truef(t, dial.IsRejected(err), "endpoint %q, driver version %d: %v", endpoint, driverVersion, err)
+			assert.Falsef(t, data.IsNewClientRetryable(err),
+				"endpoint %q, driver version %d: %v", endpoint, driverVersion, err)
+		}
 	}
 }

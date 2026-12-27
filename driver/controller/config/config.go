@@ -25,7 +25,10 @@ type ChainConfig struct {
 	ProcessingDelayBlocks    uint64
 	KeepSuiEventTypePackage  bool
 	SkipStartBlockValidation bool
-	IsCustomizedEndpoint     bool
+	// IsCustomizedEndpoint states that Endpoint was supplied by the owner of the processor instead of coming
+	// from the platform's own chains config. Such an endpoint is not trusted: the driver must connect to it
+	// with dial.UserSupplied, so that it cannot be used to reach private or cluster-internal addresses.
+	IsCustomizedEndpoint bool
 }
 
 // PatchChainsConfigEnv is the env var that, when set, carries a JSON patch
@@ -61,9 +64,12 @@ func LoadChainsConfig(
 	return chainsConfig, nil
 }
 
+// NewCustomizedChainConfig builds the config of a chain that is only known by an endpoint the owner of the
+// processor supplied, such as the URL a subgraph manifest gives as its network.
 func NewCustomizedChainConfig(chainID, endpoint string) *ChainConfig {
 	return &ChainConfig{
-		ChainID:  chainID,
-		Endpoint: endpoint,
+		ChainID:              chainID,
+		Endpoint:             endpoint,
+		IsCustomizedEndpoint: true,
 	}
 }

@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"sentioxyz/sentio-core/chain/dial"
 	evmchain "sentioxyz/sentio-core/chain/evm"
 	suitypes "sentioxyz/sentio-core/chain/sui/types"
 	"sentioxyz/sentio-core/common/chains"
@@ -231,10 +232,16 @@ func (c *standardStartupController) buildMainController(
 	chainConfig := c.chainConfigs[chainID]
 	if chainConfig.IsCustomizedEndpoint {
 		if err = evmchain.CheckArchiveNode(context.Background(), chainConfig.Endpoint); err != nil {
-			return nil, exitcode.AlwaysRetry, controller.NewExternalError(controller.ErrCodeUnexpectedProcessorConfig,
+			exitCode = exitcode.AlwaysRetry
+			if dial.IsRejected(err) {
+				// refused for what it is, not for failing to answer, so it will be refused again
+				exitCode = exitcode.NeverRetry
+			}
+			return nil, exitCode, controller.NewExternalError(controller.ErrCodeUnexpectedProcessorConfig,
 				errors.Wrapf(err, "invalid customized endpoint %q for chain %s", chainConfig.Endpoint, chainID))
 		}
 	}
+	dialer := endpointDialer(chainID, chainConfig)
 	chainType, hasChain := chains.GetChainType(chains.ChainID(chainID))
 	if !hasChain {
 		return nil, exitcode.NeverRetry, controller.NewExternalError(controller.ErrCodeUnexpectedProcessorConfig,
@@ -250,6 +257,7 @@ func (c *standardStartupController) buildMainController(
 		evmCli, newClientErr := evmdata.NewClient(
 			ctx,
 			chainConfig.Endpoint,
+			dialer,
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			chainConfig.ProcessingDelayBlocks,
@@ -257,7 +265,7 @@ func (c *standardStartupController) buildMainController(
 			time.Second*3,
 		)
 		if newClientErr != nil {
-			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build evm client failed")
+			return nil, exitcode.NeverRetry, newClientError(newClientErr, "build evm client failed")
 		}
 		handlerCtrl = evm.NewHandlerController(c.processor, c.initResult, chainConfig, evmCli, c.processorClients)
 		cli = evmCli
@@ -265,12 +273,13 @@ func (c *standardStartupController) buildMainController(
 		aptosCli, newClientErr := aptosdata.NewClient(
 			ctx,
 			chainConfig.Endpoint,
+			dialer,
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
 		)
 		if newClientErr != nil {
-			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build aptos client failed")
+			return nil, exitcode.NeverRetry, newClientError(newClientErr, "build aptos client failed")
 		}
 		handlerCtrl = aptos.NewHandlerController(c.processor, c.initResult, chainConfig, aptosCli, c.processorClients)
 		cli = aptosCli
@@ -278,12 +287,13 @@ func (c *standardStartupController) buildMainController(
 		suiCli, newClientErr := suidata.NewClient(
 			ctx,
 			chainConfig.Endpoint,
+			dialer,
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
 		)
 		if newClientErr != nil {
-			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build sui client failed")
+			return nil, exitcode.NeverRetry, newClientError(newClientErr, "build sui client failed")
 		}
 		if SuiEnableGRPC(chainID, c.processor.DriverVersion) {
 			handlerCtrl = suigrpc.NewHandlerController(c.processor, c.initResult, chainConfig, suiCli, c.processorClients)
@@ -295,12 +305,13 @@ func (c *standardStartupController) buildMainController(
 		fuelCli, newClientErr := fueldata.NewClient(
 			ctx,
 			chainConfig.Endpoint,
+			dialer,
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
 		)
 		if newClientErr != nil {
-			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build fuel client failed")
+			return nil, exitcode.NeverRetry, newClientError(newClientErr, "build fuel client failed")
 		}
 		handlerCtrl = fuel.NewHandlerController(c.processor, c.initResult, chainConfig, fuelCli, c.processorClients)
 		cli = fuelCli
@@ -308,6 +319,7 @@ func (c *standardStartupController) buildMainController(
 		solCli, newClientErr := soldata.NewClient(
 			ctx,
 			chainConfig.Endpoint,
+			dialer,
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
@@ -320,7 +332,7 @@ func (c *standardStartupController) buildMainController(
 			if data.IsNewClientRetryable(newClientErr) {
 				return nil, exitcode.AlwaysRetry, errors.Wrapf(newClientErr, "build sol client failed")
 			}
-			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build sol client failed")
+			return nil, exitcode.NeverRetry, newClientError(newClientErr, "build sol client failed")
 		}
 		handlerCtrl = sol.NewHandlerController(c.processor, c.initResult, chainConfig, solCli, c.processorClients)
 		cli = solCli

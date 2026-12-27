@@ -7,12 +7,12 @@ import (
 	"strings"
 	"time"
 
+	"sentioxyz/sentio-core/chain/dial"
 	"sentioxyz/sentio-core/chain/move"
 	"sentioxyz/sentio-core/chain/sui"
 	"sentioxyz/sentio-core/chain/sui/types"
 	"sentioxyz/sentio-core/common/concurrency"
 	"sentioxyz/sentio-core/common/envconf"
-	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/set"
 	"sentioxyz/sentio-core/common/utils"
@@ -114,9 +114,12 @@ type client struct {
 	cachedPackageHistory *lru.Cache[string, []string]
 }
 
+// NewClient builds the client for endpoint, connecting to it with dialer: dial.Trusted for an endpoint from
+// the platform's own configuration, dial.UserSupplied for one supplied by the owner of the processor.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
@@ -128,7 +131,7 @@ func NewClient(
 		resMgr:              concurrency.NewResourceManager(maxConcurrency),
 		stat:                data.NewDefaultCallStatistics(),
 	}
-	if cli.cli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	if cli.cli, err = dialer.DialRPC(ctx, endpoint); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.cachedSimpleBlock, _ = data.NewBlockCache[SimpleBlock](100000)

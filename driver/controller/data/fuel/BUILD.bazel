@@ -11,9 +11,9 @@ go_library(
     importpath = "sentioxyz/sentio-core/driver/controller/data/fuel",
     visibility = ["//visibility:public"],
     deps = [
+        "//chain/dial",
         "//chain/fuel",
         "//common/concurrency",
-        "//common/https",
         "//common/log",
         "//common/utils",
         "//driver/controller",

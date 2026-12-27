@@ -19,6 +19,7 @@ go_library(
     deps = [
         "//chain/chain",
         "//chain/clientpool",
+        "//chain/dial",
         "//common/chains",
         "//common/errgroup",
         "//common/https",
@@ -45,6 +46,7 @@ go_test(
         "client_reinit_test.go",
         "client_state_guard_test.go",
         "header_types_test.go",
+        "node_utils_test.go",
         "receipt_types_test.go",
         "rpc_types_ex_test.go",
         "rpc_types_test.go",
@@ -55,6 +57,7 @@ go_test(
     embedsrcs = ["testdata/trace-types.json"],
     deps = [
         "//chain/clientpool",
+        "//chain/dial",
         "//common/utils",
         "@com_github_ethereum_go_ethereum//common",
         "@com_github_ethereum_go_ethereum//common/hexutil",

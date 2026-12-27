@@ -14,11 +14,11 @@ go_library(
     importpath = "sentioxyz/sentio-core/driver/controller/data/evm",
     visibility = ["//visibility:public"],
     deps = [
+        "//chain/dial",
         "//chain/evm",
         "//common/concurrency",
         "//common/envconf",
         "//common/errgroup",
-        "//common/https",
         "//common/log",
         "//common/set",
         "//common/utils",

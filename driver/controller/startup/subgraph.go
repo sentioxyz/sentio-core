@@ -4,6 +4,7 @@ import (
 	"context"
 	"time"
 
+	"sentioxyz/sentio-core/chain/dial"
 	evmchain "sentioxyz/sentio-core/chain/evm"
 	"sentioxyz/sentio-core/common/chains"
 	"sentioxyz/sentio-core/driver/controller"
@@ -57,8 +58,14 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 			// chainConfig.Endpoint is not in the manifest file, it is in the NetworkOverrides,
 			// so need to check archive node here
 			if err = evmchain.CheckArchiveNode(ctx, chainConfig.Endpoint); err != nil {
-				return nil, exitcode.AlwaysRetry, errors.Wrapf(err,
-					"invalid customized endpoint %q for chain %s", chainConfig.Endpoint, chainID)
+				rejected := dial.IsRejected(err)
+				err = errors.Wrapf(err, "invalid customized endpoint %q for chain %s", chainConfig.Endpoint, chainID)
+				if rejected {
+					// refused for what it is, not for failing to answer, so it will be refused again
+					return nil, exitcode.NeverRetry,
+						controller.NewExternalError(controller.ErrCodeUnexpectedProcessorConfig, err)
+				}
+				return nil, exitcode.AlwaysRetry, err
 			}
 		}
 	} else {
@@ -68,6 +75,7 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 	client, err = evm.NewClient(
 		ctx,
 		chainConfig.Endpoint,
+		endpointDialer(chainID, chainConfig),
 		int(controller.ClientMaxConcurrency),
 		chainConfig.StartBlockOverride,
 		chainConfig.ProcessingDelayBlocks,
@@ -75,7 +83,7 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 		time.Second*3,
 	)
 	if err != nil {
-		return nil, exitcode.NeverRetry, errors.Wrapf(err, "build evm client failed")
+		return nil, exitcode.NeverRetry, newClientError(err, "build evm client failed")
 	}
 	// handler controller
 	var handlerCtrl *subgraph.HandlerController

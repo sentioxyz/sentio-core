@@ -7,6 +7,7 @@ import (
 	"github.com/ethereum/go-ethereum/rpc"
 	"github.com/pkg/errors"
 	"sentioxyz/sentio-core/chain/clientpool"
+	"sentioxyz/sentio-core/chain/dial"
 	"sentioxyz/sentio-core/common/log"
 	"time"
 )
@@ -78,6 +79,9 @@ func getMissStateBlock(
 	return 0, nil, nil
 }
 
+// CheckArchiveNode checks that endpoint, a node supplied by a user, is an archive node. Like every user-supplied
+// endpoint it is dialed with dial.UserSupplied: it has to be a network URL and is only connected to at public
+// addresses, and an error for which dial.IsRejected holds says it was refused for that reason.
 func CheckArchiveNode(ctx context.Context, endpoint string) error {
 	ctx, logger := log.FromContext(ctx, "endpoint", endpoint)
 	const (
@@ -86,7 +90,7 @@ func CheckArchiveNode(ctx context.Context, endpoint string) error {
 	)
 	buildClientCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	cli, err := rpc.DialOptions(buildClientCtx, endpoint)
+	cli, err := dial.UserSupplied().DialRPC(buildClientCtx, endpoint)
 	if err != nil {
 		return err
 	}

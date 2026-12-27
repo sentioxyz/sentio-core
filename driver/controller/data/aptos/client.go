@@ -8,9 +8,9 @@ import (
 	"time"
 
 	"sentioxyz/sentio-core/chain/aptos"
+	"sentioxyz/sentio-core/chain/dial"
 	"sentioxyz/sentio-core/common/concurrency"
 	"sentioxyz/sentio-core/common/errgroup"
-	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/set"
 	"sentioxyz/sentio-core/common/utils"
@@ -74,9 +74,12 @@ type client struct {
 	cachedMinimalistTxn *data.BlockCache[MinimalistTransaction]
 }
 
+// NewClient builds the client for endpoint, connecting to it with dialer: dial.Trusted for an endpoint from
+// the platform's own configuration, dial.UserSupplied for one supplied by the owner of the processor.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	firstTxnVersion int64,
 	watchLatestInterval time.Duration,
@@ -89,13 +92,13 @@ func NewClient(
 		stat:                data.NewDefaultCallStatistics(),
 	}
 	var err error
-	if cli.rpcCli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	if cli.rpcCli, err = dialer.DialRPC(ctx, endpoint); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.rawCli, err = aptossdk.NewNodeClientWithHttpClient(
 		fmt.Sprintf("%s/v1", strings.TrimRight(endpoint, "/")),
 		0,
-		https.NewClient(https.WithTimeout(time.Minute)))
+		dialer.NewHTTPClient(time.Minute))
 	if err != nil {
 		return nil, errors.Wrapf(err, "build aptos node client with endpoint %s failed", endpoint)
 	}

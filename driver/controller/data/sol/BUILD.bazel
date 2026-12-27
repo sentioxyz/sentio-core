@@ -12,10 +12,10 @@ go_library(
     importpath = "sentioxyz/sentio-core/driver/controller/data/sol",
     visibility = ["//visibility:public"],
     deps = [
+        "//chain/dial",
         "//chain/sol",
         "//common/concurrency",
         "//common/envconf",
-        "//common/https",
         "//common/log",
         "//common/set",
         "//common/utils",
@@ -26,6 +26,7 @@ go_library(
         "@com_github_ethereum_go_ethereum//rpc",
         "@com_github_gagliardetto_solana_go//:solana-go",
         "@com_github_gagliardetto_solana_go//rpc",
+        "@com_github_gagliardetto_solana_go//rpc/jsonrpc",
         "@com_github_pkg_errors//:errors",
     ],
 )
@@ -35,6 +36,7 @@ go_test(
     srcs = ["client_test.go"],
     embed = [":sol"],
     deps = [
+        "//chain/dial",
         "//driver/controller/data",
         "@com_github_gagliardetto_solana_go//:solana-go",
         "@com_github_gagliardetto_solana_go//rpc",

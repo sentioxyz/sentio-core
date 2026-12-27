@@ -12,9 +12,9 @@ import (
 	"github.com/gagliardetto/solana-go"
 	"github.com/pkg/errors"
 
+	"sentioxyz/sentio-core/chain/dial"
 	solcore "sentioxyz/sentio-core/chain/sol"
 	"sentioxyz/sentio-core/common/concurrency"
-	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/utils"
 	"sentioxyz/sentio-core/driver/controller"
@@ -83,9 +83,13 @@ type supernodeClient struct {
 // processor is old (DriverVersion < 2) or the endpoint is not a super node (no sol_getLatestHeader),
 // and the super-node client otherwise. Only sol_mainnet runs a super node (ClickHouse + BigQuery);
 // other sol chains fall back to native RPC.
+//
+// The endpoint is connected to with dialer: dial.Trusted for an endpoint from the platform's own configuration,
+// dial.UserSupplied for one supplied by the owner of the processor.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
@@ -94,9 +98,9 @@ func NewClient(
 	_, logger := log.FromContext(ctx)
 	if driverVersion < 2 {
 		logger.Infof("sol: driver version %d < 2, using native Solana RPC at %s", driverVersion, endpoint)
-		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval)
+		return newNativeClient(endpoint, dialer, maxConcurrency, firstBlockNumber, watchLatestInterval)
 	}
-	supported, err := endpointSupportsSuperNode(ctx, endpoint)
+	supported, err := endpointSupportsSuperNode(ctx, endpoint, dialer)
 	if err != nil {
 		// The probe kept hitting transient/HTTP/timeout errors and never got a definitive answer.
 		// Surface the retryable NewClient error so the controller restarts the pod and tries again,
@@ -105,17 +109,18 @@ func NewClient(
 	}
 	if !supported {
 		logger.Infof("sol: endpoint %s does not support sol_getLatestHeader, using native Solana RPC", endpoint)
-		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval)
+		return newNativeClient(endpoint, dialer, maxConcurrency, firstBlockNumber, watchLatestInterval)
 	}
 	// firstBlockNumber is intentionally not passed: the super node is backed by ClickHouse + BigQuery,
 	// so it serves the full available history and bounds the start range itself (range store +
 	// BigQuery retention floor). The driver imposes no client-side first block.
-	return newSupernodeClient(ctx, endpoint, maxConcurrency, watchLatestInterval)
+	return newSupernodeClient(ctx, endpoint, dialer, maxConcurrency, watchLatestInterval)
 }
 
 func newSupernodeClient(
 	ctx context.Context,
 	endpoint string,
+	dialer *dial.Dialer,
 	maxConcurrency int,
 	watchLatestInterval time.Duration,
 ) (Client, error) {
@@ -126,7 +131,7 @@ func newSupernodeClient(
 		stat:                data.NewDefaultCallStatistics(),
 	}
 	var err error
-	if cli.cli, err = ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	if cli.cli, err = dialer.DialRPC(ctx, endpoint); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.cachedHeaders, _ = data.NewBlockCache[Block](100000)
@@ -153,7 +158,10 @@ const superNodeProbeMaxAttempts = 20
 //
 // Transient failures are retried with exponential backoff up to superNodeProbeMaxAttempts times, each
 // logged. Only definitive answers (super node / not a super node) are cached per endpoint.
-func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, error) {
+//
+// An endpoint the dialer refuses (dial.IsRejected) is not a transient failure: it is returned at once, as it
+// is, so the caller does not retry.
+func endpointSupportsSuperNode(ctx context.Context, endpoint string, dialer *dial.Dialer) (bool, error) {
 	if v, ok := superNodeProbeCache.Load(endpoint); ok {
 		return v.(bool), nil
 	}
@@ -163,7 +171,10 @@ func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, erro
 	attempt := 0
 	operation := func() error {
 		attempt++
-		probe, err := ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(https.DefaultClient))
+		probe, err := dialer.DialRPC(ctx, endpoint)
+		if dial.IsRejected(err) {
+			return backoff.Permanent(err)
+		}
 		if err != nil {
 			logger.Warnf("sol: probe dial to %s failed (attempt %d/%d): %v; will retry",
 				endpoint, attempt, superNodeProbeMaxAttempts, err)
@@ -189,6 +200,9 @@ func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, erro
 			supported = false
 			return nil
 		}
+		if dial.IsRejected(err) {
+			return backoff.Permanent(err)
+		}
 		// Anything else (HTTP error, timeout, connection reset, ...) is transient: retry.
 		logger.Warnf("sol: probe sol_getLatestHeader at %s failed (attempt %d/%d): %v; will retry",
 			endpoint, attempt, superNodeProbeMaxAttempts, err)
@@ -201,6 +215,9 @@ func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, erro
 	// WithMaxRetries(n) allows n retries after the initial attempt → superNodeProbeMaxAttempts total.
 	retry := backoff.WithContext(backoff.WithMaxRetries(bo, superNodeProbeMaxAttempts-1), ctx)
 	if err := backoff.Retry(operation, retry); err != nil {
+		if dial.IsRejected(err) {
+			return false, errors.Wrapf(err, "sol: probing super-node support at %s failed", endpoint)
+		}
 		return false, data.NewClientRetryable(
 			fmt.Sprintf("sol: probing super-node support at %s kept failing after %d attempts", endpoint, superNodeProbeMaxAttempts),
 			err,

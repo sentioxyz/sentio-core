@@ -13,9 +13,9 @@ go_library(
     visibility = ["//visibility:public"],
     deps = [
         "//chain/aptos",
+        "//chain/dial",
         "//common/concurrency",
         "//common/errgroup",
-        "//common/https",
         "//common/log",
         "//common/set",
         "//common/utils",

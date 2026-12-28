@@ -6,6 +6,7 @@ import (
 
 	evmchain "sentioxyz/sentio-core/chain/evm"
 	"sentioxyz/sentio-core/common/chains"
+	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/driver/controller"
 	"sentioxyz/sentio-core/driver/controller/config"
 	"sentioxyz/sentio-core/driver/controller/data/evm"
@@ -44,8 +45,12 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 	chainID, endpoint, _ := manifest.GetChainID(mf.GetNetwork(), false)
 	var client evm.Client
 	var chainConfig *config.ChainConfig
+	// An endpoint from the manifest or the network overrides comes from the user, so the data client reaches
+	// it as an untrusted one. The manifest one was checked by CheckArchiveNode when the manifest was loaded.
+	var httpOpts []https.Option
 	if chainID == manifest.CustomizedChainID {
 		chainConfig = config.NewCustomizedChainConfig(manifest.CustomizedChainID, endpoint)
+		httpOpts = append(httpOpts, https.WithUntrustedEndpoint())
 	} else if chains.IsEVMChains(chainID) {
 		var has bool
 		chainConfig, has = c.chainConfigs[chainID]
@@ -60,6 +65,7 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 				return nil, exitcode.AlwaysRetry, errors.Wrapf(err,
 					"invalid customized endpoint %q for chain %s", chainConfig.Endpoint, chainID)
 			}
+			httpOpts = append(httpOpts, https.WithUntrustedEndpoint())
 		}
 	} else {
 		return nil, exitcode.NeverRetry, controller.NewExternalError(controller.ErrCodeInvalidSubgraphManifest,
@@ -73,6 +79,7 @@ func (c *subgraphStartupController) buildMainControllers(ctx context.Context) (
 		chainConfig.ProcessingDelayBlocks,
 		controller.SubscribeMinWatchInterval,
 		time.Second*3,
+		httpOpts...,
 	)
 	if err != nil {
 		return nil, exitcode.NeverRetry, errors.Wrapf(err, "build evm client failed")

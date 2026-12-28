@@ -8,6 +8,7 @@ go_library(
     deps = [
         "//common/chains",
         "//common/gonanoid",
+        "//common/https",
         "//common/log",
         "//common/utils",
         "//service/common/errors",
@@ -21,7 +22,10 @@ go_library(
 
 go_test(
     name = "models_test",
-    srcs = ["reason_kind_test.go"],
+    srcs = [
+        "network_override_test.go",
+        "reason_kind_test.go",
+    ],
     embed = [":models"],
     deps = [
         "//service/processor/protos",

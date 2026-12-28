@@ -120,6 +120,9 @@ func (s *Service) FinishUpload(
 	if err := CheckSDKVersion(req.SdkVersion); err != nil {
 		return nil, err
 	}
+	if err := models.CheckNetworkOverrides(req.NetworkOverrides); err != nil {
+		return nil, status.Error(codes.InvalidArgument, err.Error())
+	}
 	logger := log.WithContext(ctx)
 	owner, slug, ok := strings.Cut(req.ProjectSlug, "/")
 	var project *commonmodels.Project
@@ -390,6 +393,9 @@ func (s *Service) FinishBatchUpload(
 ) (*protos.FinishBatchUploadResponse, error) {
 	if err := CheckSDKVersion(req.SdkVersion); err != nil {
 		return nil, err
+	}
+	if err := models.CheckNetworkOverrides(req.NetworkOverrides); err != nil {
+		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 	logger := log.WithContext(ctx)
 	var project *commonmodels.Project

@@ -3,6 +3,7 @@ package sol
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"strings"
 	"sync"
 	"time"
@@ -82,7 +83,9 @@ type supernodeClient struct {
 // NewClient selects the data client for a sol chain. It uses the native Solana RPC client when the
 // processor is old (DriverVersion < 2) or the endpoint is not a super node (no sol_getLatestHeader),
 // and the super-node client otherwise. Only sol_mainnet runs a super node (ClickHouse + BigQuery);
-// other sol chains fall back to native RPC.
+// other sol chains fall back to native RPC. httpOpts, when given, make every client (and the probe) reach
+// the endpoint through an HTTP client of its own built with them, instead of the shared one: the driver
+// passes https.WithUntrustedEndpoint() for a customized endpoint.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
@@ -90,13 +93,15 @@ func NewClient(
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
 	driverVersion int32,
+	httpOpts ...https.Option,
 ) (Client, error) {
 	_, logger := log.FromContext(ctx)
 	if driverVersion < 2 {
 		logger.Infof("sol: driver version %d < 2, using native Solana RPC at %s", driverVersion, endpoint)
-		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval)
+		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval, httpOpts...)
 	}
-	supported, err := endpointSupportsSuperNode(ctx, endpoint)
+	httpClient := https.NewClientOrDefault(httpOpts...)
+	supported, err := endpointSupportsSuperNode(ctx, endpoint, httpClient)
 	if err != nil {
 		// The probe kept hitting transient/HTTP/timeout errors and never got a definitive answer.
 		// Surface the retryable NewClient error so the controller restarts the pod and tries again,
@@ -105,12 +110,12 @@ func NewClient(
 	}
 	if !supported {
 		logger.Infof("sol: endpoint %s does not support sol_getLatestHeader, using native Solana RPC", endpoint)
-		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval)
+		return newNativeClient(endpoint, maxConcurrency, firstBlockNumber, watchLatestInterval, httpOpts...)
 	}
 	// firstBlockNumber is intentionally not passed: the super node is backed by ClickHouse + BigQuery,
 	// so it serves the full available history and bounds the start range itself (range store +
 	// BigQuery retention floor). The driver imposes no client-side first block.
-	return newSupernodeClient(ctx, endpoint, maxConcurrency, watchLatestInterval)
+	return newSupernodeClient(ctx, endpoint, maxConcurrency, watchLatestInterval, httpClient)
 }
 
 func newSupernodeClient(
@@ -118,6 +123,7 @@ func newSupernodeClient(
 	endpoint string,
 	maxConcurrency int,
 	watchLatestInterval time.Duration,
+	httpClient *http.Client,
 ) (Client, error) {
 	cli := &supernodeClient{
 		endpoint:            endpoint,
@@ -126,7 +132,7 @@ func newSupernodeClient(
 		stat:                data.NewDefaultCallStatistics(),
 	}
 	var err error
-	if cli.cli, err = ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	if cli.cli, err = ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(httpClient)); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.cachedHeaders, _ = data.NewBlockCache[Block](100000)
@@ -153,7 +159,7 @@ const superNodeProbeMaxAttempts = 20
 //
 // Transient failures are retried with exponential backoff up to superNodeProbeMaxAttempts times, each
 // logged. Only definitive answers (super node / not a super node) are cached per endpoint.
-func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, error) {
+func endpointSupportsSuperNode(ctx context.Context, endpoint string, httpClient *http.Client) (bool, error) {
 	if v, ok := superNodeProbeCache.Load(endpoint); ok {
 		return v.(bool), nil
 	}
@@ -163,7 +169,7 @@ func endpointSupportsSuperNode(ctx context.Context, endpoint string) (bool, erro
 	attempt := 0
 	operation := func() error {
 		attempt++
-		probe, err := ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(https.DefaultClient))
+		probe, err := ethrpc.DialOptions(ctx, endpoint, ethrpc.WithHTTPClient(httpClient))
 		if err != nil {
 			logger.Warnf("sol: probe dial to %s failed (attempt %d/%d): %v; will retry",
 				endpoint, attempt, superNodeProbeMaxAttempts, err)

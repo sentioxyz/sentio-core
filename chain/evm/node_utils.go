@@ -7,6 +7,7 @@ import (
 	"github.com/ethereum/go-ethereum/rpc"
 	"github.com/pkg/errors"
 	"sentioxyz/sentio-core/chain/clientpool"
+	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"time"
 )
@@ -78,15 +79,23 @@ func getMissStateBlock(
 	return 0, nil, nil
 }
 
+// untrustedHTTPClient is the client CheckArchiveNode reaches the endpoint with.
+var untrustedHTTPClient = https.NewClient(https.WithUntrustedEndpoint())
+
+// CheckArchiveNode checks that endpoint, which comes from a user, is an http(s) EVM node holding the
+// state of old blocks. It reaches the endpoint as an untrusted one (see https.WithUntrustedEndpoint).
 func CheckArchiveNode(ctx context.Context, endpoint string) error {
 	ctx, logger := log.FromContext(ctx, "endpoint", endpoint)
 	const (
 		timeout    = time.Second * 3
 		retryTimes = 3
 	)
+	if err := https.CheckUntrustedEndpointURL(endpoint); err != nil {
+		return err
+	}
 	buildClientCtx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
-	cli, err := rpc.DialOptions(buildClientCtx, endpoint)
+	cli, err := rpc.DialOptions(buildClientCtx, endpoint, rpc.WithHTTPClient(untrustedHTTPClient))
 	if err != nil {
 		return err
 	}

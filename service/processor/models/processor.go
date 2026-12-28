@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"sentioxyz/sentio-core/common/chains"
+	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -119,6 +120,20 @@ func BuildNetworkOverrides(data []*protos.NetworkOverride) []NetworkOverride {
 		}
 	}
 	return networkOverrides
+}
+
+// CheckNetworkOverrides checks the endpoints of the network overrides of an upload. They come from the user
+// and the driver will connect to them, so each must be an http or https URL.
+func CheckNetworkOverrides(data []*protos.NetworkOverride) error {
+	for _, no := range data {
+		if len(no.GetHost()) == 0 {
+			continue
+		}
+		if err := https.CheckUntrustedEndpointURL(no.GetHost()); err != nil {
+			return fmt.Errorf("invalid network override for chain %s: %w", no.GetChain(), err)
+		}
+	}
+	return nil
 }
 
 func ParseNetworkOverrides(data []NetworkOverride) []*protos.NetworkOverride {

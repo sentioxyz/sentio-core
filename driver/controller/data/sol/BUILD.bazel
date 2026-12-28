@@ -26,6 +26,7 @@ go_library(
         "@com_github_ethereum_go_ethereum//rpc",
         "@com_github_gagliardetto_solana_go//:solana-go",
         "@com_github_gagliardetto_solana_go//rpc",
+        "@com_github_gagliardetto_solana_go//rpc/jsonrpc",
         "@com_github_pkg_errors//:errors",
     ],
 )

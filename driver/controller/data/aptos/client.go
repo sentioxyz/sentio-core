@@ -74,12 +74,16 @@ type client struct {
 	cachedMinimalistTxn *data.BlockCache[MinimalistTransaction]
 }
 
+// NewClient builds the data client of endpoint. httpOpts, when given, make it reach the endpoint through an
+// HTTP client of its own built with them, instead of the shared one: the driver passes
+// https.WithUntrustedEndpoint() for a customized endpoint.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
 	maxConcurrency int,
 	firstTxnVersion int64,
 	watchLatestInterval time.Duration,
+	httpOpts ...https.Option,
 ) (Client, error) {
 	cli := &client{
 		endpoint:            endpoint,
@@ -89,13 +93,14 @@ func NewClient(
 		stat:                data.NewDefaultCallStatistics(),
 	}
 	var err error
-	if cli.rpcCli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	httpClient := https.NewClientOrDefault(httpOpts...)
+	if cli.rpcCli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(httpClient)); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.rawCli, err = aptossdk.NewNodeClientWithHttpClient(
 		fmt.Sprintf("%s/v1", strings.TrimRight(endpoint, "/")),
 		0,
-		https.NewClient(https.WithTimeout(time.Minute)))
+		https.NewClient(append([]https.Option{https.WithTimeout(time.Minute)}, httpOpts...)...))
 	if err != nil {
 		return nil, errors.Wrapf(err, "build aptos node client with endpoint %s failed", endpoint)
 	}

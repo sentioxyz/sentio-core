@@ -121,6 +121,9 @@ type client struct {
 	cachedERC20AddrCheckResult *lru.Cache[string, bool]
 }
 
+// NewClient builds the data client of endpoint. httpOpts, when given, make it reach the endpoint through an
+// HTTP client of its own built with them, instead of the shared one: the driver passes
+// https.WithUntrustedEndpoint() for a customized endpoint.
 func NewClient(
 	ctx context.Context,
 	endpoint string,
@@ -129,6 +132,7 @@ func NewClient(
 	latestDelayBlockNumber uint64,
 	watchLatestInterval time.Duration,
 	getLatestTimeout time.Duration,
+	httpOpts ...https.Option,
 ) (c Client, err error) {
 	cli := &client{
 		endpoint:               endpoint,
@@ -140,7 +144,8 @@ func NewClient(
 		stat:                   data.NewDefaultCallStatistics(),
 		unsupportedMethods:     set.NewSafe[string](),
 	}
-	if cli.cli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(https.DefaultClient)); err != nil {
+	httpClient := https.NewClientOrDefault(httpOpts...)
+	if cli.cli, err = rpc.DialOptions(ctx, endpoint, rpc.WithHTTPClient(httpClient)); err != nil {
 		return nil, errors.Wrapf(err, "dial to %s failed", endpoint)
 	}
 	cli.cachedHeaders, _ = data.NewBlockCache[BlockHeader](10000)

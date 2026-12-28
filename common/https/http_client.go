@@ -1,6 +1,7 @@
 package https
 
 import (
+	"net"
 	"net/http"
 	"time"
 
@@ -27,6 +28,7 @@ type config struct {
 	maxIdleConnsPerHost int
 	maxIdleConns        int
 	timeout             time.Duration
+	untrusted           bool
 }
 
 type Option func(*config)
@@ -40,18 +42,35 @@ func NewClient(opts ...Option) *http.Client {
 	for _, opt := range opts {
 		opt(&c)
 	}
-	return &http.Client{
-		Transport: monitoring.NewWrappedTraceRoundTripper(&http.Transport{
-			Proxy:                 http.ProxyFromEnvironment,
-			ForceAttemptHTTP2:     true,
-			MaxIdleConns:          c.maxIdleConns,
-			MaxIdleConnsPerHost:   c.maxIdleConnsPerHost,
-			IdleConnTimeout:       90 * time.Second,
-			TLSHandshakeTimeout:   10 * time.Second,
-			ExpectContinueTimeout: 1 * time.Second,
-		}),
-		Timeout: c.timeout,
+	transport := &http.Transport{
+		Proxy:                 http.ProxyFromEnvironment,
+		ForceAttemptHTTP2:     true,
+		MaxIdleConns:          c.maxIdleConns,
+		MaxIdleConnsPerHost:   c.maxIdleConnsPerHost,
+		IdleConnTimeout:       90 * time.Second,
+		TLSHandshakeTimeout:   10 * time.Second,
+		ExpectContinueTimeout: 1 * time.Second,
 	}
+	client := &http.Client{Timeout: c.timeout}
+	var roundTripper http.RoundTripper = transport
+	if c.untrusted {
+		dialer := &net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second, Control: checkDialAddress}
+		transport.DialContext = dialer.DialContext
+		transport.Proxy = nil
+		client.CheckRedirect = refuseRedirect
+		roundTripper = untrustedErrorBodyFilter{next: transport}
+	}
+	client.Transport = monitoring.NewWrappedTraceRoundTripper(roundTripper)
+	return client
+}
+
+// NewClientOrDefault returns DefaultClient when no option is given, and a new client built with the
+// options otherwise.
+func NewClientOrDefault(opts ...Option) *http.Client {
+	if len(opts) == 0 {
+		return DefaultClient
+	}
+	return NewClient(opts...)
 }
 
 func WithMaxIdleConns(maxIdleConns int) Option {

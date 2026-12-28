@@ -28,6 +28,7 @@ go_library(
         "//common/envconf",
         "//common/errgroup",
         "//common/gonanoid",
+        "//common/https",
         "//common/log",
         "//common/protojson",
         "//common/set",

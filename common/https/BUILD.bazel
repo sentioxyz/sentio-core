@@ -1,12 +1,26 @@
-load("@rules_go//go:def.bzl", "go_library")
+load("@rules_go//go:def.bzl", "go_library", "go_test")
 
 go_library(
     name = "https",
-    srcs = ["http_client.go"],
+    srcs = [
+        "http_client.go",
+        "untrusted.go",
+    ],
     importpath = "sentioxyz/sentio-core/common/https",
     visibility = ["//visibility:public"],
     deps = [
         "//common/envconf",
         "//common/monitoring",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "https_test",
+    srcs = ["untrusted_test.go"],
+    embed = [":https"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
     ],
 )

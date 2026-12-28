@@ -12,11 +12,13 @@ import (
 	"github.com/cenkalti/backoff/v4"
 	"github.com/gagliardetto/solana-go"
 	"github.com/gagliardetto/solana-go/rpc"
+	"github.com/gagliardetto/solana-go/rpc/jsonrpc"
 	"github.com/pkg/errors"
 
 	solcore "sentioxyz/sentio-core/chain/sol"
 	"sentioxyz/sentio-core/common/concurrency"
 	"sentioxyz/sentio-core/common/envconf"
+	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/utils"
 	"sentioxyz/sentio-core/driver/controller"
@@ -51,7 +53,13 @@ func newNativeClient(
 	maxConcurrency int,
 	firstBlockNumber int64,
 	watchLatestInterval time.Duration,
+	httpOpts ...https.Option,
 ) (Client, error) {
+	cli := rpc.New(endpoint)
+	if len(httpOpts) > 0 {
+		cli = rpc.NewWithCustomRPCClient(
+			jsonrpc.NewClientWithOpts(endpoint, &jsonrpc.RPCClientOpts{HTTPClient: https.NewClient(httpOpts...)}))
+	}
 	c := &nativeClient{
 		endpoint:            endpoint,
 		firstBlockNumber:    firstBlockNumber,
@@ -59,7 +67,7 @@ func newNativeClient(
 		getLatestTimeout:    30 * time.Second,
 		resMgr:              concurrency.NewResourceManager(maxConcurrency),
 		stat:                data.NewDefaultCallStatistics(),
-		cli:                 rpc.New(endpoint),
+		cli:                 cli,
 	}
 	c.cachedHeaders, _ = data.NewBlockCache[Block](100000)
 	return c, nil

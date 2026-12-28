@@ -11,6 +11,7 @@ import (
 	evmchain "sentioxyz/sentio-core/chain/evm"
 	suitypes "sentioxyz/sentio-core/chain/sui/types"
 	"sentioxyz/sentio-core/common/chains"
+	"sentioxyz/sentio-core/common/https"
 	"sentioxyz/sentio-core/common/log"
 	"sentioxyz/sentio-core/common/protojson"
 	"sentioxyz/sentio-core/common/set"
@@ -229,11 +230,14 @@ func (c *standardStartupController) buildMainController(
 	chainID string,
 ) (ctrl *controller.MainController, exitCode exitcode.Code, err error) {
 	chainConfig := c.chainConfigs[chainID]
+	// A customized endpoint comes from the user, so the data client reaches it as an untrusted one.
+	var httpOpts []https.Option
 	if chainConfig.IsCustomizedEndpoint {
 		if err = evmchain.CheckArchiveNode(context.Background(), chainConfig.Endpoint); err != nil {
 			return nil, exitcode.AlwaysRetry, controller.NewExternalError(controller.ErrCodeUnexpectedProcessorConfig,
 				errors.Wrapf(err, "invalid customized endpoint %q for chain %s", chainConfig.Endpoint, chainID))
 		}
+		httpOpts = append(httpOpts, https.WithUntrustedEndpoint())
 	}
 	chainType, hasChain := chains.GetChainType(chains.ChainID(chainID))
 	if !hasChain {
@@ -255,6 +259,7 @@ func (c *standardStartupController) buildMainController(
 			chainConfig.ProcessingDelayBlocks,
 			controller.SubscribeMinWatchInterval,
 			time.Second*3,
+			httpOpts...,
 		)
 		if newClientErr != nil {
 			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build evm client failed")
@@ -268,6 +273,7 @@ func (c *standardStartupController) buildMainController(
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
+			httpOpts...,
 		)
 		if newClientErr != nil {
 			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build aptos client failed")
@@ -281,6 +287,7 @@ func (c *standardStartupController) buildMainController(
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
+			httpOpts...,
 		)
 		if newClientErr != nil {
 			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build sui client failed")
@@ -298,6 +305,7 @@ func (c *standardStartupController) buildMainController(
 			int(controller.ClientMaxConcurrency),
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
+			httpOpts...,
 		)
 		if newClientErr != nil {
 			return nil, exitcode.NeverRetry, errors.Wrapf(newClientErr, "build fuel client failed")
@@ -312,6 +320,7 @@ func (c *standardStartupController) buildMainController(
 			chainConfig.StartBlockOverride,
 			controller.SubscribeMinWatchInterval,
 			c.processor.DriverVersion,
+			httpOpts...,
 		)
 		if newClientErr != nil {
 			// A retryable NewClient error (e.g. the super-node probe kept hitting transient HTTP/timeout

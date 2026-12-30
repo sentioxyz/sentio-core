@@ -121,7 +121,9 @@ func NewPostgresStore(dsn string, stateKey string) (*PostgresStore, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := db.AutoMigrate(&StateRow{}, &IndexerInfoRow{}, &ProcessorAllocationRow{}, &ProcessorInfoRow{}, &HostedProcessorRow{}, &DatabaseInfoRow{}, &TableSchemaRow{}, &DatabasePermissionRow{}, &OperatorRow{}); err != nil {
+	// Without PrepareStmt the driver fails to read the columns of a table that
+	// exists: it asks for one argument more than it passes.
+	if err := db.Session(&gorm.Session{PrepareStmt: true}).AutoMigrate(&StateRow{}, &IndexerInfoRow{}, &ProcessorAllocationRow{}, &ProcessorInfoRow{}, &HostedProcessorRow{}, &DatabaseInfoRow{}, &TableSchemaRow{}, &DatabasePermissionRow{}, &OperatorRow{}); err != nil {
 		return nil, err
 	}
 	return &PostgresStore{db: db, stateKey: stateKey}, nil

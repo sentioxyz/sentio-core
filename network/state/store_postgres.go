@@ -16,9 +16,12 @@ type PostgresStore struct {
 
 type StateRow struct {
 	gorm.Model
-	StateKey      string `gorm:"uniqueIndex:state_key_unique;column:state_key"`
-	LastBlock     uint64 `gorm:"not null;column:last_block"`
-	LastBlockHash string `gorm:"not null;default:'';column:last_block_hash"`
+	StateKey           string `gorm:"uniqueIndex:state_key_unique;column:state_key"`
+	LastBlock          uint64 `gorm:"not null;column:last_block"`
+	LastBlockHash      string `gorm:"not null;default:'';column:last_block_hash"`
+	MirrorHeldUntil    uint64 `gorm:"not null;default:0;column:mirror_held_until"`
+	MirrorNeverAligned bool   `gorm:"not null;default:false;column:mirror_never_aligned"`
+	MirrorDroppedInfos string `gorm:"type:jsonb;not null;default:'[]';column:mirror_dropped_infos"`
 }
 
 func (StateRow) TableName() string { return "sentio_node_state" }
@@ -158,6 +161,13 @@ func (s *PostgresStore) Load(ctx context.Context) (*PlainState, error) {
 		return nil, err
 	}
 	st.SetLastBlock(stateRow.LastBlock, stateRow.LastBlockHash)
+	st.Mirror.HeldUntil = stateRow.MirrorHeldUntil
+	st.Mirror.NeverAligned = stateRow.MirrorNeverAligned
+	if dropped := stateRow.MirrorDroppedInfos; dropped != "" && dropped != "[]" {
+		if err := json.Unmarshal([]byte(dropped), &st.Mirror.DroppedInfos); err != nil {
+			return nil, err
+		}
+	}
 
 	var indexerInfos []IndexerInfoRow
 	if err := s.db.WithContext(ctx).
@@ -319,10 +329,20 @@ func (s *PostgresStore) Save(ctx context.Context, state State) error {
 			return err
 		}
 
+		mirror := MirrorStatusOf(state)
 		stateRow := &StateRow{
-			StateKey:      s.stateKey,
-			LastBlock:     state.GetLastBlock(),
-			LastBlockHash: LastBlockHash(state),
+			StateKey:           s.stateKey,
+			LastBlock:          state.GetLastBlock(),
+			LastBlockHash:      LastBlockHash(state),
+			MirrorHeldUntil:    mirror.HeldUntil,
+			MirrorNeverAligned: mirror.NeverAligned,
+		}
+		if len(mirror.DroppedInfos) > 0 {
+			dropped, err := json.Marshal(mirror.DroppedInfos)
+			if err != nil {
+				return err
+			}
+			stateRow.MirrorDroppedInfos = string(dropped)
 		}
 		if err := tx.Create(stateRow).Error; err != nil {
 			return err

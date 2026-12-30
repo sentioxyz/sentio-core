@@ -80,7 +80,7 @@ func fileWithoutHash(t *testing.T, st *PlainState) string {
 	t.Helper()
 	data, err := yaml.Marshal(st)
 	require.NoError(t, err)
-	before, after, ok := strings.Cut(string(data), "last_block_hash: \"\"\n")
+	before, after, ok := strings.Cut(string(data), "last_block_hash: \"\"\nmirror_held_until: 0\n")
 	require.True(t, ok)
 	return before + after
 }
@@ -89,7 +89,7 @@ func TestFileStoreLoadsFileWithoutHash(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "state.yaml")
 	empty := &PlainState{LastBlock: 9}
 	filled := filledState(2, func() string { return "a" })
-	filled.LastBlockHash = ""
+	filled.LastBlockHash, filled.Mirror = "", MirrorStatus{}
 	for _, st := range []*PlainState{empty, filled} {
 		content := fileWithoutHash(t, st)
 		require.NoError(t, os.WriteFile(path, []byte(content), 0o644))
@@ -107,7 +107,7 @@ func TestFileStoreRefusesFirstPartOfFile(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "state.yaml")
 	number := 0
 	st := filledState(2, func() string { number++; return fmt.Sprintf("name-%d", number) })
-	st.LastBlockHash = ""
+	st.LastBlockHash, st.Mirror = "", MirrorStatus{}
 	content := fileWithoutHash(t, st)
 	lastSection := strings.Index(content, "\noperators:\n") + len("\noperators:\n")
 	for end := range len(content) {

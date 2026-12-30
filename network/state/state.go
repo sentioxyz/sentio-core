@@ -63,12 +63,42 @@ func LastBlockHash(state State) string {
 	return ""
 }
 
+// MirrorStatus is what a state records about its mirror for whoever continues
+// with the state: the mirror does not say which block it stands for.
+type MirrorStatus struct {
+	// HeldUntil is the block that the state has to reach before the mirror is
+	// written again, or 0 if the mirror follows the state.
+	HeldUntil uint64 `yaml:"mirror_held_until"`
+	// NeverAligned is true for a state that is built from nothing, until the
+	// mirror is aligned with it for the first time.
+	NeverAligned bool `yaml:"mirror_never_aligned,omitempty"`
+	// DroppedInfos are the processors that had no allocation left at some
+	// block since the mirror was last aligned. They may have one again.
+	DroppedInfos []string `yaml:"mirror_dropped_infos,omitempty"`
+}
+
+// MirrorStatusRecorder is implemented by a State that records the status of
+// its mirror. It is not part of State: call MirrorStatusOf.
+type MirrorStatusRecorder interface {
+	GetMirrorStatus() MirrorStatus
+}
+
+// MirrorStatusOf returns what state records about its mirror. A state that
+// records nothing has a mirror that follows it.
+func MirrorStatusOf(state State) MirrorStatus {
+	if recorder, ok := state.(MirrorStatusRecorder); ok {
+		return recorder.GetMirrorStatus()
+	}
+	return MirrorStatus{}
+}
+
 type PlainState struct {
 	LastBlock uint64 `yaml:"last_block"`
 	// LastBlockHash is the hash of the block LastBlock, "0x" and lower-case
 	// hex digits, or "" if it is not known. A height alone does not tell on
 	// which branch of the chain the state was built.
 	LastBlockHash        string                                    `yaml:"last_block_hash"`
+	Mirror               MirrorStatus                              `yaml:",inline"`
 	ProcessorAllocations map[string]map[uint64]ProcessorAllocation `yaml:"processor_allocations"`
 	ProcessorInfos       map[string]ProcessorInfo                  `yaml:"processor_infos"`
 	IndexerInfos         map[uint64]IndexerInfo                    `yaml:"indexer_infos"`
@@ -86,6 +116,7 @@ func (s *PlainState) Clone() *PlainState {
 	clone := &PlainState{
 		LastBlock:            s.LastBlock,
 		LastBlockHash:        s.LastBlockHash,
+		Mirror:               s.Mirror,
 		ProcessorAllocations: make(map[string]map[uint64]ProcessorAllocation, len(s.ProcessorAllocations)),
 		ProcessorInfos:       maps.Clone(s.ProcessorInfos),
 		IndexerInfos:         maps.Clone(s.IndexerInfos),
@@ -95,6 +126,7 @@ func (s *PlainState) Clone() *PlainState {
 		DatabasePermissions:  make(map[string]map[string]string, len(s.DatabasePermissions)),
 		Operators:            make(map[string]map[string]bool, len(s.Operators)),
 	}
+	clone.Mirror.DroppedInfos = slices.Clone(s.Mirror.DroppedInfos)
 	for procId, byIndexer := range s.ProcessorAllocations {
 		clone.ProcessorAllocations[procId] = maps.Clone(byIndexer)
 	}
@@ -152,6 +184,10 @@ func (s *PlainState) GetHostedProcessors() map[string]bool {
 
 func (s *PlainState) GetLastBlockHash() string {
 	return s.LastBlockHash
+}
+
+func (s *PlainState) GetMirrorStatus() MirrorStatus {
+	return s.Mirror
 }
 
 // UpdateLastBlock moves the state to a block of which only the height is

@@ -112,6 +112,7 @@ func (s *FileStore) Save(ctx context.Context, state State) error {
 	plainState := &PlainState{
 		LastBlock:            state.GetLastBlock(),
 		LastBlockHash:        LastBlockHash(state),
+		Mirror:               MirrorStatusOf(state),
 		ProcessorAllocations: state.GetProcessorAllocations(),
 		ProcessorInfos:       state.GetProcessorInfos(),
 		IndexerInfos:         state.GetIndexerInfos(),

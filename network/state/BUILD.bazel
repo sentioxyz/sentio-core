@@ -25,6 +25,7 @@ go_test(
     srcs = [
         "align_mirror_test.go",
         "last_block_hash_test.go",
+        "mirror_status_test.go",
         "state_mirrored_test.go",
         "state_test.go",
         "store_file_test.go",

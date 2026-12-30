@@ -178,6 +178,10 @@ func (s *StateMirrored) GetLastBlockHash() string {
 	return s.Inner().GetLastBlockHash()
 }
 
+func (s *StateMirrored) GetMirrorStatus() MirrorStatus {
+	return s.Inner().GetMirrorStatus()
+}
+
 func (s *StateMirrored) GetIndexerInfos() map[uint64]IndexerInfo {
 	return s.Inner().GetIndexerInfos()
 }
@@ -575,17 +579,23 @@ type MirrorChange struct {
 // ProcessorInfos has one exception. An info comes from the indexers of the
 // processor and not from the chain, so a state that was built again from the
 // chain has none until they are asked. An info that only the mirror has
-// stays while its processor is allocated, unless the processor is one of
-// droppedInfos: those whose info was deleted from the state since the mirror
-// was last aligned, and which may be allocated again.
-func (s *StateMirrored) AlignMirror(ctx context.Context, droppedInfos ...string) (MirrorChange, error) {
+// stays while its processor is allocated, unless the processor had no
+// allocation left since the mirror was last aligned (DroppedInfos in the
+// status that the state records). The mirror may be ahead of a state that it
+// was never aligned with, so what happened while such a state was built
+// tells nothing about an info: there only the allocations of now count.
+//
+// AlignMirror does not change the status. The caller sets it back when the
+// mirror follows the state again.
+func (s *StateMirrored) AlignMirror(ctx context.Context) (MirrorChange, error) {
 	ps := s.Inner()
 	want, err := s.mirrorContent(ps)
 	if err != nil {
 		return MirrorChange{}, err
 	}
 	keepInfo := func(processorId string) bool {
-		return len(ps.ProcessorAllocations[processorId]) > 0 && !slices.Contains(droppedInfos, processorId)
+		return len(ps.ProcessorAllocations[processorId]) > 0 &&
+			(ps.Mirror.NeverAligned || !slices.Contains(ps.Mirror.DroppedInfos, processorId))
 	}
 	var change MirrorChange
 	err = statemirror.Update(ctx, s.mirror, mirroredMappings, func(

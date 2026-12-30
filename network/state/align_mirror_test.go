@@ -152,26 +152,31 @@ func TestAlignMirrorProcessorInfos(t *testing.T) {
 		}
 		return out
 	}
+	dropped := func(ids ...string) MirrorStatus { return MirrorStatus{DroppedInfos: ids} }
 	for _, tc := range []struct {
 		name        string
 		allocations map[string]map[uint64]ProcessorAllocation
 		infos       map[string]ProcessorInfo
-		dropped     []string
+		status      MirrorStatus
 		want        map[string]string
 	}{
-		{"the state has it", allocated("p"), map[string]ProcessorInfo{"p": info("p", "new")}, nil, map[string]string{"p": "new"}},
-		{"only the mirror has it", allocated("p"), nil, nil, map[string]string{"p": "old"}},
-		{"no longer allocated", nil, nil, nil, map[string]string{}},
-		{"no indexer left", map[string]map[uint64]ProcessorAllocation{"p": {}}, nil, nil, map[string]string{}},
-		{"dropped and allocated again", allocated("p"), nil, []string{"p"}, map[string]string{}},
-		{"another one dropped", allocated("p"), nil, []string{"q"}, map[string]string{"p": "old"}},
-		{"dropped and resolved again", allocated("p"), map[string]ProcessorInfo{"p": info("p", "new")}, []string{"p"}, map[string]string{"p": "new"}},
+		{"the state has it", allocated("p"), map[string]ProcessorInfo{"p": info("p", "new")}, MirrorStatus{}, map[string]string{"p": "new"}},
+		{"only the mirror has it", allocated("p"), nil, MirrorStatus{}, map[string]string{"p": "old"}},
+		{"no longer allocated", nil, nil, MirrorStatus{}, map[string]string{}},
+		{"no indexer left", map[string]map[uint64]ProcessorAllocation{"p": {}}, nil, MirrorStatus{}, map[string]string{}},
+		{"dropped and allocated again", allocated("p"), nil, dropped("p"), map[string]string{}},
+		{"another one dropped", allocated("p"), nil, dropped("q"), map[string]string{"p": "old"}},
+		{"dropped and resolved again", allocated("p"), map[string]ProcessorInfo{"p": info("p", "new")}, dropped("p"), map[string]string{"p": "new"}},
+		// A state that was built from nothing has gone through what happened
+		// to the processor long before the mirror got the info.
+		{"dropped while the state was built", allocated("p"), nil, MirrorStatus{NeverAligned: true, DroppedInfos: []string{"p"}}, map[string]string{"p": "old"}},
+		{"not allocated in the end", nil, nil, MirrorStatus{NeverAligned: true, DroppedInfos: []string{"p"}}, map[string]string{}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			_, mirror := newRedisMirror(t)
 			fill(t, mirror, mirrorOf(t, &PlainState{ProcessorInfos: map[string]ProcessorInfo{"p": info("p", "old")}}))
-			st := NewStateMirroredUnsynced(&PlainState{ProcessorAllocations: tc.allocations, ProcessorInfos: tc.infos}, mirror)
-			_, err := st.AlignMirror(ctx, tc.dropped...)
+			st := NewStateMirroredUnsynced(&PlainState{ProcessorAllocations: tc.allocations, ProcessorInfos: tc.infos, Mirror: tc.status}, mirror)
+			_, err := st.AlignMirror(ctx)
 			require.NoError(t, err)
 			want := map[string]ProcessorInfo{}
 			for id, schema := range tc.want {

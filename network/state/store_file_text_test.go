@@ -34,7 +34,9 @@ func fillAll(v reflect.Value, n int, text func() string, number *uint64) {
 			fillAll(v.Field(i), n, text, number)
 		}
 	case reflect.Slice:
-		v.Set(reflect.MakeSlice(v.Type(), n, n))
+		if n > 0 {
+			v.Set(reflect.MakeSlice(v.Type(), n, n))
+		}
 		for i := range n {
 			fillAll(v.Index(i), n, text, number)
 		}

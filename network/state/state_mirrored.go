@@ -586,9 +586,16 @@ type MirrorChange struct {
 // was never aligned with, so what happened while such a state was built
 // tells nothing about an info: there only the allocations of now count.
 //
+// confirm, unless it is nil, has the last word before the mirror is written.
+// It is called when the mirror has been read and there is something to write,
+// and after an error of it the mirror stays as it is. It can be called more
+// than once.
+//
 // AlignMirror does not change the status. The caller sets it back when the
 // mirror follows the state again.
-func (s *StateMirrored) AlignMirror(ctx context.Context, mode statemirror.UpdateMode) (MirrorChange, error) {
+func (s *StateMirrored) AlignMirror(
+	ctx context.Context, mode statemirror.UpdateMode, confirm func(context.Context) error,
+) (MirrorChange, error) {
 	ps := s.Inner()
 	want, err := s.mirrorContent(ps)
 	if err != nil {
@@ -600,7 +607,7 @@ func (s *StateMirrored) AlignMirror(ctx context.Context, mode statemirror.Update
 	}
 	var change MirrorChange
 	err = statemirror.Update(ctx, s.mirror, mode, mirroredMappings, func(
-		_ context.Context, current map[statemirror.OnChainKey]map[string]string,
+		ctx context.Context, current map[statemirror.OnChainKey]map[string]string,
 	) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
 		change = MirrorChange{}
 		diffs := make(map[statemirror.OnChainKey]*statemirror.StateDiff, len(current))
@@ -621,7 +628,10 @@ func (s *StateMirrored) AlignMirror(ctx context.Context, mode statemirror.Update
 			change.Written += len(diff.Added)
 			change.Deleted += len(diff.Deleted)
 		}
-		return diffs, nil
+		if confirm == nil || mode == statemirror.IfChanged && change == (MirrorChange{}) {
+			return diffs, nil
+		}
+		return diffs, confirm(ctx)
 	})
 	if err != nil {
 		return MirrorChange{}, err

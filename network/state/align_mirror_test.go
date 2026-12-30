@@ -112,7 +112,7 @@ func TestAlignMirrorMakesTheMirrorEqualToTheState(t *testing.T) {
 					fill(t, mirror, hashes{key: content[key]})
 				}
 				st := NewStateMirroredUnsynced(sampleState("new"), mirror)
-				change, err := st.AlignMirror(ctx, statemirror.IfChanged)
+				change, err := st.AlignMirror(ctx, statemirror.IfChanged, nil)
 				require.NoError(t, err, name)
 				require.Equal(t, mirrorOf(t, sampleState("new")), readHashes(t, mirror), name)
 				if name == "the state" {
@@ -123,7 +123,7 @@ func TestAlignMirrorMakesTheMirrorEqualToTheState(t *testing.T) {
 
 				// Repeated, because the order of a map changes from read to read.
 				for range 20 {
-					change, err = st.AlignMirror(ctx, statemirror.IfChanged)
+					change, err = st.AlignMirror(ctx, statemirror.IfChanged, nil)
 					require.NoError(t, err)
 					require.Zero(t, change)
 				}
@@ -131,7 +131,7 @@ func TestAlignMirrorMakesTheMirrorEqualToTheState(t *testing.T) {
 
 			// An empty state empties the mirror.
 			st := NewStateMirroredUnsynced(&PlainState{}, mirror)
-			change, err := st.AlignMirror(ctx, statemirror.IfChanged)
+			change, err := st.AlignMirror(ctx, statemirror.IfChanged, nil)
 			require.NoError(t, err)
 			require.Equal(t, MirrorChange{Deleted: 14}, change)
 			for key, fields := range readHashes(t, mirror) {
@@ -176,7 +176,7 @@ func TestAlignMirrorProcessorInfos(t *testing.T) {
 			_, mirror := newRedisMirror(t)
 			fill(t, mirror, mirrorOf(t, &PlainState{ProcessorInfos: map[string]ProcessorInfo{"p": info("p", "old")}}))
 			st := NewStateMirroredUnsynced(&PlainState{ProcessorAllocations: tc.allocations, ProcessorInfos: tc.infos, Mirror: tc.status}, mirror)
-			_, err := st.AlignMirror(ctx, statemirror.IfChanged)
+			_, err := st.AlignMirror(ctx, statemirror.IfChanged, nil)
 			require.NoError(t, err)
 			want := map[string]ProcessorInfo{}
 			for id, schema := range tc.want {
@@ -221,7 +221,7 @@ func TestAlignMirrorFailsAsAWhole(t *testing.T) {
 			hook := &failingCommit{err: errors.New("connection lost"), runs: runs}
 			client.AddHook(hook)
 			st := NewStateMirroredUnsynced(sampleState("new"), mirror)
-			_, err := st.AlignMirror(ctx, statemirror.IfChanged)
+			_, err := st.AlignMirror(ctx, statemirror.IfChanged, nil)
 			require.ErrorIs(t, err, hook.err)
 			if runs {
 				require.Equal(t, new, readHashes(t, mirror))
@@ -230,7 +230,7 @@ func TestAlignMirrorFailsAsAWhole(t *testing.T) {
 			}
 
 			hook.err = nil
-			_, err = st.AlignMirror(ctx, statemirror.IfChanged)
+			_, err = st.AlignMirror(ctx, statemirror.IfChanged, nil)
 			require.NoError(t, err)
 			require.Equal(t, new, readHashes(t, mirror))
 		})
@@ -265,4 +265,41 @@ func TestSetInnerWhileOthersRead(t *testing.T) {
 	close(stop)
 	readers.Wait()
 	require.Len(t, st.GetProcessorInfos(), 202)
+}
+
+// The caller can look at something else right before the mirror is written,
+// and leave it as it is.
+func TestAlignMirrorIsConfirmed(t *testing.T) {
+	ctx := context.Background()
+	old, next := sampleState("old"), sampleState("next")
+	refused := errors.New("not now")
+	for _, mode := range []statemirror.UpdateMode{statemirror.IfChanged, statemirror.Always} {
+		client, mirror := newRedisMirror(t)
+		fill(t, mirror, mirrorOf(t, old))
+		st := NewStateMirroredUnsynced(next, mirror)
+
+		_, err := st.AlignMirror(ctx, mode, func(context.Context) error { return refused })
+		require.ErrorIs(t, err, refused)
+		require.Equal(t, mirrorOf(t, old), readHashes(t, mirror))
+
+		// The mirror was read before, so a change of it now starts it again.
+		calls := 0
+		_, err = st.AlignMirror(ctx, mode, func(ctx context.Context) error {
+			if calls++; calls == 1 {
+				return client.HSet(ctx, "statemirror:v1:"+string(statemirror.MappingOperators), "0xc", "{}").Err()
+			}
+			return nil
+		})
+		require.NoError(t, err)
+		require.Equal(t, 2, calls)
+		require.Equal(t, mirrorOf(t, next), readHashes(t, mirror))
+
+		// Nothing to write.
+		_, err = st.AlignMirror(ctx, mode, func(context.Context) error { return refused })
+		if mode == statemirror.IfChanged {
+			require.NoError(t, err)
+		} else {
+			require.ErrorIs(t, err, refused)
+		}
+	}
 }

@@ -2,11 +2,19 @@ package state
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"os"
+	"path/filepath"
+	"strings"
+	"syscall"
 
 	"gopkg.in/yaml.v3"
 )
 
+// FileStore keeps the state in one YAML file. Save replaces the file as a
+// whole: a reader, or a process that starts after the writer was killed,
+// finds one saved state or the next.
 type FileStore struct {
 	filename string
 }
@@ -15,7 +23,11 @@ func NewFileStore(filename string) *FileStore {
 	return &FileStore{filename: filename}
 }
 
+// Load reads the state; a missing file is an empty state. It also removes
+// what an interrupted Save left next to the file, so it is called before the
+// first Save and not while another FileStore writes the same file.
 func (s *FileStore) Load(ctx context.Context) (*PlainState, error) {
+	removeTempFiles(s.filename)
 	state := PlainState{
 		ProcessorAllocations: map[string]map[uint64]ProcessorAllocation{},
 		ProcessorInfos:       map[string]ProcessorInfo{},
@@ -45,6 +57,9 @@ func (s *FileStore) Load(ctx context.Context) (*PlainState, error) {
 	}
 	if state.IndexerInfos == nil {
 		state.IndexerInfos = map[uint64]IndexerInfo{}
+	}
+	if state.HostedProcessors == nil {
+		state.HostedProcessors = map[string]bool{}
 	}
 	if state.Databases == nil {
 		state.Databases = map[string]DatabaseInfo{}
@@ -77,9 +92,96 @@ func (s *FileStore) Save(ctx context.Context, state State) error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(s.filename, data, 0644)
+	return replaceFile(s.filename, data, 0644)
 }
 
 func (s *FileStore) Close() error {
 	return nil
+}
+
+// tempPrefix starts the names of the files that replaceFile writes next to
+// path before they take its place.
+func tempPrefix(path string) string { return "." + filepath.Base(path) + ".tmp-" }
+
+// resolveLink returns the file that path stands for: a symbolic link is
+// followed, also to a file that does not exist yet, and not replaced.
+func resolveLink(path string) string {
+	for range 40 { // about as many as the kernel follows
+		target, err := os.Readlink(path)
+		if err != nil {
+			break
+		}
+		if !filepath.IsAbs(target) {
+			target = filepath.Dir(path) + string(filepath.Separator) + target
+		}
+		path = target
+	}
+	return path
+}
+
+// replaceFile gives the file at path new content in one step. The content
+// is on disk before it takes the place of the old one, and so is the change
+// of the directory when replaceFile returns. If it fails before that step,
+// the file is as it was. An existing file keeps its permissions, a new one
+// gets perm.
+func replaceFile(path string, data []byte, perm fs.FileMode) (err error) {
+	path = resolveLink(path)
+	if info, err := os.Stat(path); err == nil {
+		perm = info.Mode().Perm()
+	}
+	dir := filepath.Dir(path)
+	temp, err := os.CreateTemp(dir, tempPrefix(path)+"*")
+	if err != nil {
+		return err
+	}
+	defer func() {
+		if err != nil {
+			_ = temp.Close()
+			_ = os.Remove(temp.Name())
+		}
+	}()
+	if err := temp.Chmod(perm); err != nil {
+		return err
+	}
+	if _, err := temp.Write(data); err != nil {
+		return err
+	}
+	if err := temp.Sync(); err != nil {
+		return err
+	}
+	if err := temp.Close(); err != nil {
+		return err
+	}
+	if err := os.Rename(temp.Name(), path); err != nil {
+		return err
+	}
+	return syncDir(dir)
+}
+
+func syncDir(dir string) error {
+	d, err := os.Open(dir)
+	if err != nil {
+		return err
+	}
+	defer d.Close()
+	// Some file systems do not sync directories and say so.
+	if err := d.Sync(); err != nil && !errors.Is(err, errors.ErrUnsupported) && !errors.Is(err, syscall.EINVAL) {
+		return err
+	}
+	return nil
+}
+
+// removeTempFiles clears what an interrupted replaceFile left. Nothing reads
+// these files, so one that cannot be removed does no harm.
+func removeTempFiles(path string) {
+	path = resolveLink(path)
+	entries, err := os.ReadDir(filepath.Dir(path))
+	if err != nil {
+		return
+	}
+	for _, entry := range entries {
+		if strings.HasPrefix(entry.Name(), tempPrefix(path)) {
+			_ = os.Remove(filepath.Join(filepath.Dir(path), entry.Name()))
+		}
+	}
 }

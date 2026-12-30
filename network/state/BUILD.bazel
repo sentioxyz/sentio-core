@@ -24,9 +24,15 @@ go_test(
     srcs = [
         "state_mirrored_test.go",
         "state_test.go",
+        "store_file_test.go",
+        "store_file_unix_test.go",
         "store_postgres_test.go",
         "table_created_block_test.go",
     ],
     embed = [":state"],
-    deps = ["//common/statemirror"],
+    deps = [
+        "//common/statemirror",
+        "@com_github_stretchr_testify//require",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
 )

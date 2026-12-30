@@ -174,6 +174,10 @@ func (s *StateMirrored) GetLastBlock() uint64 {
 	return s.Inner().GetLastBlock()
 }
 
+func (s *StateMirrored) GetLastBlockHash() string {
+	return s.Inner().GetLastBlockHash()
+}
+
 func (s *StateMirrored) GetIndexerInfos() map[uint64]IndexerInfo {
 	return s.Inner().GetIndexerInfos()
 }

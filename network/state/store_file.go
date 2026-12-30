@@ -1,8 +1,10 @@
 package state
 
 import (
+	"bytes"
 	"context"
 	"errors"
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -45,6 +47,9 @@ func (s *FileStore) Load(ctx context.Context) (*PlainState, error) {
 		}
 		return nil, err
 	}
+	if err := checkComplete(data); err != nil {
+		return nil, fmt.Errorf("state file %s: %w", s.filename, err)
+	}
 	err = yaml.Unmarshal(data, &state)
 	if err != nil {
 		return nil, err
@@ -76,9 +81,37 @@ func (s *FileStore) Load(ctx context.Context) (*PlainState, error) {
 	return &state, nil
 }
 
+// keysOfEveryFile are the keys that Load requires. Every Save since
+// table_schemas was added writes them. A key that came later is not one of
+// them: a file without it still loads.
+var keysOfEveryFile = []string{
+	"last_block", "processor_allocations", "processor_infos", "indexer_infos", "hosted_processors",
+	"databases", "table_schemas", "database_permissions", "operators",
+}
+
+// checkComplete returns an error if data is not a whole state file. A file
+// that was cut off can still be YAML, so the keys and the end of the last line
+// are checked.
+func checkComplete(data []byte) error {
+	var content map[string]yaml.Node
+	if err := yaml.Unmarshal(data, &content); err != nil {
+		return err
+	}
+	for _, key := range keysOfEveryFile {
+		if _, ok := content[key]; !ok {
+			return fmt.Errorf("the file is not complete, it has no %s: remove it to build the state from the start", key)
+		}
+	}
+	if !bytes.HasSuffix(data, []byte("\n")) {
+		return errors.New("the file is not complete, its last line has no end: remove it to build the state from the start")
+	}
+	return nil
+}
+
 func (s *FileStore) Save(ctx context.Context, state State) error {
 	plainState := &PlainState{
 		LastBlock:            state.GetLastBlock(),
+		LastBlockHash:        LastBlockHash(state),
 		ProcessorAllocations: state.GetProcessorAllocations(),
 		ProcessorInfos:       state.GetProcessorInfos(),
 		IndexerInfos:         state.GetIndexerInfos(),

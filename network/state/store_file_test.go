@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -144,10 +145,10 @@ func TestFileStoreKeepsPermissionsAndLinks(t *testing.T) {
 func TestFileStoreLoadFillsEveryMap(t *testing.T) {
 	ctx := context.Background()
 	path := filepath.Join(t.TempDir(), "state.yaml")
-	require.NoError(t, os.WriteFile(path, []byte("last_block: 7\nhosted_processors:\noperators:\n"), 0o644))
+	require.NoError(t, os.WriteFile(path, []byte(strings.Join(keysOfEveryFile, ":\n")+":\n"), 0o644))
 	got, err := NewFileStore(path).Load(ctx)
 	require.NoError(t, err)
-	require.EqualValues(t, 7, got.LastBlock)
+	require.Equal(t, (&PlainState{}).Clone(), got)
 	require.NoError(t, got.UpsertHostedProcessor(ctx, "p"))
 	require.NoError(t, got.AddOperator(ctx, "0xa", "0xb"))
 }

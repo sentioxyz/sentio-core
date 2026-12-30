@@ -48,8 +48,27 @@ type State interface {
 	GetOperators() map[string]map[string]bool
 }
 
+// LastBlockHasher is implemented by a State that also knows the hash of its
+// last block. It is not part of State: call LastBlockHash.
+type LastBlockHasher interface {
+	GetLastBlockHash() string
+}
+
+// LastBlockHash returns the hash of the last block of state, or "" if the
+// state does not know it.
+func LastBlockHash(state State) string {
+	if hasher, ok := state.(LastBlockHasher); ok {
+		return hasher.GetLastBlockHash()
+	}
+	return ""
+}
+
 type PlainState struct {
-	LastBlock            uint64                                    `yaml:"last_block"`
+	LastBlock uint64 `yaml:"last_block"`
+	// LastBlockHash is the hash of the block LastBlock, "0x" and lower-case
+	// hex digits, or "" if it is not known. A height alone does not tell on
+	// which branch of the chain the state was built.
+	LastBlockHash        string                                    `yaml:"last_block_hash"`
 	ProcessorAllocations map[string]map[uint64]ProcessorAllocation `yaml:"processor_allocations"`
 	ProcessorInfos       map[string]ProcessorInfo                  `yaml:"processor_infos"`
 	IndexerInfos         map[uint64]IndexerInfo                    `yaml:"indexer_infos"`
@@ -66,6 +85,7 @@ type PlainState struct {
 func (s *PlainState) Clone() *PlainState {
 	clone := &PlainState{
 		LastBlock:            s.LastBlock,
+		LastBlockHash:        s.LastBlockHash,
 		ProcessorAllocations: make(map[string]map[uint64]ProcessorAllocation, len(s.ProcessorAllocations)),
 		ProcessorInfos:       maps.Clone(s.ProcessorInfos),
 		IndexerInfos:         maps.Clone(s.IndexerInfos),
@@ -130,9 +150,22 @@ func (s *PlainState) GetHostedProcessors() map[string]bool {
 	return s.HostedProcessors
 }
 
+func (s *PlainState) GetLastBlockHash() string {
+	return s.LastBlockHash
+}
+
+// UpdateLastBlock moves the state to a block of which only the height is
+// known. SetLastBlock also records its hash.
 func (s *PlainState) UpdateLastBlock(_ context.Context, block uint64) error {
-	s.LastBlock = block
+	if block != s.LastBlock {
+		s.SetLastBlock(block, "")
+	}
 	return nil
+}
+
+// SetLastBlock moves the state to the block with this height and hash.
+func (s *PlainState) SetLastBlock(block uint64, hash string) {
+	s.LastBlock, s.LastBlockHash = block, hash
 }
 
 func (s *PlainState) UpsertIndexerInfo(_ context.Context, info IndexerInfo) error {

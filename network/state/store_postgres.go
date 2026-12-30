@@ -16,8 +16,9 @@ type PostgresStore struct {
 
 type StateRow struct {
 	gorm.Model
-	StateKey  string `gorm:"uniqueIndex:state_key_unique;column:state_key"`
-	LastBlock uint64 `gorm:"not null;column:last_block"`
+	StateKey      string `gorm:"uniqueIndex:state_key_unique;column:state_key"`
+	LastBlock     uint64 `gorm:"not null;column:last_block"`
+	LastBlockHash string `gorm:"not null;default:'';column:last_block_hash"`
 }
 
 func (StateRow) TableName() string { return "sentio_node_state" }
@@ -156,7 +157,7 @@ func (s *PostgresStore) Load(ctx context.Context) (*PlainState, error) {
 	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
 		return nil, err
 	}
-	st.LastBlock = stateRow.LastBlock
+	st.SetLastBlock(stateRow.LastBlock, stateRow.LastBlockHash)
 
 	var indexerInfos []IndexerInfoRow
 	if err := s.db.WithContext(ctx).
@@ -319,8 +320,9 @@ func (s *PostgresStore) Save(ctx context.Context, state State) error {
 		}
 
 		stateRow := &StateRow{
-			StateKey:  s.stateKey,
-			LastBlock: state.GetLastBlock(),
+			StateKey:      s.stateKey,
+			LastBlock:     state.GetLastBlock(),
+			LastBlockHash: LastBlockHash(state),
 		}
 		if err := tx.Create(stateRow).Error; err != nil {
 			return err

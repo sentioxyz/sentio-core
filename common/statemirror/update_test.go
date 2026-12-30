@@ -1,10 +1,13 @@
 package statemirror
 
 import (
+	"bufio"
+	"bytes"
 	"context"
 	"errors"
 	"net"
 	"testing"
+	"time"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/redis/go-redis/v9"
@@ -228,6 +231,72 @@ func TestUpdateStartsAgainWhenAMappingChanges(t *testing.T) {
 	})
 	require.ErrorIs(t, err, redis.TxFailedErr)
 	require.Less(t, plans, 10)
+}
+
+// lateConn keeps the first transaction it is given and says that it was sent.
+type lateConn struct {
+	net.Conn
+	transaction chan []byte
+	kept        bool
+}
+
+func (c *lateConn) Write(p []byte) (int, error) {
+	if !c.kept && bytes.Contains(bytes.ToLower(p), []byte("exec")) {
+		c.kept = true
+		c.transaction <- bytes.Clone(p)
+		return len(p), nil
+	}
+	return c.Conn.Write(p)
+}
+
+// Close leaves the connection to the server open, as a network does that has
+// not delivered everything yet.
+func (c *lateConn) Close() error {
+	if c.kept {
+		return nil
+	}
+	return c.Conn.Close()
+}
+
+// The answer to a transaction does not come, the update is repeated and
+// followed by another one, and only then the first transaction arrives.
+func TestUpdateThatArrivesLate(t *testing.T) {
+	ctx := context.Background()
+	server, _, _, m := newUpdateFixture(t)
+	var late *lateConn
+	client := redis.NewClient(&redis.Options{
+		Addr: server.Addr(), ReadTimeout: 200 * time.Millisecond, MaxRetries: -1,
+		Dialer: func(ctx context.Context, network, addr string) (net.Conn, error) {
+			conn, err := (&net.Dialer{}).DialContext(ctx, network, addr)
+			if err != nil || late != nil {
+				return conn, err
+			}
+			late = &lateConn{Conn: conn, transaction: make(chan []byte, 1)}
+			return late, nil
+		},
+	})
+	defer client.Close()
+	slow := NewRedisMirror(client)
+
+	require.ErrorContains(t, Update(ctx, slow, updateKeys, replaceWith(after)), "timeout")
+	requireContent(t, m, before)
+	require.NoError(t, Update(ctx, slow, updateKeys, replaceWith(after)))
+	requireContent(t, m, after)
+	next := mirrorContent{MappingDatabases: {"db_4": "4"}, MappingOperators: {}, MappingIndexerInfos: {"7": "j"}}
+	require.NoError(t, Update(ctx, slow, updateKeys, replaceWith(next)))
+	requireContent(t, m, next)
+
+	require.NoError(t, late.Conn.SetDeadline(time.Now().Add(5*time.Second)))
+	_, err := late.Conn.Write(<-late.transaction)
+	require.NoError(t, err)
+	// The answer is a null array: the server did not run it.
+	answers := bufio.NewReader(late.Conn)
+	for line := ""; line != "*-1\r\n"; {
+		line, err = answers.ReadString('\n')
+		require.NoError(t, err)
+	}
+	requireContent(t, m, next)
+	require.NoError(t, late.Conn.Close())
 }
 
 func TestUpdateReportsAnUnreachableServer(t *testing.T) {

@@ -81,9 +81,25 @@ func plan(ctx context.Context, planF PlanFunc, current map[OnChainKey]map[string
 // before it reports that something else keeps changing them.
 const updateAttempts = 4
 
-// Update commits the changes in one MULTI/EXEC transaction. The hashes are
-// watched from before they are read, so the transaction only runs if they
-// still hold what the changes were worked out from.
+// Update commits the changes in one MULTI/EXEC transaction.
+//
+// All the hashes are watched from before they are read, on the connection
+// that then sends the transaction, and the server does not run it if anything
+// wrote to one of them in between. So it changes just what the plan was made
+// from. This also settles a transaction whose answer did not come in time. It
+// can still be under way when Update is called again, and once that call or
+// another client has changed a hash, it does nothing when it arrives. It
+// takes the WATCH before the read, and of every hash that is read.
+//
+// A server that has no memory left or is read-only refuses a transaction as a
+// whole, and a key that is not a hash already fails to be read. None of these
+// leaves a part of the changes. The answer of each command is checked all the
+// same, as the last safeguard.
+//
+// One transaction can still run late: one that was under way when its process
+// ended, if the next process has nothing to change and so does not write. The
+// Update after that finds the difference, so whoever keeps a mirror up to date
+// calls it now and then without a change of its own.
 func (r *redisMirror) Update(ctx context.Context, keys []OnChainKey, planF PlanFunc) error {
 	watched := make([]string, len(keys))
 	for i, key := range keys {

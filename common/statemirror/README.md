@@ -259,6 +259,25 @@ if err != nil {
 }
 ```
 
+#### 4. Changing Several Mappings Together (Update)
+
+`Update` reads several mappings, lets a function decide what to change from what they hold, and applies the changes:
+
+```go
+keys := []statemirror.OnChainKey{statemirror.MappingDatabases, statemirror.MappingDatabasePermissions}
+
+err := statemirror.Update(ctx, mirror, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
+    return map[statemirror.OnChainKey]*statemirror.StateDiff{
+        statemirror.MappingDatabases:           {Added: map[string]string{"db_2": encodedDatabase}},
+        statemirror.MappingDatabasePermissions: {Deleted: []string{"0xabc"}},
+    }, nil
+})
+```
+
+- A mirror that implements the optional interface `Updater` commits the changes of all mappings in one step. `RedisMirror` does, with one `MULTI/EXEC` transaction that only runs if the hashes still hold what the function was given; otherwise the function is called again. Any other mirror applies the changes mapping by mapping.
+- A function that finds nothing to change causes no write.
+- After an error the changes may have been made all the same, because the answer of the store can be lost. Call `Update` again: it starts from what the mapping holds then.
+
 ## Complete Example
 
 ```go
@@ -353,6 +372,7 @@ func main() {
    - Small datasets (< 1000 items): Use `Upsert`
    - Large datasets (> 10000 items): Use `UpsertStreaming`
    - Incremental changes only: Use `Apply`
+   - Changes of several mappings that belong together: Use `Update`
 
 3. **Codec Design**:
    - `FieldFunc` should generate unique field names
@@ -396,6 +416,7 @@ func main() {
 - `BuildSyncFunc[K, V](codec, fetch)` - Build sync function
 - `BuildStreamingSyncFunc[K, V](codec, stream)` - Build streaming sync function
 - `BuildDiffFunc[K, V](codec, typed)` - Build diff function
+- `Update(ctx, mirror, keys, planF)` - Change several mappings together
 
 ## FAQ
 

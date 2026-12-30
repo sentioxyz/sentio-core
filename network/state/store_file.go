@@ -88,7 +88,7 @@ func (s *FileStore) Save(ctx context.Context, state State) error {
 		DatabasePermissions:  state.GetDatabasePermissions(),
 		Operators:            state.GetOperators(),
 	}
-	data, err := yaml.Marshal(plainState)
+	data, err := encodeState(plainState)
 	if err != nil {
 		return err
 	}

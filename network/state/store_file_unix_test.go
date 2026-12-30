@@ -46,3 +46,31 @@ func TestFileStoreFailedWriteKeepsTheFile(t *testing.T) {
 	require.NoError(t, err)
 	requireSizedState(t, 2, got)
 }
+
+// The new content can be in place when a save fails: the directory entry is
+// synced last. Saving again writes the same content.
+func TestFileStoreUnsyncedDirectoryFailsTheSave(t *testing.T) {
+	if os.Geteuid() == 0 {
+		t.Skip("root may read every directory")
+	}
+	ctx := context.Background()
+	dir := t.TempDir()
+	path := filepath.Join(dir, "state.yaml")
+	store := NewFileStore(path)
+	require.NoError(t, store.Save(ctx, &PlainState{LastBlock: 1}))
+
+	// Files can be created and renamed in a directory without permission to
+	// read it, but it cannot be opened to sync it.
+	require.NoError(t, os.Chmod(dir, 0o300))
+	t.Cleanup(func() { _ = os.Chmod(dir, 0o700) })
+	require.ErrorIs(t, store.Save(ctx, &PlainState{LastBlock: 2}), os.ErrPermission)
+	st, err := store.Load(ctx)
+	require.NoError(t, err)
+	require.EqualValues(t, 2, st.LastBlock)
+
+	require.NoError(t, os.Chmod(dir, 0o700))
+	require.NoError(t, store.Save(ctx, &PlainState{LastBlock: 2}))
+	entries, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	require.Len(t, entries, 1)
+}

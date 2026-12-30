@@ -266,7 +266,7 @@ if err != nil {
 ```go
 keys := []statemirror.OnChainKey{statemirror.MappingDatabases, statemirror.MappingDatabasePermissions}
 
-err := statemirror.Update(ctx, mirror, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
+err := statemirror.Update(ctx, mirror, statemirror.IfChanged, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
     return map[statemirror.OnChainKey]*statemirror.StateDiff{
         statemirror.MappingDatabases:           {Added: map[string]string{"db_2": encodedDatabase}},
         statemirror.MappingDatabasePermissions: {Deleted: []string{"0xabc"}},
@@ -275,7 +275,7 @@ err := statemirror.Update(ctx, mirror, keys, func(ctx context.Context, current m
 ```
 
 - A mirror that implements the optional interface `Updater` commits the changes of all mappings in one step. `RedisMirror` does, with one `MULTI/EXEC` transaction that only runs if the hashes still hold what the function was given; otherwise the function is called again. Any other mirror applies the changes mapping by mapping.
-- A function that finds nothing to change causes no write.
+- The mode says what happens when the function finds nothing to change. `IfChanged` writes nothing then. `Always` writes all the same and leaves the content as it is: once it has returned, no `Update` of the same mappings that began before it can take effect any more, not even one of another process.
 - After an error the changes may have been made all the same, because the answer of the store can be lost. Call `Update` again: it starts from what the mapping holds then.
 
 ## Complete Example
@@ -416,7 +416,7 @@ func main() {
 - `BuildSyncFunc[K, V](codec, fetch)` - Build sync function
 - `BuildStreamingSyncFunc[K, V](codec, stream)` - Build streaming sync function
 - `BuildDiffFunc[K, V](codec, typed)` - Build diff function
-- `Update(ctx, mirror, keys, planF)` - Change several mappings together
+- `Update(ctx, mirror, mode, keys, planF)` - Change several mappings together. The mode is `IfChanged` or `Always`
 
 ## FAQ
 

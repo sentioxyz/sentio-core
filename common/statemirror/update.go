@@ -14,6 +14,18 @@ import (
 // mapping has changed in the meantime.
 type PlanFunc func(ctx context.Context, current map[OnChainKey]map[string]string) (map[OnChainKey]*StateDiff, error)
 
+// UpdateMode says what an Update does whose plan has no changes.
+type UpdateMode int
+
+const (
+	// IfChanged writes nothing then.
+	IfChanged UpdateMode = iota
+	// Always writes all the same, and what the mappings hold stays as it is.
+	// When it returns, no Update of the same mappings that began before it can
+	// take effect any more, not even one of a process that is gone.
+	Always
+)
+
 // Updater is implemented by a Mirror that can change several mappings in one
 // step. It is not part of Mirror: call Update, which works with any Mirror.
 type Updater interface {
@@ -21,19 +33,20 @@ type Updater interface {
 	// together, or returns an error. After an error the mirror may hold the
 	// changes all the same, because the answer of the store can be lost; the
 	// next Update starts from what it holds then.
-	Update(ctx context.Context, keys []OnChainKey, planF PlanFunc) error
+	Update(ctx context.Context, mode UpdateMode, keys []OnChainKey, planF PlanFunc) error
 }
 
 // Update reads the given mappings and applies the changes planF returns. A
-// plan without changes writes nothing. A mirror that implements Updater
-// commits the changes of all mappings in one step, any other mirror applies
-// them mapping by mapping, in the order of keys.
+// mirror that implements Updater commits the changes of all mappings in one
+// step, any other mirror applies them mapping by mapping, in the order of
+// keys. Such a mirror has changed when a call returns, and nothing is under
+// way that the mode Always would have to stop.
 //
 // In Redis the step is a transaction: the hashes of all keys have to be on one
 // server, and with Redis Cluster in one slot.
-func Update(ctx context.Context, mirror Mirror, keys []OnChainKey, planF PlanFunc) error {
+func Update(ctx context.Context, mirror Mirror, mode UpdateMode, keys []OnChainKey, planF PlanFunc) error {
 	if updater, ok := mirror.(Updater); ok {
-		return updater.Update(ctx, keys, planF)
+		return updater.Update(ctx, mode, keys, planF)
 	}
 	current := make(map[OnChainKey]map[string]string, len(keys))
 	for _, key := range keys {
@@ -81,26 +94,28 @@ func plan(ctx context.Context, planF PlanFunc, current map[OnChainKey]map[string
 // before it reports that something else keeps changing them.
 const updateAttempts = 4
 
-// Update commits the changes in one MULTI/EXEC transaction.
+// Update commits the changes in one MULTI/EXEC transaction. Whoever reads
+// several mappings in one transaction finds all of the changes or none.
 //
 // All the hashes are watched from before they are read, on the connection
 // that then sends the transaction, and the server does not run it if anything
 // wrote to one of them in between. So it changes just what the plan was made
 // from. This also settles a transaction whose answer did not come in time. It
-// can still be under way when Update is called again, and once that call or
-// another client has changed a hash, it does nothing when it arrives. It
-// takes the WATCH before the read, and of every hash that is read.
+// can still be under way when Update is called again, by the same process or
+// by the next one, and once anything has written to one of the hashes, it
+// does nothing when it arrives. It takes the WATCH before the read, and of
+// every hash that is read.
+//
+// An Update that finds nothing to change does not write, so a transaction
+// from before can still take effect after it. The mode Always is for that: it
+// adds a field and deletes it again in one transaction. No reader sees the
+// field, and a hash that did not exist still does not.
 //
 // A server that has no memory left or is read-only refuses a transaction as a
 // whole, and a key that is not a hash already fails to be read. None of these
 // leaves a part of the changes. The answer of each command is checked all the
 // same, as the last safeguard.
-//
-// One transaction can still run late: one that was under way when its process
-// ended, if the next process has nothing to change and so does not write. The
-// Update after that finds the difference, so whoever keeps a mirror up to date
-// calls it now and then without a change of its own.
-func (r *redisMirror) Update(ctx context.Context, keys []OnChainKey, planF PlanFunc) error {
+func (r *redisMirror) Update(ctx context.Context, mode UpdateMode, keys []OnChainKey, planF PlanFunc) error {
 	watched := make([]string, len(keys))
 	for i, key := range keys {
 		watched[i] = r.redisKey(key)
@@ -108,7 +123,7 @@ func (r *redisMirror) Update(ctx context.Context, keys []OnChainKey, planF PlanF
 	var err error
 	for range updateAttempts {
 		err = r.client.Watch(ctx, func(tx *redis.Tx) error {
-			return r.updateWatched(ctx, tx, keys, planF)
+			return r.updateWatched(ctx, tx, mode, keys, planF)
 		}, watched...)
 		if !errors.Is(err, redis.TxFailedErr) {
 			break
@@ -117,7 +132,7 @@ func (r *redisMirror) Update(ctx context.Context, keys []OnChainKey, planF PlanF
 	return err
 }
 
-func (r *redisMirror) updateWatched(ctx context.Context, tx *redis.Tx, keys []OnChainKey, planF PlanFunc) error {
+func (r *redisMirror) updateWatched(ctx context.Context, tx *redis.Tx, mode UpdateMode, keys []OnChainKey, planF PlanFunc) error {
 	reads := make([]*redis.MapStringStringCmd, len(keys))
 	_, err := tx.Pipelined(ctx, func(pipe redis.Pipeliner) error {
 		for i, key := range keys {
@@ -137,14 +152,23 @@ func (r *redisMirror) updateWatched(ctx context.Context, tx *redis.Tx, keys []On
 		return err
 	}
 	diffs, err := plan(ctx, planF, current)
-	if err != nil || len(diffs) == 0 {
+	if err != nil {
 		return err
+	}
+	touch := len(diffs) == 0 && mode == Always && len(keys) > 0
+	if len(diffs) == 0 && !touch {
+		return nil
 	}
 	cmds, err := tx.TxPipelined(ctx, func(pipe redis.Pipeliner) error {
 		for _, key := range keys {
 			if diff, ok := diffs[key]; ok {
 				queueDiff(ctx, pipe, r.redisKey(key), diff)
 			}
+		}
+		if touch {
+			field := unusedField(current[keys[0]])
+			pipe.HSet(ctx, r.redisKey(keys[0]), field, "")
+			pipe.HDel(ctx, r.redisKey(keys[0]), field)
 		}
 		return nil
 	})
@@ -159,4 +183,15 @@ func (r *redisMirror) updateWatched(ctx context.Context, tx *redis.Tx, keys []On
 		}
 	}
 	return nil
+}
+
+// unusedField returns the name of a field that is not one of fields.
+func unusedField(fields map[string]string) string {
+	name := "update"
+	for {
+		if _, ok := fields[name]; !ok {
+			return name
+		}
+		name += "_"
+	}
 }

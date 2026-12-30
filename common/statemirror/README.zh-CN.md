@@ -266,7 +266,7 @@ if err != nil {
 ```go
 keys := []statemirror.OnChainKey{statemirror.MappingDatabases, statemirror.MappingDatabasePermissions}
 
-err := statemirror.Update(ctx, mirror, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
+err := statemirror.Update(ctx, mirror, statemirror.IfChanged, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
     return map[statemirror.OnChainKey]*statemirror.StateDiff{
         statemirror.MappingDatabases:           {Added: map[string]string{"db_2": encodedDatabase}},
         statemirror.MappingDatabasePermissions: {Deleted: []string{"0xabc"}},
@@ -275,7 +275,7 @@ err := statemirror.Update(ctx, mirror, keys, func(ctx context.Context, current m
 ```
 
 - 实现了可选接口 `Updater` 的 Mirror 会把所有映射的修改一次提交。`RedisMirror` 已实现：用一个 `MULTI/EXEC` 事务，只有哈希的内容仍然是函数看到的内容时才执行，否则重新调用函数。其他 Mirror 逐个映射写入。
-- 函数没有返回任何修改时，不写。
+- 模式决定函数没有返回任何修改时怎么办。`IfChanged` 不写。`Always` 照样写一次，内容保持不变：它返回之后，在它之前开始的、针对同样这些映射的 `Update` 都不可能再生效，其他进程的也一样。
 - 返回错误时，修改也可能已经生效，因为存储的应答可能丢失。再次调用 `Update` 即可：它从映射当时的内容重新开始。
 
 ## 完整示例
@@ -416,7 +416,7 @@ func main() {
 - `BuildSyncFunc[K, V](codec, fetch)` - 构建同步函数
 - `BuildStreamingSyncFunc[K, V](codec, stream)` - 构建流式同步函数
 - `BuildDiffFunc[K, V](codec, typed)` - 构建差异函数
-- `Update(ctx, mirror, keys, planF)` - 一起修改多个映射
+- `Update(ctx, mirror, mode, keys, planF)` - 一起修改多个映射，模式是 `IfChanged` 或 `Always`
 
 ## 常见问题
 

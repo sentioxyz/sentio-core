@@ -573,8 +573,9 @@ type MirrorChange struct {
 // AlignMirror makes the mirror equal to the state, whatever the mirror holds:
 // it reads all mappings, deletes the fields the state does not have and
 // writes the ones that are missing or different, in one step if the mirror
-// can do that (see statemirror.Update). After an error the mirror may have
-// changed all the same; the next AlignMirror starts from what it holds.
+// can do that (see statemirror.Update, also for the mode). After an error the
+// mirror may have changed all the same; the next AlignMirror starts from what
+// it holds.
 //
 // ProcessorInfos has one exception. An info comes from the indexers of the
 // processor and not from the chain, so a state that was built again from the
@@ -587,7 +588,7 @@ type MirrorChange struct {
 //
 // AlignMirror does not change the status. The caller sets it back when the
 // mirror follows the state again.
-func (s *StateMirrored) AlignMirror(ctx context.Context) (MirrorChange, error) {
+func (s *StateMirrored) AlignMirror(ctx context.Context, mode statemirror.UpdateMode) (MirrorChange, error) {
 	ps := s.Inner()
 	want, err := s.mirrorContent(ps)
 	if err != nil {
@@ -598,7 +599,7 @@ func (s *StateMirrored) AlignMirror(ctx context.Context) (MirrorChange, error) {
 			(ps.Mirror.NeverAligned || !slices.Contains(ps.Mirror.DroppedInfos, processorId))
 	}
 	var change MirrorChange
-	err = statemirror.Update(ctx, s.mirror, mirroredMappings, func(
+	err = statemirror.Update(ctx, s.mirror, mode, mirroredMappings, func(
 		_ context.Context, current map[statemirror.OnChainKey]map[string]string,
 	) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
 		change = MirrorChange{}

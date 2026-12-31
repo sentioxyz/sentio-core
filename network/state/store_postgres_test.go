@@ -129,6 +129,35 @@ func TestPostgresStoreProcessorInfosRoundTrip(t *testing.T) {
 	}
 }
 
+func TestPostgresStoreOpensExistingTables(t *testing.T) {
+	dsn := os.Getenv("SENTIO_TEST_POSTGRES_DSN")
+	if dsn == "" {
+		t.Skip("set SENTIO_TEST_POSTGRES_DSN to run the PostgreSQL store integration test")
+	}
+
+	ctx := context.Background()
+	key := fmt.Sprintf("open-again-%d", time.Now().UnixNano())
+	for block := uint64(1); block <= 3; block++ {
+		store, err := NewPostgresStore(dsn, key)
+		if err != nil {
+			t.Fatalf("NewPostgresStore before block %d: %v", block, err)
+		}
+		st, err := store.Load(ctx)
+		if err != nil {
+			t.Fatalf("Load before block %d: %v", block, err)
+		}
+		if st.LastBlock != block-1 {
+			t.Fatalf("loaded block %d, want %d", st.LastBlock, block-1)
+		}
+		if err := store.Save(ctx, &PlainState{LastBlock: block}); err != nil {
+			t.Fatalf("Save block %d: %v", block, err)
+		}
+		if err := store.Close(); err != nil {
+			t.Fatalf("Close: %v", err)
+		}
+	}
+}
+
 func assertPostgresTableSchemas(
 	t *testing.T,
 	ctx context.Context,

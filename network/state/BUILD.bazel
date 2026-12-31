@@ -6,6 +6,7 @@ go_library(
         "state.go",
         "state_mirrored.go",
         "store_file.go",
+        "store_file_encode.go",
         "store_postgres.go",
         "types.go",
     ],
@@ -22,11 +23,23 @@ go_library(
 go_test(
     name = "state_test",
     srcs = [
+        "align_mirror_test.go",
+        "last_block_hash_test.go",
+        "mirror_status_test.go",
         "state_mirrored_test.go",
         "state_test.go",
+        "store_file_test.go",
+        "store_file_text_test.go",
+        "store_file_unix_test.go",
         "store_postgres_test.go",
         "table_created_block_test.go",
     ],
     embed = [":state"],
-    deps = ["//common/statemirror"],
+    deps = [
+        "//common/statemirror",
+        "@com_github_alicebob_miniredis_v2//:miniredis",
+        "@com_github_redis_go_redis_v9//:go-redis",
+        "@com_github_stretchr_testify//require",
+        "@in_gopkg_yaml_v3//:yaml_v3",
+    ],
 )

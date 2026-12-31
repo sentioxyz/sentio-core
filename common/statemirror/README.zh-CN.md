@@ -259,6 +259,25 @@ if err != nil {
 }
 ```
 
+#### 4. 一起修改多个映射（Update）
+
+`Update` 读出多个映射，由一个函数根据它们现在的内容决定改什么，然后写入：
+
+```go
+keys := []statemirror.OnChainKey{statemirror.MappingDatabases, statemirror.MappingDatabasePermissions}
+
+err := statemirror.Update(ctx, mirror, statemirror.IfChanged, keys, func(ctx context.Context, current map[statemirror.OnChainKey]map[string]string) (map[statemirror.OnChainKey]*statemirror.StateDiff, error) {
+    return map[statemirror.OnChainKey]*statemirror.StateDiff{
+        statemirror.MappingDatabases:           {Added: map[string]string{"db_2": encodedDatabase}},
+        statemirror.MappingDatabasePermissions: {Deleted: []string{"0xabc"}},
+    }, nil
+})
+```
+
+- 实现了可选接口 `Updater` 的 Mirror 会把所有映射的修改一次提交。`RedisMirror` 已实现：用一个 `MULTI/EXEC` 事务，只有哈希的内容仍然是函数看到的内容时才执行，否则重新调用函数。其他 Mirror 逐个映射写入。
+- 模式决定函数没有返回任何修改时怎么办。`IfChanged` 不写。`Always` 照样写一次，内容保持不变：它返回之后，针对同样这些映射的 `Update` 在它之前发出的事务都不可能再生效，已经退出的进程发出的也一样。它拦不住仍在运行的 `Update`：那一个会重新开始并提交。依赖 `Always` 时，同样这些映射同一时间只能有一个 `Update` 在运行。
+- 返回错误时，修改也可能已经生效，因为存储的应答可能丢失。再次调用 `Update` 即可：它从映射当时的内容重新开始。
+
 ## 完整示例
 
 ```go
@@ -353,6 +372,7 @@ func main() {
    - 数据量小（< 1000 条）：使用 `Upsert`
    - 数据量大（> 10000 条）：使用 `UpsertStreaming`
    - 只有增量变更：使用 `Apply`
+   - 多个映射的修改要一起生效：使用 `Update`
 
 3. **Codec 设计**：
    - `FieldFunc` 应该生成唯一的字段名
@@ -396,6 +416,7 @@ func main() {
 - `BuildSyncFunc[K, V](codec, fetch)` - 构建同步函数
 - `BuildStreamingSyncFunc[K, V](codec, stream)` - 构建流式同步函数
 - `BuildDiffFunc[K, V](codec, typed)` - 构建差异函数
+- `Update(ctx, mirror, mode, keys, planF)` - 一起修改多个映射，模式是 `IfChanged` 或 `Always`
 
 ## 常见问题
 

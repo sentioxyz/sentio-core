@@ -10,6 +10,7 @@ go_library(
         "redis_mirror.go",
         "typed_mirror.go",
         "types.go",
+        "update.go",
     ],
     importpath = "sentioxyz/sentio-core/common/statemirror",
     visibility = ["//visibility:public"],
@@ -25,6 +26,7 @@ go_test(
         "file_mirror_test.go",
         "redis_mirror_test.go",
         "typed_mirror_test.go",
+        "update_test.go",
     ],
     embed = [":statemirror"],
     deps = [

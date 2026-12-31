@@ -159,6 +159,13 @@ func (r *redisMirror) Apply(ctx context.Context, key OnChainKey, diffF DiffFunc)
 		return errors.Errorf("diffF returned nil diff")
 	}
 	pipe := r.client.Pipeline()
+	queueDiff(ctx, pipe, rKey, diff)
+	_, err = pipe.Exec(ctx)
+	return err
+}
+
+// queueDiff adds the commands that apply diff to the hash rKey.
+func queueDiff(ctx context.Context, pipe redis.Pipeliner, rKey string, diff *StateDiff) {
 	if len(diff.Deleted) > 0 {
 		pipe.HDel(ctx, rKey, diff.Deleted...)
 	}
@@ -169,8 +176,6 @@ func (r *redisMirror) Apply(ctx context.Context, key OnChainKey, diffF DiffFunc)
 		}
 		pipe.HSet(ctx, rKey, pairs...)
 	}
-	_, err = pipe.Exec(ctx)
-	return err
 }
 
 func (r *redisMirror) Get(ctx context.Context, key OnChainKey, field string) (value string, ok bool, err error) {

@@ -21,8 +21,12 @@ const (
 	// IfChanged writes nothing then.
 	IfChanged UpdateMode = iota
 	// Always writes all the same, and what the mappings hold stays as it is.
-	// When it returns, no Update of the same mappings that began before it can
-	// take effect any more, not even one of a process that is gone.
+	// When it returns, nothing that an Update of the same mappings sent before
+	// can take effect any more, not even what a process sent that is gone.
+	//
+	// It does not stop an Update that is still running: that one finds that
+	// the mappings have changed, starts again and commits. Whoever counts on
+	// Always lets only one Update of the same mappings run at a time.
 	Always
 )
 
@@ -72,7 +76,9 @@ func Update(ctx context.Context, mirror Mirror, mode UpdateMode, keys []OnChainK
 	return nil
 }
 
-// plan returns the changes that planF makes, without the empty ones.
+// plan returns the changes that planF makes, without the empty ones. Deleting
+// a field that the mapping does not hold is no change. Redis does not take it
+// for a write either, so the mode Always could not count on it.
 func plan(ctx context.Context, planF PlanFunc, current map[OnChainKey]map[string]string) (map[OnChainKey]*StateDiff, error) {
 	planned, err := planF(ctx, current)
 	if err != nil {
@@ -80,11 +86,21 @@ func plan(ctx context.Context, planF PlanFunc, current map[OnChainKey]map[string
 	}
 	diffs := make(map[OnChainKey]*StateDiff, len(planned))
 	for key, diff := range planned {
-		if _, ok := current[key]; !ok {
+		fields, ok := current[key]
+		if !ok {
 			return nil, fmt.Errorf("the plan changes %s, which was not read", key)
 		}
-		if diff != nil && len(diff.Added)+len(diff.Deleted) > 0 {
-			diffs[key] = diff
+		if diff == nil {
+			continue
+		}
+		var deleted []string
+		for _, field := range diff.Deleted {
+			if _, ok := fields[field]; ok {
+				deleted = append(deleted, field)
+			}
+		}
+		if len(diff.Added)+len(deleted) > 0 {
+			diffs[key] = &StateDiff{Added: diff.Added, Deleted: deleted}
 		}
 	}
 	return diffs, nil

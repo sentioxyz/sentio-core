@@ -4,6 +4,7 @@ package state
 
 import (
 	"context"
+	"io/fs"
 	"os"
 	"os/exec"
 	"os/signal"
@@ -43,6 +44,29 @@ func TestFileStoreFailedWriteKeepsTheFile(t *testing.T) {
 
 	require.NoError(t, store.Save(ctx, sizedState(2)))
 	got, err = store.Load(ctx)
+	require.NoError(t, err)
+	requireSizedState(t, 2, got)
+}
+
+// The umask is for new files, and not for one that has its permissions.
+func TestFileStoreUmask(t *testing.T) {
+	ctx := context.Background()
+	path := filepath.Join(t.TempDir(), "state.yaml")
+	store := NewFileStore(path)
+	requireMode := func(want fs.FileMode) {
+		t.Helper()
+		info, err := os.Stat(path)
+		require.NoError(t, err)
+		require.Equal(t, want, info.Mode())
+	}
+	defer syscall.Umask(syscall.Umask(0o077))
+
+	require.NoError(t, store.Save(ctx, sizedState(1)))
+	requireMode(0o600)
+	require.NoError(t, os.Chmod(path, 0o664))
+	require.NoError(t, store.Save(ctx, sizedState(2)))
+	requireMode(0o664)
+	got, err := store.Load(ctx)
 	require.NoError(t, err)
 	requireSizedState(t, 2, got)
 }

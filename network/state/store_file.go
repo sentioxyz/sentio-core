@@ -6,8 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"math/rand/v2"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"syscall"
 
@@ -157,14 +159,16 @@ func resolveLink(path string) string {
 // is on disk before it takes the place of the old one, and so is the change
 // of the directory when replaceFile returns. If it fails before that step,
 // the file is as it was. An existing file keeps its permissions, a new one
-// gets perm.
+// gets perm without what the umask takes away, as from os.WriteFile.
 func replaceFile(path string, data []byte, perm fs.FileMode) (err error) {
 	path = resolveLink(path)
-	if info, err := os.Stat(path); err == nil {
-		perm = info.Mode().Perm()
+	old, statErr := os.Stat(path)
+	if statErr == nil {
+		perm = 0o600 // until it gets those of the old file
 	}
 	dir := filepath.Dir(path)
-	temp, err := os.CreateTemp(dir, tempPrefix(path)+"*")
+	name := filepath.Join(dir, tempPrefix(path)+strconv.FormatUint(rand.Uint64(), 36))
+	temp, err := os.OpenFile(name, os.O_WRONLY|os.O_CREATE|os.O_EXCL, perm)
 	if err != nil {
 		return err
 	}
@@ -174,8 +178,10 @@ func replaceFile(path string, data []byte, perm fs.FileMode) (err error) {
 			_ = os.Remove(temp.Name())
 		}
 	}()
-	if err := temp.Chmod(perm); err != nil {
-		return err
+	if statErr == nil {
+		if err := temp.Chmod(old.Mode().Perm()); err != nil {
+			return err
+		}
 	}
 	if _, err := temp.Write(data); err != nil {
 		return err

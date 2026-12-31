@@ -275,7 +275,7 @@ err := statemirror.Update(ctx, mirror, statemirror.IfChanged, keys, func(ctx con
 ```
 
 - A mirror that implements the optional interface `Updater` commits the changes of all mappings in one step. `RedisMirror` does, with one `MULTI/EXEC` transaction that only runs if the hashes still hold what the function was given; otherwise the function is called again. Any other mirror applies the changes mapping by mapping.
-- The mode says what happens when the function finds nothing to change. `IfChanged` writes nothing then. `Always` writes all the same and leaves the content as it is: once it has returned, no `Update` of the same mappings that began before it can take effect any more, not even one of another process.
+- The mode says what happens when the function finds nothing to change. `IfChanged` writes nothing then. `Always` writes all the same and leaves the content as it is: once it has returned, nothing that an `Update` of the same mappings sent before can take effect any more, not even what a process sent that is gone. It does not stop an `Update` that is still running, which starts again and commits. If you count on `Always`, let only one `Update` of the same mappings run at a time.
 - After an error the changes may have been made all the same, because the answer of the store can be lost. Call `Update` again: it starts from what the mapping holds then.
 
 ## Complete Example

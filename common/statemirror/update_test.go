@@ -328,6 +328,33 @@ func TestUpdateAlways(t *testing.T) {
 	}
 }
 
+// To delete what is not there is no write, and does not count as one.
+func TestUpdateDeletesNothing(t *testing.T) {
+	ctx := context.Background()
+	absent := func(context.Context, map[OnChainKey]map[string]string) (map[OnChainKey]*StateDiff, error) {
+		return map[OnChainKey]*StateDiff{
+			MappingOperators:    {Deleted: []string{"absent"}},
+			MappingIndexerInfos: {Deleted: []string{"absent"}},
+			MappingDatabases:    nil,
+		}, nil
+	}
+	for _, mode := range []UpdateMode{IfChanged, Always} {
+		server, _, hook, m := newUpdateFixture(t)
+		_, arrive := startLate(t, server.Addr(), after)
+		require.NoError(t, Update(ctx, m, mode, updateKeys, absent))
+		requireContent(t, m, before)
+		require.Equal(t, int(mode), hook.transactions)
+		require.Equal(t, mode == IfChanged, arrive())
+	}
+
+	// What is there is deleted all the same.
+	_, _, _, m := newUpdateFixture(t)
+	require.NoError(t, Update(ctx, m, IfChanged, updateKeys, func(context.Context, map[OnChainKey]map[string]string) (map[OnChainKey]*StateDiff, error) {
+		return map[OnChainKey]*StateDiff{MappingDatabases: {Deleted: []string{"absent", "db_1"}}}, nil
+	}))
+	requireContent(t, m, mirrorContent{MappingDatabases: {"db_2": "2"}, MappingOperators: before[MappingOperators]})
+}
+
 func TestUpdateAlwaysLeavesNoTrace(t *testing.T) {
 	ctx := context.Background()
 	server, client, hook, m := newUpdateFixture(t)

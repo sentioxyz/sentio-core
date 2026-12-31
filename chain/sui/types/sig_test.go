@@ -96,7 +96,69 @@ func TestDecodeMultiSig_NewSchemes(t *testing.T) {
 }
 
 func TestDecodeMultiSig_UnknownSchemeErrors(t *testing.T) {
-	_, err := DecodeMultiSigBytes(multiSigWithNewSchemes(0x06))
+	_, err := DecodeMultiSigBytes(multiSigWithNewSchemes(0x08))
+	assert.Error(t, err)
+}
+
+// multiSigWithSecp384r1AndZkLoginV2 hand-builds a multisig from the sui-types staged snapshot
+// (format__sui.yaml.snap) for the variants protocol versions 148 and 149 turn on:
+// CompressedSignature 6 Secp384r1 (raw [u8; 96]) and 7 ZkLoginV2 (length-prefixed bytes),
+// PublicKey 6 Secp384r1 (raw [u8; 49]) and 7 ZkLoginV2 (VersionedZkLoginPublicIdentifier, an enum
+// whose variant 0 V2 is the struct {iss: STR, address_seed_sha256: [u8; 32],
+// second_signature_kind: unit enum 0 None / 1 EnokiEnclave}).
+func multiSigWithSecp384r1AndZkLoginV2(idVersion, secondSigKind byte) []byte {
+	b := []byte{0x03}                                // multisig signature flag
+	b = append(b, 0x02)                              // sigs: 2 entries
+	b = append(b, 0x06)                              // sig 0: Secp384r1
+	b = append(b, bytes.Repeat([]byte{0xab}, 96)...) //   raw [u8; 96], no length prefix
+	b = append(b, 0x07, 0x03, 0xde, 0xad, 0xbe)      // sig 1: ZkLoginV2, len 3 + bytes
+	b = append(b, 0x03, 0x00)                        // bitmap u16 LE = 3
+	b = append(b, 0x02)                              // pk_map: 2 entries
+	b = append(b, 0x06, 0x02)                        // pk 0: Secp384r1, raw [u8; 49]: 0x02 then 48 * 0x33
+	b = append(b, bytes.Repeat([]byte{0x33}, 48)...) //
+	b = append(b, 0x01)                              //   weight
+	b = append(b, 0x07, idVersion)                   // pk 1: ZkLoginV2, identifier version (0 = V2)
+	b = append(b, 0x03, 'a', 'b', 'c')               //   iss: len 3 + utf-8
+	b = append(b, bytes.Repeat([]byte{0x44}, 32)...) //   address_seed_sha256: raw [u8; 32]
+	b = append(b, secondSigKind)                     //   second_signature_kind
+	b = append(b, 0x02)                              //   weight
+	b = append(b, 0x02, 0x00)                        // threshold u16 LE = 2
+	return b
+}
+
+func TestDecodeMultiSig_Secp384r1AndZkLoginV2(t *testing.T) {
+	sig, err := DecodeMultiSigBytes(multiSigWithSecp384r1AndZkLoginV2(0x00, 0x01))
+	assert.NoError(t, err)
+
+	assert.Len(t, sig.Sigs, 2)
+	assert.Equal(t, bytes.Repeat([]byte{0xab}, 96), sig.Sigs[0].Secp384r1[:])
+	assert.Equal(t, []byte{0xde, 0xad, 0xbe}, sig.Sigs[1].ZkLoginV2)
+	assert.Equal(t, uint16(3), sig.Bitmap)
+
+	pks := sig.PublicKey.PkMap
+	assert.Len(t, pks, 2)
+	assert.Equal(t, append([]byte{0x02}, bytes.Repeat([]byte{0x33}, 48)...), pks[0].PubKey.Bytes())
+	assert.Equal(t, uint8(1), pks[0].Weight)
+	assert.Equal(t, &ZkLoginPublicIdentifierV2{
+		Iss:                 "abc",
+		AddressSeedSha256:   [32]byte(bytes.Repeat([]byte{0x44}, 32)),
+		SecondSignatureKind: ZkLoginSecondSignatureEnokiEnclave,
+	}, pks[1].PubKey.ZkLoginV2.V2)
+	assert.Nil(t, pks[1].PubKey.Bytes())
+	assert.Equal(t, uint8(2), pks[1].Weight)
+	assert.Equal(t, uint16(2), sig.PublicKey.Threshold)
+	assert.Contains(t, sig.DebugString(), "Secp384r1(0xabab")
+	assert.Contains(t, sig.DebugString(), "ZkLoginV2(0xdeadbe)")
+
+	sig, err = DecodeMultiSigBytes(multiSigWithSecp384r1AndZkLoginV2(0x00, 0x00))
+	assert.NoError(t, err)
+	assert.Equal(t, ZkLoginSecondSignatureNone, sig.PublicKey.PkMap[1].PubKey.ZkLoginV2.V2.SecondSignatureKind)
+}
+
+func TestDecodeMultiSig_ZkLoginV2UnknownVariantsError(t *testing.T) {
+	_, err := DecodeMultiSigBytes(multiSigWithSecp384r1AndZkLoginV2(0x01, 0x00)) // identifier version after V2
+	assert.Error(t, err)
+	_, err = DecodeMultiSigBytes(multiSigWithSecp384r1AndZkLoginV2(0x00, 0x02)) // kind after EnokiEnclave
 	assert.Error(t, err)
 }
 

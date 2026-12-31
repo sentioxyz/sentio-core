@@ -56,13 +56,21 @@ const (
 	// compressed BLS12-381 protocol keys in validator metadata, charges a flat amount for mutable
 	// inputs of configured system objects and bounds how long a consensus handler checkpoint queue
 	// may stay undrained. 147 adds none: it charges for type instantiations and applies the
-	// pre-execution charge to transactions that fail early. 148 adds none either: validators may
-	// register post-quantum public keys in their metadata (devnet only), validators share denied
-	// signature schemes through consensus, a multisig whose signature count differs from its
-	// bitmap is rejected, and the ML-DSA-65 verification Move native is priced and turned on off
-	// mainnet. Neither the transaction data nor the grpc protos change with 147 or 148; the
-	// SignatureScheme SECP384R1 value the protos gained is not enabled by either version.
-	maxSupportedSuiProtocolVersion = 148
+	// pre-execution charge to transactions that fail early. 148 turns secp384r1 account signatures
+	// on for devnet: SignatureScheme SECP384R1 in grpc and a new CompressedSignature/PublicKey
+	// variant inside multisig. The rest of 148 adds no shape: validators may register post-quantum
+	// public keys in their metadata (devnet only), validators share denied signature schemes
+	// through consensus, a multisig whose signature count differs from its bitmap is rejected,
+	// the ML-DSA-65 verification Move native is priced and turned on off mainnet, gasless
+	// transactions get separate data and signature size limits, and the transaction digest is
+	// read through a native while the TxContext digest field stays empty. 149 turns versioned
+	// zkLogin V2 authenticators on for devnet: SignatureScheme VERSIONED_ZKLOGIN and the
+	// versioned_zklogin fields of UserSignature and the multisig members in grpc, and a
+	// CompressedSignature/PublicKey ZkLoginV2 variant (with VersionedZkLoginPublicIdentifier)
+	// inside multisig. The rest of 149 adds no shape: devnet signs consensus blocks with
+	// Ed25519 + FN-DSA-512 worker keys and resets the deprecated zklogin_circuit_mode. The
+	// transaction data changes with none of 147, 148 and 149.
+	maxSupportedSuiProtocolVersion = 149
 	// maxSupportedIotaProtocolVersion is the same for IOTA, whose protocol versions are numbered
 	// independently of Sui's. 36 adds no shape either: it only tightens validation (input object
 	// versions are checked from the transaction bytes, `<SELF>` is rejected as an identifier) and
